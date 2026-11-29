@@ -9,39 +9,72 @@
 <meta name="robots" content="index,follow">
 </head>
 <body>
-<header class="bar"><div class="wrap"><a class="brand" href="./"><img src="./favicon.svg" alt="" width="28" height="28">klarheizen</a><span class="status">im Aufbau</span></div></header>
-<main><div class="wrap">
-  <h1>Wärmepumpe <em>ehrlich</em> durchgerechnet.</h1>
-  <p class="lead">Hier entsteht eine zweite Rechnung zu deinem Wärmepumpen-Angebot. Für alle, die ein Einfamilienhaus haben und ein Angebot vor sich liegen haben oder bald eins einholen.</p>
-  <ul class="facts"><li>ohne Anmeldung</li><li>ohne Provision</li><li>ohne Werbung</li></ul>
+<header class="nav"><div class="container"><a class="brand" href="./" aria-label="klarheizen, Startseite"><img src="./favicon.svg" alt="" width="32" height="32">klarheizen</a><span class="nav-status">Seite im Aufbau</span></div></header>
 
-  <section aria-labelledby="was">
-    <p class="kicker">Was hier entsteht</p>
-    <h2 id="was">Vom Gas- oder Ölverbrauch zur passenden Wärmepumpe</h2>
-    <ol class="steps">
-      <li><span class="tag">01</span><h3>Rechner <small>kostenlos</small></h3><p>Du gibst deinen bisherigen Gas- oder Ölverbrauch ein, dazu Postleitzahl und ein paar Angaben zum Haus. Daraus rechnet klarheizen, wie viel Heizleistung dein Haus braucht, wie viel Strom die Wärmepumpe zieht und was sie im Jahr kostet, im Vergleich zu deiner Gas- oder Ölheizung.</p></li>
-      <li><span class="tag">02</span><h3>Ampel zum Angebot <small>kostenlos</small></h3><div><p>Du trägst ein, was im Angebot steht. Jeder Punkt bekommt grün, gelb oder rot.</p>
-        <ul class="ampel" aria-label="Punkte der Ampel"><li><i></i>Heizleistung</li><li><i></i>Preis</li><li><i></i>Förderung</li><li><i></i>Vorlauftemperatur</li></ul></div></li>
-      <li><span class="tag">03</span><h3>klarheizen Pro <small>einmaliger Kauf, kein Abo</small></h3><p>Der Angebots-Check als Bericht, mit der Empfehlung, welche Heizleistung zu deinem Haus passt, und den Fragen, die du deinem Installateur stellen kannst.</p></li>
-    </ol>
-    <p class="note">Der Bericht ersetzt keine Heizlastberechnung durch einen Fachbetrieb. Er ist die Gegenrechnung, mit der du ins Gespräch gehst.</p>
+<main>
+  <section class="hero" aria-labelledby="top">
+    <div class="container">
+      <div>
+        <h1 id="top">Wärme&shy;pumpe ehrlich durch&shy;gerechnet.</h1>
+        <p class="lead">Hier entsteht eine zweite Rechnung zu deinem Wärmepumpen-Angebot.</p>
+        <div class="hero-actions">
+          <a class="link-strong" href="#was">Was hier entsteht</a>
+          <p class="hero-facts">Ohne Anmeldung, ohne Provision, ohne Werbung.</p>
+        </div>
+      </div>
+      <figure class="ampel" aria-label="Beispiel der Ampel zum Angebot">
+        <ul class="ampel-rows">
+          <li class="ampel-row"><span class="ampel-name">Heizleistung</span><span class="lamps" role="img" aria-label="Beispiel: gelb"><i class="lamp g"></i><i class="lamp y on" style="--i:0"></i><i class="lamp r"></i></span></li>
+          <li class="ampel-row"><span class="ampel-name">Preis</span><span class="lamps" role="img" aria-label="Beispiel: grün"><i class="lamp g on" style="--i:1"></i><i class="lamp y"></i><i class="lamp r"></i></span></li>
+          <li class="ampel-row"><span class="ampel-name">Förderung</span><span class="lamps" role="img" aria-label="Beispiel: rot"><i class="lamp g"></i><i class="lamp y"></i><i class="lamp r on" style="--i:2"></i></span></li>
+          <li class="ampel-row"><span class="ampel-name">Vorlauf&shy;temperatur</span><span class="lamps" role="img" aria-label="Beispiel: grün"><i class="lamp g on" style="--i:3"></i><i class="lamp y"></i><i class="lamp r"></i></span></li>
+        </ul>
+        <figcaption>Ampel zum Angebot, ein Beispiel ohne echtes Angebot dahinter.</figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section class="plain" aria-labelledby="warum">
-    <p class="kicker">Warum unabhängig</p>
-    <h2 id="warum">Bei mir bist du Kunde, nicht Lead</h2>
-    <p>Ich verdiene nur am Bericht. Keine Provision, keine Partner-Betriebe, keine Weitergabe deiner Daten an Installateure. Deshalb darf das Ergebnis auch heißen: eine kleinere Wärmepumpe reicht, oder dein Angebot passt so.</p>
-    <p>Und wenn bei deinem Haus eine Gas- oder Ölheizung besser passt, steht das auch da. Die Wärmepumpe ist hier keine Glaubensfrage.</p>
-    <p>Der Rechenweg wird offen gelegt. Bevor der Rechner online geht, prüfe ich das Modell an gemessenen Daten von Häusern mit Wärmepumpe.</p>
+  <section class="steps-section" id="was" aria-labelledby="was-h">
+    <div class="container">
+      <div class="head-block">
+        <h2 id="was-h">Vom Gas- oder Ölverbrauch zur passenden Wärmepumpe</h2>
+        <p class="lead">Für alle, die ein Einfamilienhaus haben und ein Angebot vor sich liegen haben oder bald eins einholen.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Rechner</h3><p class="step-terms">kostenlos</p><p>Du gibst deinen bisherigen Gas- oder Ölverbrauch ein, dazu Postleitzahl und ein paar Angaben zum Haus. Daraus rechnet klarheizen, wie viel Heizleistung dein Haus braucht, wie viel Strom die Wärmepumpe zieht und was sie im Jahr kostet, im Vergleich zu deiner Gas- oder Ölheizung.</p></li>
+        <li><h3>Ampel zum Angebot</h3><p class="step-terms">kostenlos</p><p>Du trägst ein, was im Angebot steht. Jeder Punkt bekommt grün, gelb oder rot: Heizleistung, Preis, Förderung und Vorlauftemperatur.</p></li>
+        <li><h3>klarheizen Pro</h3><p class="step-terms">einmaliger Kauf, kein Abo</p><p>Der Angebots-Check als Bericht, mit der Empfehlung, welche Heizleistung zu deinem Haus passt, und den Fragen, die du deinem Installateur stellen kannst.</p></li>
+      </ol>
+      <p class="note">Der Bericht ersetzt keine Heizlastberechnung durch einen Fachbetrieb. Er ist die Gegenrechnung, mit der du ins Gespräch gehst.</p>
+    </div>
   </section>
 
-  <aside class="sister" aria-labelledby="sk">
-    <p class="kicker">Von Speicherklar</p>
-    <h2 id="sk">Planst du auch PV und einen Stromspeicher?</h2>
-    <p>klarheizen kommt vom selben Macher wie Speicherklar. Der Rechner für Stromspeicher ist schon online, nach denselben Regeln: kostenlos, ohne Anmeldung, ohne Provision.</p>
-    <a class="btn" href="https://speicherklar.de">Zu speicherklar.de <span aria-hidden="true">→</span></a>
-  </aside>
-</div></main>
-<footer><div class="wrap"><nav><a href="./impressum.html">Impressum</a><a href="./datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/klarheizen/">Instagram</a><a href="https://www.facebook.com/klarheizen">Facebook</a><a href="https://speicherklar.de">speicherklar.de</a></nav>Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung.</div></footer>
+  <section class="rows-section" aria-labelledby="warum">
+    <div class="container">
+      <h2 id="warum">Bei mir bist du Kunde, nicht Lead</h2>
+      <dl class="rows">
+        <div><dt>Ich verdiene nur am Bericht</dt><dd>Keine Provision, keine Partner-Betriebe, keine Weitergabe deiner Daten an Installateure. Deshalb darf das Ergebnis auch heißen: eine kleinere Wärmepumpe reicht, oder dein Angebot passt so.</dd></div>
+        <div><dt>Keine Glaubensfrage</dt><dd>Wenn bei deinem Haus eine Gas- oder Ölheizung besser passt, steht das auch da.</dd></div>
+        <div><dt>Der Rechenweg wird offen gelegt</dt><dd>Bevor der Rechner online geht, prüfe ich das Modell an gemessenen Daten von Häusern mit Wärmepumpe.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sister" aria-labelledby="sk">
+    <div class="container">
+      <h2 id="sk">Planst du auch PV und einen Stromspeicher?</h2>
+      <div>
+        <p>klarheizen kommt vom selben Macher wie Speicherklar. Der Rechner für Stromspeicher ist schon online, nach denselben Regeln: kostenlos, ohne Anmeldung, ohne Provision.</p>
+        <a class="btn" href="https://speicherklar.de">Speicherklar öffnen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container">
+  <p class="footer-mark">klarheizen</p>
+  <ul class="footer-links"><li><a href="./impressum.html">Impressum</a></li><li><a href="./datenschutz.html">Datenschutz</a></li><li><a href="https://www.instagram.com/klarheizen/">Instagram</a></li><li><a href="https://www.facebook.com/klarheizen">Facebook</a></li><li><a href="https://speicherklar.de">speicherklar.de</a></li></ul>
+  <p class="footer-line">Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung.</p>
+</div></footer>
 </body>
 </html>
