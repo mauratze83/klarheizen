@@ -34,6 +34,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATEI = ROOT / 'daten' / 'pvgis-regionen-2005-2023.json'
+# Monatliche Gradstunden ab 2016 für die Bereinigung des Abrechnungszeitraums (ERA5 über Open-Meteo,
+# siehe Kopf der Datei und pruefung/wetter/README.md)
+MONATE = ROOT / 'daten' / 'era5-gradstunden-monate.txt'
+MONATE_AB = '2016-01'
 BASIS = 16.0
 JAHRE = (2005, 2023)
 
@@ -95,18 +99,32 @@ def theta_norm(low2d):
     return round((v[8] + v[9]) / 2, 1)
 
 
+def monate_lesen():
+    m = {}
+    for zeile in MONATE.read_text().splitlines():
+        if not zeile.strip() or zeile.startswith('#'):
+            continue
+        k, mittel, werte = zeile.split('|')
+        m[k] = (int(mittel), [int(v) for v in werte.split(',')])
+    return m
+
+
 def bauen():
     d = json.loads(DATEI.read_text())
+    mon = monate_lesen()
     reg = {}
     for k, (name, lat, lon) in REGIONEN.items():
         r = d[k]
         reg[k] = {'n': name, 'lat': lat, 'lon': lon, 'gs': r['gsMean'], 'gsm': r['gsm'],
-                  'tn': theta_norm(r['low2d']), 'hf': r['histFrom'], 'h': r['hist']}
+                  'tn': theta_norm(r['low2d']), 'hf': r['histFrom'], 'h': r['hist'],
+                  'ym': mon[k][0], 'y0': MONATE_AB, 'y': mon[k][1]}
     js = ('/* Erzeugt von scripts/wetter_pvgis.py aus daten/pvgis-regionen-2005-2023.json. Nicht von Hand ändern.\n'
           ' * Quelle: PVGIS 5.3 © Europäische Union, T2m aus ERA5, 2005–2023, stündlich.\n'
           ' * gs: mittlere Gradstunden je Jahr, Basis 16 °C (K·h); gsm: dasselbe je Monat;\n'
           ' * tn: Normaußentemperatur (°C), tiefstes Zwei-Tages-Mittel, 10-mal in 20 Jahren erreicht;\n'
-          ' * hf, h: mittlere Stunden je Jahr in 1-K-Klassen der Außentemperatur, beginnend bei hf °C. */\n'
+          ' * hf, h: mittlere Stunden je Jahr in 1-K-Klassen der Außentemperatur, beginnend bei hf °C.\n'
+          ' * y: Gradstunden je Monat ab y0 in 10 K·h, ym: Jahresmittel 2005–2023 derselben Reihe (K·h);\n'
+          ' *    Quelle ERA5 (Copernicus) über Open-Meteo, CC BY 4.0, aus daten/era5-gradstunden-monate.txt. */\n'
           'var WETTER = ' + json.dumps(reg, ensure_ascii=False, separators=(',', ':')) + ';\n'
           'if (typeof module !== "undefined") module.exports = WETTER;\n')
     (ROOT / 'wetter.js').write_text(js)

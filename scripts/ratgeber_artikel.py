@@ -157,7 +157,7 @@ ARTIKEL = [
 <tr class="hl"><td>3,4 (Mittel im Feldtest)</td><td class="num">6.640 kWh</td><td class="num">2.070 €</td></tr>
 <tr><td>4,9 (oberer Rand im Feldtest)</td><td class="num">4.610 kWh</td><td class="num">1.440 €</td></tr>
 </tbody></table></div>
-<p class="rg-note">Strompreis 31,2 ct/kWh (Bundesnetzagentur, Wärmepumpenstrom, Stand 01.04.2026), nur Arbeitspreis, ohne Grundpreis, Wartung und Anschaffung. Zum Vergleich: Die 30.000 kWh Gas kosten bei 14,9 ct/kWh (BDEW, Neuverträge, 25.11.2026) 4.470 € Arbeitspreis. Das ist eine Beispielrechnung für ein Haus, keine Zusage für deins.</p>
+<p class="rg-note">Strompreis 31,2 ct/kWh (Bundesnetzagentur, Wärmepumpenstrom, Stand 01.04.2026, Bruttogesamtpreis), ohne Wartung und Anschaffung. Zum Vergleich: Die 30.000 kWh Gas kosten bei 14,9 ct/kWh (BDEW, Neuverträge, 25.11.2026, Grundpreis anteilig enthalten) 4.470 € im Jahr. Das ist eine Beispielrechnung für ein Haus, keine Zusage für deins.</p>
 <p>Zwischen dem unteren und dem oberen Rand liegen über 4.000 kWh Strom im Jahr. Den größten Teil davon entscheidet die Vorlauftemperatur. Mit Erdwärme und der mittleren Jahresarbeitszahl von 4,3 wären es im Beispiel 5.250 kWh.</p>
 
 <h2 id="heizlast" data-toc="Heizleistung">Die Heizleistung ist oft kleiner als gedacht</h2>
@@ -228,7 +228,7 @@ ARTIKEL = [
 <h2 id="kosten" data-toc="Kosten im Jahr">Was der Strom im Jahr kostet</h2>
 <p>Haushalte zahlten für Wärmepumpenstrom laut Bundesnetzagentur zum 01.04.2026 im Durchschnitt 31,16 ct/kWh, mit getrenntem Zähler 25,99 ct/kWh. Für das Beispielhaus mit 20.000 kWh Gas:</p>
 <div class="rg-table"><table>
-<caption>20.000 kWh Gas bisher, nur Arbeitspreise</caption>
+<caption>20.000 kWh Gas bisher, Gesamtpreise je kWh</caption>
 <thead><tr><th>Heizung</th><th class="num">Verbrauch</th><th class="num">Kosten im Jahr</th></tr></thead>
 <tbody>
 <tr><td>Gas bisher, 14,9 ct/kWh</td><td class="num">20.000 kWh</td><td class="num">2.980 €</td></tr>
@@ -236,7 +236,7 @@ ARTIKEL = [
 <tr><td>Luft-Wasser, getrennter Zähler 25,99 ct/kWh</td><td class="num">5.094 kWh</td><td class="num">1.320 €</td></tr>
 <tr><td>Erdwärme, 31,2 ct/kWh</td><td class="num">4.028 kWh</td><td class="num">1.260 €</td></tr>
 </tbody></table></div>
-<p class="rg-note">Gaspreis: BDEW, Neuverträge für ein Einfamilienhaus mit 20.000 kWh, 25.11.2026. Ohne Grundpreise, Zählermiete, Wartung, Schornsteinfeger und Anschaffung. Ein getrennter Zähler hat einen eigenen Grundpreis. Das ist eine Beispielrechnung, keine Zusage für dein Haus. Für Öl rechnest du mit deinem Preis aus der letzten Rechnung: Bei 2.000 Litern macht jeder Euro je 100 Liter 20 € im Jahr aus.</p>
+<p class="rg-note">Gaspreis: BDEW, Neuverträge für ein Einfamilienhaus mit 20.000 kWh, 25.11.2026. Der Gaspreis enthält den Grundpreis anteilig, die Strompreise sind Bruttogesamtpreise der Bundesnetzagentur. Ohne Wartung, Schornsteinfeger und Anschaffung. Das ist eine Beispielrechnung, keine Zusage für dein Haus. Für Öl rechnest du mit deinem Preis aus der letzten Rechnung: Bei 2.000 Litern macht jeder Euro je 100 Liter 20 € im Jahr aus.</p>
 
 <h2 id="winter" data-toc="Strom im Winter">Fast die Hälfte im Dezember, Januar und Februar</h2>
 <p>Die Wärmepumpe braucht den Strom dann, wenn geheizt wird. Im Beispielhaus fallen nach den Gradstunden von Region 4 rund 48 % der Jahreswärme in diese drei Monate. Im Januar sind es rund 880 kWh Strom, im Juli rund 60 kWh, fast nur für Warmwasser. Diese Monatswerte sind mit derselben Jahresarbeitszahl gerechnet. Im Winter arbeitet eine Luft-Wasser-Wärmepumpe schlechter als im Jahresmittel, der Winteranteil am Strom liegt deshalb eher noch etwas höher.</p>
@@ -251,7 +251,7 @@ ARTIKEL = [
 """,
         "faq": [
             ("Lohnt sich ein eigener Zähler für die Wärmepumpe?",
-             "Das hängt am Grundpreis. Im Beispiel mit 5.094 kWh Strom macht der Unterschied im Arbeitspreis laut Bundesnetzagentur (31,16 zu 25,99 ct/kWh) rund 260 € im Jahr aus. Davon gehen der Grundpreis des zweiten Zählers und die Kosten für den Zählerplatz ab. Frag deinen Netzbetreiber und Stromanbieter nach beiden Zahlen."),
+             "Im Beispiel mit 5.094 kWh Strom macht der Preisunterschied laut Bundesnetzagentur (31,16 zu 25,99 ct/kWh) rund 260 € im Jahr aus. Ob der Grundpreis des zweiten Zählers in diesen Durchschnittspreisen steckt, sagt der Bericht nicht. Dazu kommen die Kosten für den Zählerplatz. Frag deinen Netzbetreiber und Stromanbieter nach Grundpreis und Zählerplatz."),
             ("Wie viel Strom braucht eine Wärmepumpe pro Tag?",
              "Das schwankt stark mit dem Wetter. Im Beispielhaus mit 20.000 kWh Gas sind es im Januar rund 880 kWh Strom im Monat, also um 28 kWh am Tag, im Juli rund 60 kWh im Monat, also um 2 kWh am Tag."),
             ("Ist der Strom aus dem Rechner eine Garantie?",

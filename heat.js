@@ -22,7 +22,11 @@
       q: "Verbraucherzentrale Rheinland-Pfalz (Stand 07/2026), S. 6: meist 5.000–8.500 €/kW bei 4–7 kW, 3.000–5.000 €/kW bei 8–12 kW, 2.300–3.500 €/kW ab 12 kW" },
     kfw: { v: { grund: 30, maxQuote: 80, einkommen: { a: 40, b: 30, c: 10, d: 0 } },
       q: "KfW, Heizungsförderung für Privatpersonen (458), Stand der Seite 08.12.2026: Grundförderung 30 %, Einkommensbonus 40/30/10 %, höchstens 80 %" },
-    vorlauf: { v: [35, 55], q: "Verordnung (EU) 811/2013, Art. 2: Niedertemperaturanwendung 35 °C, Mitteltemperaturanwendung 55 °C" }
+    vorlauf: { v: [35, 55], q: "Verordnung (EU) 811/2013, Art. 2: Niedertemperaturanwendung 35 °C, Mitteltemperaturanwendung 55 °C" },
+    preisStromWP: { v: 26.0, q: "Bundesnetzagentur, Monitoringbericht 2026, S. 33: Wärmepumpenstrom mit getrennter Messung, Bruttogesamtpreis 25,99 ct/kWh zum 01.04.2026" },
+    wetterJahr: { v: "ERA5", q: "Wetter des Abrechnungszeitraums: ERA5 (Copernicus Climate Change Service) über die Open-Meteo Historical Weather API (CC BY 4.0), Gradstunden je Monat Januar 2016 bis November 2026, abgerufen 08.12.2026" },
+    ampelLeistung: { v: { haelfte: 0.108, min: -0.45, max: 0.48, dinK: 4 },
+      q: "klarheizen-Prüfung an FeBOp-Messdaten (ISFH), Basis 16 °C, 42 Haus-Jahre: Bei der Hälfte lag die berechnete Heizsteigung höchstens 10,8 % neben der Messung, insgesamt zwischen −45 und +48 %. Dazu bis zu 4 K kältere Normaußentemperatur nach DIN/TS 12831-1 (pruefung/wetter/README.md)" }
   };
 
   // Klimageschwindigkeitsbonus und Höchstbetrag je Antragsdatum (KfW 458, Stand 08.12.2026)
@@ -37,21 +41,46 @@
     return { ab: s[0], klima: s[1], hoechst: s[2] };
   }
 
+  /* Wetter im Abrechnungszeitraum gegen das mittlere Jahr derselben Reihe.
+   * ende "JJJJ-MM" (letzter Monat der Abrechnung), jahre 1 bis 3 (Verbrauch ist der Mittelwert je Jahr). */
+  function wetterFaktor(R, ende, jahre) {
+    if (!ende || !/^\d{4}-\d{2}$/.test(ende) || !R.y) return null;
+    var n = (jahre || 1) * 12;
+    var i0 = +R.y0.slice(0, 4) * 12 + (+R.y0.slice(5, 7) - 1);
+    var idx = +ende.slice(0, 4) * 12 + (+ende.slice(5, 7) - 1) - i0;
+    var von = idx - n + 1;
+    var letzter = monat(i0 + R.y.length - 1);
+    if (von < 0) return { fehler: "frueh", erster: monat(i0 + n - 1) };
+    if (idx >= R.y.length) return { fehler: "spaet", letzter: letzter };
+    var summe = 0;
+    for (var i = von; i <= idx; i++) summe += R.y[i] * 10;
+    return { faktor: summe / (jahre || 1) / R.ym, von: monat(i0 + von), bis: monat(i0 + idx) };
+  }
+  function monat(i) { var m = i % 12 + 1; return Math.floor(i / 12) + "-" + (m < 10 ? "0" : "") + m; }
+
   /* Eingaben p:
-   *  traeger "gas" | "oel", menge (kWh Gas laut Rechnung oder Liter Öl), kessel "brennwert" | "nt",
+   *  traeger "gas" | "oel", menge (kWh Gas laut Rechnung oder Liter Öl, je Jahr), kessel "brennwert" | "nt",
    *  ww (Warmwasser lief über die Heizung), region "0".."9", tnorm (optional, °C),
-   *  wp "luft" | "sole", preisStrom (ct/kWh), preisGas (ct/kWh), preisOel (€ je 100 Liter) */
+   *  ende "JJJJ-MM" und jahre 1..3 (optional: Abrechnungszeitraum, für die Wetterbereinigung),
+   *  wp "luft" | "sole", zaehler "gemeinsam" | "eigen", preisStrom (ct/kWh), preisGas (ct/kWh), preisOel (€ je 100 Liter),
+   *  grundGas, grundWP (optional, € im Jahr, nur bei eigenen Arbeitspreisen) */
   function rechne(p) {
     var R = WETTER[p.region];
     if (!R) throw new Error("Region fehlt");
     var eta = p.kessel === "nt" ? Q.etaNT.v : Q.etaBrennwert.v;
     var brennstoffHs = p.traeger === "oel" ? p.menge * Q.oelHi.v / Q.oelHiHs.v : p.menge;
-    var waerme = brennstoffHs * eta;
+    var waermeIst = brennstoffHs * eta;
     var ww = p.ww ? Q.wwTag.v * 365 : 0;
-    var raum = waerme - ww;
-    var tn = (p.tnorm === undefined || p.tnorm === null || isNaN(p.tnorm)) ? R.tn : p.tnorm;
-    var out = { region: R.n, eta: eta, brennstoffHs: brennstoffHs, waerme: waerme, ww: ww, raum: raum,
-      gradstunden: R.gs, tnorm: tn, tnormRegion: R.tn, basis: Q.basis.v, ok: raum > 0 };
+    var raumIst = waermeIst - ww;
+    var wf = wetterFaktor(R, p.ende, p.jahre);
+    var faktor = wf && wf.faktor ? wf.faktor : 1;
+    var raum = raumIst / faktor;                       // Raumwärme im mittleren Jahr
+    var waerme = raum + ww;
+    var eigen = !(p.tnorm === undefined || p.tnorm === null || isNaN(p.tnorm));
+    var tn = eigen ? p.tnorm : R.tn;
+    var out = { region: R.n, eta: eta, brennstoffHs: brennstoffHs, waermeIst: waermeIst, waerme: waerme, ww: ww,
+      raumIst: raumIst, raum: raum, wetter: wf, faktor: faktor,
+      gradstunden: R.gs, tnorm: tn, tnormRegion: R.tn, tnormEigen: eigen, basis: Q.basis.v, ok: raumIst > 0 };
     if (!out.ok) return out;
     out.steigung = raum / R.gs;                       // kW/K
     out.heizlast = out.steigung * (Q.basis.v - tn);   // kW
@@ -70,15 +99,20 @@
     // Wärmepumpe: deckt Raumwärme und, wenn bisher auch, Warmwasser
     var jaz = p.wp === "sole" ? Q.jazSole.v : Q.jazLuft.v;
     out.jaz = jaz;
-    out.strom = (raum + ww) / jaz;
-    var pS = num(p.preisStrom, Q.preisStrom.v);
-    out.kostenWP = out.strom * pS / 100;
+    out.strom = waerme / jaz;
+    var pS = num(p.preisStrom, p.zaehler === "eigen" ? Q.preisStromWP.v : Q.preisStrom.v);
+    out.preisStrom = pS;
+    out.kostenWP = out.strom * pS / 100 + num(p.grundWP, 0);
+    // Brennstoff im mittleren Jahr
+    var brennstoffN = waerme / eta;
+    out.mengeN = p.traeger === "oel" ? brennstoffN * Q.oelHiHs.v / Q.oelHi.v : brennstoffN;
     if (p.traeger === "oel") {
-      out.kostenAlt = isFinite(p.preisOel) && p.preisOel > 0 ? p.menge * p.preisOel / 100 : null;
+      out.kostenAlt = isFinite(p.preisOel) && p.preisOel > 0 ? out.mengeN * p.preisOel / 100 : null;
     } else {
-      out.kostenAlt = p.menge * num(p.preisGas, Q.preisGas.v) / 100;
+      out.kostenAlt = out.mengeN * num(p.preisGas, Q.preisGas.v) / 100 + num(p.grundGas, 0);
     }
     out.differenz = out.kostenAlt === null ? null : out.kostenAlt - out.kostenWP;
+    out.urteil = out.differenz === null ? null : out.differenz > 0 ? "wp" : out.differenz < 0 ? "alt" : "gleich";
     return out;
   }
 
@@ -89,11 +123,23 @@
    *  selbst (selbst bewohnt), alt20 (Gaskessel mindestens 20 Jahre alt), einkommen "a"|"b"|"c"|"d", datum "JJJJ-MM-TT" */
   function ampel(p, r, a) {
     var res = {};
-    // 1. Heizleistung: Verhältnis Angebot zu klarheizen-Heizlast (Schwellen: klarheizen-Festlegung)
+    // 1. Heizleistung: Verhältnis Angebot zu klarheizen-Heizlast. Grenzen aus der FeBOp-Prüfung:
+    //    grün, solange der Fehler der Gegenrechnung das Angebot erklärt, den die Hälfte der Haus-Jahre unterschritt;
+    //    gelb bis zum größten gemessenen Fehler; ohne eigene Normaußentemperatur oben bis zu 4 K kältere DIN-Werte dazu.
     if (a.kw > 0 && r.ok) {
-      var v = a.kw / r.heizlast, f;
-      if (v >= 0.8 && v <= 1.3) f = "g"; else if (v >= 0.7 && v <= 1.6) f = "y"; else f = "r";
-      res.leistung = { f: f, verh: v };
+      var L = Q.ampelLeistung.v, v = a.kw / r.heizlast, f;
+      var din = r.tnormEigen ? 1 : (Q.basis.v - r.tnorm + L.dinK) / (Q.basis.v - r.tnorm);
+      var g = [1 / (1 + L.haelfte), din / (1 - L.haelfte)], y = [1 / (1 + L.max), din / (1 + L.min)];
+      if (v >= g[0] && v <= g[1]) f = "g"; else if (v >= y[0] && v <= y[1]) f = "y"; else f = "r";
+      // Heizstab: Wärme in Stunden, in denen das Haus mehr braucht als die angebotene Leistung
+      // (Leistung bei Normaußentemperatur als Untergrenze, bei milderem Wetter liefert die Wärmepumpe mehr)
+      var R = WETTER[p.region], stab = 0;
+      for (var i = 0; i < R.h.length; i++) {
+        var bedarf = r.steigung * Math.max(0, Q.basis.v - (R.hf + i + 0.5));
+        if (bedarf > a.kw) stab += (bedarf - a.kw) * R.h[i];
+      }
+      res.leistung = { f: f, verh: v, gruen: g, gelb: y, din: din, heizstab: stab,
+        heizstabKosten: stab * (1 - 1 / r.jaz) * r.preisStrom / 100 };
     }
     // 2. Preis: €/kW gegen die Angebote der Verbraucherzentrale RLP (nur Luft-Wasser)
     if (a.kw > 0 && a.preis > 0) {
@@ -131,6 +177,6 @@
 
   function heute() { return new Date().toISOString().slice(0, 10); }
 
-  var api = { QUELLEN: Q, rechne: rechne, ampel: ampel, kfwStufe: kfwStufe };
+  var api = { QUELLEN: Q, rechne: rechne, ampel: ampel, kfwStufe: kfwStufe, wetterFaktor: wetterFaktor };
   if (typeof module !== "undefined") module.exports = api; else root.HEAT = api;
 })(typeof window !== "undefined" ? window : globalThis);

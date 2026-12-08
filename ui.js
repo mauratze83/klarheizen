@@ -13,13 +13,23 @@
   $("pStrom").placeholder = nf1.format(Q.preisStrom.v);
   $("pGas").placeholder = nf1.format(Q.preisGas.v);
 
+  // Jahre für das Ende der Abrechnung: so weit die Wetterdaten reichen
+  var W0 = W["0"], erstes = +W0.y0.slice(0, 4), letztesM = +W0.y0.slice(0, 4) * 12 + (+W0.y0.slice(5, 7) - 1) + W0.y.length - 1;
+  for (var j = Math.floor(letztesM / 12); j >= erstes; j--) {
+    var o = document.createElement("option"); o.value = o.textContent = j; $("ende-j").appendChild(o);
+  }
+  var MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  var mText = function (ym) { return MONATE[+ym.slice(5, 7) - 1] + " " + ym.slice(0, 4); };
+
   function eingaben() {
     var plz = $("plz").value.trim();
     var region = /^[0-9]{5}$/.test(plz) ? plz[0] : "4";
     return {
       traeger: radio("traeger"), menge: val("menge"), kessel: $("kessel").value, ww: $("ww").checked,
       region: region, plzOk: region === plz[0], tnorm: val("tnorm"), wp: radio("wp"),
-      preisStrom: val("pStrom"), preisGas: val("pGas"), preisOel: val("pOel")
+      ende: $("ende-j").value && $("ende-m").value ? $("ende-j").value + "-" + $("ende-m").value : null,
+      jahre: +$("jahre").value, zaehler: $("zaehler").value,
+      preisStrom: val("pStrom"), preisGas: val("pGas"), preisOel: val("pOel"), grundGas: val("gGas"), grundWP: val("gWP")
     };
   }
 
@@ -37,9 +47,11 @@
     var p = eingaben(), oel = p.traeger === "oel";
     $("menge-l").textContent = oel ? "Ölverbrauch im Jahr in Litern" : "Gasverbrauch im Jahr in kWh";
     $("menge").step = oel ? "50" : "100";
-    $("pGas-f").hidden = oel; $("pOel-f").hidden = !oel;
+    $("pGas-f").hidden = oel; $("pOel-f").hidden = !oel; $("gGas-f").hidden = oel;
+    $("gWP-f").hidden = p.zaehler !== "eigen";
+    $("pStrom").placeholder = nf1.format(p.zaehler === "eigen" ? Q.preisStromWP.v : Q.preisStrom.v);
     $("a-alt20-f").hidden = oel;
-    $("o-alt-l").textContent = oel ? "Öl im Jahr bisher" : "Gas im Jahr bisher";
+    $("o-alt-l").textContent = oel ? "Öl im mittleren Jahr" : "Gas im mittleren Jahr";
 
     var warn = $("o-warn"); warn.hidden = true;
     if (!(p.menge > 0)) { leer("Trag deinen Verbrauch ein."); return; }
@@ -54,23 +66,39 @@
     $("o-s").textContent = r100(r.strom);
     $("o-ka").textContent = r.kostenAlt === null ? "Ölpreis fehlt" : r10(r.kostenAlt);
     $("o-kw").textContent = r10(r.kostenWP);
-    var pS = p.preisStrom === p.preisStrom ? p.preisStrom : Q.preisStrom.v;
-    $("o-note").textContent = "Annahmen: Jahresnutzungsgrad " + nf1.format(r.eta * 100) + " %, " +
+    var pS = r.preisStrom, alt = oel ? "Öl" : "Gas";
+    var u = $("o-urteil");
+    if (r.urteil === "wp") u.textContent = "In einem mittleren Jahr kostet die Wärmepumpe rund " + r10(r.differenz) + "\u00a0€ weniger als " + alt + ".";
+    else if (r.urteil === "alt") u.textContent = alt + " kostet in einem mittleren Jahr rund " + r10(-r.differenz) + "\u00a0€ weniger als die Wärmepumpe. Bei diesen Preisen spart die Wärmepumpe keine laufenden Kosten.";
+    else if (r.urteil === "gleich") u.textContent = "In einem mittleren Jahr kosten beide gleich viel.";
+    else u.textContent = "";
+    var wtr = "";
+    if (r.wetter && r.wetter.faktor) {
+      var proz = Math.round((r.faktor - 1) * 100);
+      wtr = "Wetter " + mText(r.wetter.von) + " bis " + mText(r.wetter.bis) + ": " +
+        (proz === 0 ? "so kalt wie ein mittleres Jahr. " : Math.abs(proz) + " % " + (proz < 0 ? "weniger" : "mehr") +
+        " Heizgradstunden als im mittleren Jahr, deshalb rechnet klarheizen die Raumwärme " + (proz < 0 ? "hoch. " : "herunter. "));
+    } else if (!r.wetter) wtr = "Ohne Abrechnungszeitraum rechnet klarheizen, als passe dein Verbrauch zu einem mittleren Jahr. ";
+    $("o-note").textContent = wtr + "Annahmen: Jahresnutzungsgrad " + nf1.format(r.eta * 100) + " %, " +
       (p.ww ? "Warmwasser " + r100(r.ww) + " kWh, " : "ohne Warmwasser, ") +
       (p.wp === "sole" ? "Erdwärme" : "Luft-Wasser") + " mit Jahresarbeitszahl " + nf1.format(r.jaz) +
       ", Strom " + nf1.format(pS) + " ct/kWh" +
       (oel ? (r.kostenAlt === null ? "" : ", Öl " + nf0.format(p.preisOel) + " € je 100 Liter")
         : ", Gas " + nf1.format(p.preisGas === p.preisGas ? p.preisGas : Q.preisGas.v) + " ct/kWh") +
-      ". Arbeitspreise ohne Grundpreise. Quellen unten im Rechenweg.";
+      (p.grundGas > 0 && !oel ? ", Grundpreis Gas " + nf0.format(p.grundGas) + "\u00a0€" : "") +
+      (p.grundWP > 0 && p.zaehler === "eigen" ? ", Grundpreis Wärmepumpenzähler " + nf0.format(p.grundWP) + "\u00a0€" : "") +
+      ". Kosten für ein mittleres Jahr, ohne Wartung, Schornsteinfeger und Kaufpreis. Quellen unten im Rechenweg.";
     if (oel && r.kostenAlt === null) { warn.textContent = "Für den Kostenvergleich trag unter „Preise ändern“ deinen Ölpreis ein."; warn.hidden = false; }
     if (!p.plzOk && $("plz").value.trim() !== "") { warn.textContent = "Die Postleitzahl hat nicht 5 Ziffern, gerechnet wird mit Region 4."; warn.hidden = false; }
+    if (r.wetter && r.wetter.fehler === "frueh") { warn.textContent = "Wetterdaten für diesen Zeitraum gibt es erst ab Ende " + mText(r.wetter.erster) + ". Gerechnet wird mit einem mittleren Jahr."; warn.hidden = false; }
+    if (r.wetter && r.wetter.fehler === "spaet") { warn.textContent = "Wetterdaten reichen bis " + mText(r.wetter.letzter) + ". Gerechnet wird mit einem mittleren Jahr."; warn.hidden = false; }
 
     ampel(p, r);
   }
 
   function leer(msg) {
     ["o-hl", "o-w", "o-s", "o-ka", "o-kw"].forEach(function (id) { $(id).textContent = "…"; });
-    $("o-hl-sub").textContent = ""; $("o-note").textContent = "";
+    $("o-hl-sub").textContent = ""; $("o-note").textContent = ""; $("o-urteil").textContent = "";
     var w = $("o-warn"); w.textContent = msg; w.hidden = false;
     ["leistung", "preis", "foerderung", "vorlauf"].forEach(function (k) { setLamp(k, null, ""); });
   }
@@ -81,9 +109,15 @@
     var res = H.ampel(p, r, a);
 
     var l = res.leistung;
-    setLamp("leistung", l && l.f, l ? "Angebot " + nf1.format(a.kw) + " kW, klarheizen " + nf1.format(r.heizlast) +
-      " kW, also " + nf0.format(l.verh * 100) + " %." + (l.verh > 1.3 ? " Eine größere Wärmepumpe kostet meist mehr. Frag, wie die Leistung berechnet wurde." : l.verh < 0.8 ? " An den kältesten Tagen müsste dann der Heizstab helfen. Frag nach der Heizlastberechnung." : "")
-      : "Trag die Heizleistung aus dem Angebot ein.");
+    var lt = "";
+    if (l) {
+      lt = "Angebot " + nf1.format(a.kw) + " kW, klarheizen " + nf1.format(r.heizlast) + " kW, also " + nf0.format(l.verh * 100) +
+        " %. Grün wäre " + nf0.format(l.gruen[0] * 100) + " bis " + nf0.format(l.gruen[1] * 100) + " %.";
+      if (l.verh > l.gruen[1]) lt += " Eine größere Wärmepumpe kostet meist mehr. Frag, wie die Leistung berechnet wurde.";
+      if (l.verh < l.gruen[0]) lt += " Bei dieser Leistung müsste der Heizstab im mittleren Jahr bis zu rund " + r10(l.heizstab) +
+        " kWh Wärme liefern, das kostet bis zu " + r10(l.heizstabKosten) + "\u00a0€ mehr Strom. Frag nach der Heizlastberechnung.";
+    }
+    setLamp("leistung", l && l.f, l ? lt : "Trag die Heizleistung aus dem Angebot ein.");
 
     var pr = res.preis;
     if (pr && pr.f === "x") setLamp("preis", null, "Für Erdwärme fehlen offene Vergleichsdaten.");
