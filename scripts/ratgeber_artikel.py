@@ -1,0 +1,271 @@
+# Ratgeber-Artikel für klarheizen.de. Bauen: python3 scripts/build_ratgeber.py
+# Zahlen: aus heat.js (Prüfung: node --test test/ratgeber.test.js) oder mit Quelle im Text.
+# Regeln: Öl und Gas nennen, eine Bitte (der Rechner), kein Newsletter, keine Rendite-Versprechen,
+# Politisches mit Stand und Quelle, keine Geviertstriche.
+
+Q_DBU = "Deutsche Bundesstiftung Umwelt, Feldtest AZ 14133: Jahresnutzungsgrad Gas-Brennwertkessel 86,6 %, Niedertemperaturkessel 75,3 %, jeweils bezogen auf den Brennwert"
+Q_KFW_OEL = "KfW, Infoblatt CO₂-Faktoren (Stand 06/2026), Tabelle 3: Heizöl EL 10 kWh je Liter (Heizwert), Umrechnung Brennwert in Heizwert 0,938"
+Q_WW = "Fraunhofer ISE, WPsmart im Bestand, Schlussbericht S. 55: Warmwasser im Median 3,1 kWh je Tag und Wohneinheit (55 Gebäude)"
+Q_PVGIS = "PVGIS 5.3 © Europäische Union, Lufttemperatur aus ERA5, stündlich 2005 bis 2023, ausgewertet je PLZ-Region von klarheizen"
+Q_FEBOP = "klarheizen-Prüfung an Messdaten des Projekts FeBOp (ISFH), 42 Haus-Jahre in Mehrfamilienhäusern mit Gaskessel, 08.12.2026"
+Q_JAZ = "Fraunhofer ISE, Pressemitteilung vom 20.11.2025: Jahresarbeitszahl im Bestand, Luft-Wasser im Mittel 3,4 (2,6 bis 4,9), Erdreich im Mittel 4,3 (3,6 bis 5,4)"
+Q_BNETZA = "Bundesnetzagentur, Monitoringbericht 2026, S. 33: Wärmepumpenstrom für Haushalte im Durchschnitt 31,16 ct/kWh zum 01.04.2026, mit getrenntem Zähler 25,99 ct/kWh"
+Q_BDEW = "BDEW, Quick Check Gas- und Strompreise vom 25.11.2026: Einfamilienhaus mit 20.000 kWh im Jahr, Neuverträge, 14,9 ct/kWh"
+Q_EU811 = "Verordnung (EU) 811/2013, Art. 2: Niedertemperaturanwendung 35 °C, Mitteltemperaturanwendung 55 °C"
+Q_GMODG = 'Gleiss Lutz, <a href="https://www.gleisslutz.com/de/know-how/ueberblick-ueber-das-neue-gebaeudemodernisierungsgesetz">Überblick über das neue Gebäudemodernisierungsgesetz</a> (21.08.2026), abgerufen 08.12.2026'
+Q_KFW458 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für Privatpersonen (458)</a>, Stand der Seite 08.12.2026'
+
+BEISPIEL = ("Annahmen, wenn nicht anders genannt: Gas-Brennwertkessel, Warmwasser lief über die Heizung, "
+            "Region 4 (Ruhrgebiet, Niederrhein, Münsterland, Westfalen) mit −8,1 °C Normaußentemperatur.")
+
+ARTIKEL = [
+    {
+        "slug": "heizlast-berechnen",
+        "kurz": "Heizlast aus dem Verbrauch",
+        "title": "Heizlast berechnen aus dem Öl- oder Gasverbrauch | klarheizen",
+        "h1": "Heizlast berechnen: Wie viel kW braucht dein Haus?",
+        "desc": "Die Heizlast steckt in deiner Öl- oder Gasrechnung. So rechnest du aus dem Jahresverbrauch die kW für die Wärmepumpe, mit Beispiel und Tabelle.",
+        "datum": "2026-12-08",
+        "meta": "Alle Zahlen aus dem klarheizen-Rechner, Annahmen jeweils dabei.",
+        "teaser": "Vom Öl- oder Gasverbrauch in vier Schritten zur Heizleistung.",
+        "lead": "Deine Öl- oder Gasrechnung ist die längste Messung, die es zu deinem Haus gibt. Wer bisher 20.000 kWh Gas im Jahr verbraucht hat, braucht nach dieser Rechnung rund 7,1 kW Heizleistung (Annahmen unten).",
+        "body": """
+<p>Die Heizlast ist die Leistung, die dein Haus am kältesten Tag braucht, damit es drinnen warm bleibt. Nach ihr richtet sich, wie groß die Wärmepumpe sein muss. Fachbetriebe rechnen sie raumweise nach DIN/TS 12831-1, aus Wandflächen, Fenstern und Dämmwerten. Dein Verbrauch kommt von der anderen Seite: Er zeigt, wie viel Wärme das Haus in echten Wintern tatsächlich verloren hat, mit allem, was in keiner Tabelle steht. Undichte Fenster, dein Lüften und die Temperatur, die du magst, sind darin schon enthalten.</p>
+
+<h2 id="schritte" data-toc="Die vier Schritte">In vier Schritten vom Verbrauch zur Heizlast</h2>
+<ol class="rg-steps">
+<li><strong>Wärme statt Brennstoff.</strong> Der Kessel macht nicht aus jeder kWh Gas eine kWh Wärme. Ein Brennwertkessel schafft im Feldtest der Deutschen Bundesstiftung Umwelt 86,6 %, ein älterer Niedertemperaturkessel 75,3 %. Öl in Litern rechnest du über 10 kWh je Liter (Heizwert) und den Faktor 0,938 auf den Brennwert um, dann gilt derselbe Nutzungsgrad.</li>
+<li><strong>Warmwasser abziehen.</strong> Lief das Warmwasser über den Kessel, steckt es im Verbrauch. Im Feldtest des Fraunhofer ISE waren es im Median 3,1 kWh am Tag, also 1.132 kWh im Jahr. Was übrig bleibt, ist Raumwärme.</li>
+<li><strong>Aufs Wetter verteilen.</strong> Geheizt wird, wenn es draußen kälter als etwa 16 °C ist, und je kälter, desto mehr. Zählt man für jede Stunde eines Jahres die Grad unter 16 °C zusammen, erhält man die Gradstunden. Raumwärme geteilt durch Gradstunden ergibt, wie viel Leistung dein Haus je Grad Temperaturunterschied braucht.</li>
+<li><strong>Bis zum kältesten Tag hochrechnen.</strong> Diese Leistung je Grad mal den Abstand zwischen 16 °C und der Normaußentemperatur ergibt die Heizlast. Die Normaußentemperatur ist der kalte Wert, mit dem für deinen Ort ausgelegt wird.</li>
+</ol>
+
+<div class="rg-calc">
+<p>Beispiel: 20.000 kWh Gas im Jahr, Brennwertkessel, Warmwasser über die Heizung, Region 4.</p>
+<p>20.000 kWh × 86,6 % = 17.320 kWh Wärme</p>
+<p>17.320 kWh − 1.132 kWh Warmwasser = 16.189 kWh Raumwärme</p>
+<p>16.189 kWh ÷ 55.111 Gradstunden = 0,294 kW je Grad</p>
+<p class="rg-result">0,294 kW × (16 °C − (−8,1 °C)) = 7,1 kW Heizlast</p>
+</div>
+<p class="rg-note">Die 55.111 Gradstunden sind das Mittel der Jahre 2005 bis 2023 für Region 4, berechnet aus stündlichen Temperaturen von PVGIS. Die Basis 16 °C hat klarheizen an Messdaten aus 42 Haus-Jahren geprüft, dort lag die gemessene Heizgrenze im Median bei 16,4 °C.</p>
+
+<h2 id="tabelle" data-toc="Tabelle Gas und Öl">Heizlast nach Verbrauch: Tabelle für Gas und Öl</h2>
+<div class="rg-table"><table>
+<caption>Gas, Verbrauch laut Rechnung in kWh</caption>
+<thead><tr><th>Gasverbrauch im Jahr</th><th class="num">Wärme im Haus</th><th class="num">Heizlast</th></tr></thead>
+<tbody>
+<tr><td>12.000 kWh</td><td class="num">10.400 kWh</td><td class="num">4,0 kW</td></tr>
+<tr><td>15.000 kWh</td><td class="num">13.000 kWh</td><td class="num">5,2 kW</td></tr>
+<tr class="hl"><td>20.000 kWh</td><td class="num">17.300 kWh</td><td class="num">7,1 kW</td></tr>
+<tr><td>25.000 kWh</td><td class="num">21.700 kWh</td><td class="num">9,0 kW</td></tr>
+<tr><td>30.000 kWh</td><td class="num">26.000 kWh</td><td class="num">10,9 kW</td></tr>
+</tbody></table></div>
+<div class="rg-table"><table>
+<caption>Öl, Verbrauch in Litern</caption>
+<thead><tr><th>Ölverbrauch im Jahr</th><th class="num">Wärme im Haus</th><th class="num">Heizlast</th></tr></thead>
+<tbody>
+<tr><td>1.500 Liter</td><td class="num">13.800 kWh</td><td class="num">5,6 kW</td></tr>
+<tr><td>2.000 Liter</td><td class="num">18.500 kWh</td><td class="num">7,6 kW</td></tr>
+<tr><td>2.500 Liter</td><td class="num">23.100 kWh</td><td class="num">9,6 kW</td></tr>
+<tr><td>3.000 Liter</td><td class="num">27.700 kWh</td><td class="num">11,6 kW</td></tr>
+</tbody></table></div>
+<p class="rg-note">""" + BEISPIEL + """ Mit einem älteren Niedertemperaturkessel kommt bei gleichem Verbrauch weniger Wärme im Haus an, die Heizlast fällt dann kleiner aus: bei 20.000 kWh Gas 6,1 kW statt 7,1 kW.</p>
+
+<h2 id="region" data-toc="Heizlast je Region">Kälter wohnen heißt nicht automatisch mehr kW</h2>
+<p>Bei gleichem Verbrauch liegt ein Haus in Oberbayern nicht über einem Haus in Hamburg. In einer kalten Region verteilt sich derselbe Verbrauch auf mehr Gradstunden, die Leistung je Grad ist also kleiner. Dafür ist der kälteste Tag kälter. Beides gleicht sich zum großen Teil aus.</p>
+<div class="rg-table"><table>
+<caption>20.000 kWh Gas, Brennwertkessel, Warmwasser über die Heizung</caption>
+<thead><tr><th>PLZ-Region</th><th class="num">Normaußen&shy;temperatur</th><th class="num">Heizlast</th></tr></thead>
+<tbody>
+<tr><td>0: Sachsen, Thüringen-Ost, Sachsen-Anhalt-Süd</td><td class="num">−11,3 °C</td><td class="num">7,2 kW</td></tr>
+<tr><td>1: Berlin, Brandenburg, Mecklenburg-Vorpommern</td><td class="num">−12,2 °C</td><td class="num">7,5 kW</td></tr>
+<tr><td>2: Hamburg, Schleswig-Holstein, Bremen, Niedersachsen-Nord</td><td class="num">−8,1 °C</td><td class="num">6,6 kW</td></tr>
+<tr><td>3: Hannover, Braunschweig, Magdeburg, Kassel</td><td class="num">−10,5 °C</td><td class="num">6,6 kW</td></tr>
+<tr class="hl"><td>4: Ruhrgebiet, Niederrhein, Münsterland, Westfalen</td><td class="num">−8,1 °C</td><td class="num">7,1 kW</td></tr>
+<tr><td>5: Köln, Bonn, Aachen, Koblenz, Trier</td><td class="num">−9,1 °C</td><td class="num">6,2 kW</td></tr>
+<tr><td>6: Rhein-Main, Pfalz, Saarland, Mannheim</td><td class="num">−7,5 °C</td><td class="num">7,0 kW</td></tr>
+<tr><td>7: Stuttgart, Baden, Bodensee</td><td class="num">−12,1 °C</td><td class="num">7,0 kW</td></tr>
+<tr><td>8: München, Augsburg, Allgäu, Oberbayern</td><td class="num">−11,4 °C</td><td class="num">6,4 kW</td></tr>
+<tr><td>9: Nürnberg, Würzburg, Franken, Thüringen-Süd</td><td class="num">−11,0 °C</td><td class="num">6,9 kW</td></tr>
+</tbody></table></div>
+<p class="rg-note">Normaußentemperatur je Region aus denselben Wetterdaten: das tiefste Zwei-Tages-Mittel, das in 20 Jahren 10-mal erreicht wurde.</p>
+
+<h2 id="normaussentemperatur" data-toc="Normaußentemperatur">Die Normaußentemperatur verschiebt das Ergebnis</h2>
+<p>Die Wetterdaten seit 2005 sind milder als die Jahre hinter den Normtabellen, und das Wetter-Gitter glättet Kältespitzen. Die Normaußentemperatur aus PVGIS liegt deshalb meist 2 bis 4 Grad über dem Wert, mit dem Fachbetriebe nach DIN/TS 12831-1 rechnen. Für das Beispielhaus macht das einen spürbaren Unterschied:</p>
+<div class="rg-table"><table>
+<caption>20.000 kWh Gas, Region 4, verschiedene Normaußentemperaturen</caption>
+<thead><tr><th>Normaußentemperatur</th><th class="num">Heizlast</th></tr></thead>
+<tbody>
+<tr class="hl"><td>−8,1 °C (Wert der Region aus PVGIS)</td><td class="num">7,1 kW</td></tr>
+<tr><td>−10 °C</td><td class="num">7,6 kW</td></tr>
+<tr><td>−12 °C</td><td class="num">8,2 kW</td></tr>
+</tbody></table></div>
+<p>Steht in deinem Angebot oder in einer Heizlastberechnung eine Normaußentemperatur, nimm diese. Dann vergleichst du mit dem Betrieb auf derselben Grundlage. Die volle Heizlast braucht das Haus übrigens selten: Im Beispiel sind es nur an rund 1.700 Stunden im Jahr mehr als die Hälfte davon.</p>
+
+<h2 id="grenzen" data-toc="Wann es danebenliegt">Wann diese Rechnung danebenliegt</h2>
+<ul>
+<li>Du hast seit der Abrechnung gedämmt oder Fenster getauscht. Dann ist der alte Verbrauch zu hoch.</li>
+<li>Ein Kamin oder Holzofen hat mitgeheizt. Diese Wärme fehlt in der Öl- oder Gasrechnung, die Heizlast fällt zu klein aus.</li>
+<li>Das Haus stand teilweise leer, oder es wohnen jetzt mehr Leute darin. Nimm dann ein Jahr, das zu heute passt.</li>
+<li>Das Warmwasser kam aus einem Durchlauferhitzer. Dann darf nichts abgezogen werden.</li>
+<li>Die Nutzungsgrade sind an Gaskesseln gemessen. Für Ölkessel nimmt klarheizen dieselben Werte an, eine eigene Messreihe gibt es dafür nicht.</li>
+</ul>
+""",
+        "faq": [
+            ("Wie genau ist die Heizlast aus dem Verbrauch?",
+             "Der Weg vom Verbrauch zur Raumwärme ist an Messdaten aus 42 Haus-Jahren in Mehrfamilienhäusern mit Gaskessel geprüft: Die Raumwärme im Jahr lag im Median 0,6 % neben der Messung. Für Einfamilienhäuser mit Öl- oder Gasheizung gibt es dazu keine offenen Messdaten. Die größte Unsicherheit ist meist die Normaußentemperatur."),
+            ("Brauche ich trotzdem eine Heizlastberechnung vom Fachbetrieb?",
+             "Ja. Der Fachbetrieb rechnet raumweise nach DIN/TS 12831-1 und legt damit auch Heizkörper und hydraulischen Abgleich aus. Die Rechnung aus dem Verbrauch ist deine Gegenrechnung, mit der du prüfst, ob die angebotene Leistung zum Haus passt."),
+            ("Welchen Verbrauch soll ich nehmen?",
+             "Bei Gas die kWh von der Jahresabrechnung, am besten das Mittel aus zwei oder drei Jahren. Bei Öl zählst du die getankten Liter über mehrere Jahre zusammen und teilst durch die Zahl der Jahre, weil eine Tankfüllung selten genau ein Jahr reicht."),
+        ],
+        "ask": ("Rechne dein eigenes Haus durch",
+                "Der Rechner macht die vier Schritte mit deinem Verbrauch und dem Wetter deiner Postleitzahl. Die Ampel zeigt dir dazu, ob die Heizleistung in deinem Angebot passt."),
+        "quellen": [Q_DBU, Q_KFW_OEL, Q_WW, Q_PVGIS, Q_FEBOP],
+    },
+    {
+        "slug": "waermepumpe-altbau",
+        "kurz": "Wärmepumpe im Altbau",
+        "title": "Wärmepumpe im Altbau: Wann passt sie? | klarheizen",
+        "h1": "Wärmepumpe im Altbau: Wann passt sie?",
+        "desc": "Über die Wärmepumpe im Altbau entscheidet die Vorlauftemperatur, nicht das Baujahr. So prüfst du dein Haus, mit Beispielrechnung für Öl und Gas.",
+        "datum": "2026-12-08",
+        "meta": "Beispielzahlen aus dem klarheizen-Rechner, Politik mit Quelle.",
+        "teaser": "Warum die Vorlauftemperatur mehr zählt als das Baujahr.",
+        "lead": "Ob eine Wärmepumpe in deinen Altbau passt, hängt vor allem davon ab, wie warm das Heizwasser am kältesten Tag sein muss. Die EU prüft Wärmepumpen bei 35 °C und bei 55 °C Vorlauf. Je näher dein Haus an 35 °C kommt, desto weniger Strom braucht sie.",
+        "body": """
+<h2 id="vorlauf" data-toc="Vorlauftemperatur">Die Vorlauftemperatur entscheidet</h2>
+<p>Eine Wärmepumpe holt Wärme aus Luft oder Erdreich und hebt sie auf die Temperatur, die deine Heizkörper brauchen. Je höher sie heben muss, desto mehr Strom kostet jede kWh Wärme. Ein Haus von 1960 mit großen Heizkörpern kann deshalb besser passen als eines von 1995 mit knapp ausgelegten.</p>
+<p>Die EU-Verordnung 811/2013 prüft Wärmepumpen bei zwei Vorlauftemperaturen: 35 °C für Fußbodenheizung und sehr große Heizkörper, 55 °C für normale Heizkörper. Je höher der Vorlauf, desto kleiner die Jahresarbeitszahl. Wie groß die Unterschiede in echten Häusern sind, zeigt der Feldtest des Fraunhofer ISE: Luft-Wasser-Wärmepumpen im Bestand kamen im Mittel auf eine Jahresarbeitszahl von 3,4, die Spanne reichte von 2,6 bis 4,9. Bei Erdwärme waren es im Mittel 4,3.</p>
+
+<h2 id="test" data-toc="Test im Winter">So findest du deine Vorlauftemperatur heraus</h2>
+<p>Das geht mit deiner jetzigen Öl- oder Gasheizung, am besten in einer kalten Woche:</p>
+<ol class="rg-steps">
+<li>Lies am Kessel die Heizkurve oder die aktuelle Vorlauftemperatur ab und notiere die Außentemperatur dazu.</li>
+<li>Senk die Heizkurve in kleinen Schritten und warte nach jedem Schritt, bis sich die Räume eingependelt haben.</li>
+<li>Dreh dabei alle Thermostatventile ganz auf. Wird ein Raum nicht mehr warm, hast du deine Grenze gefunden und weißt, welcher Heizkörper sie setzt.</li>
+</ol>
+<p>Bremst nur ein Raum, kann ein größerer Heizkörper dort den Vorlauf für das ganze Haus senken. Frag im Angebotsgespräch, mit welcher Vorlauftemperatur der Betrieb rechnet und ob er einzelne Heizkörper tauschen würde.</p>
+
+<h2 id="beispiel" data-toc="Beispiel 30.000 kWh">Beispiel: Altbau mit 30.000 kWh Gas</h2>
+<p>Ein älteres Haus mit Niedertemperaturkessel, 30.000 kWh Gas im Jahr, Warmwasser über die Heizung, Region 4. Nach klarheizen kommen davon 22.590 kWh als Wärme im Haus an, die Heizlast liegt bei 9,4 kW. Wie viel Strom eine Luft-Wasser-Wärmepumpe dafür braucht, hängt an der Jahresarbeitszahl:</p>
+<div class="rg-table"><table>
+<caption>22.590 kWh Wärme im Jahr, Luft-Wasser-Wärmepumpe</caption>
+<thead><tr><th>Jahresarbeitszahl</th><th class="num">Strom im Jahr</th><th class="num">Stromkosten</th></tr></thead>
+<tbody>
+<tr><td>2,6 (unterer Rand im Feldtest)</td><td class="num">8.690 kWh</td><td class="num">2.710 €</td></tr>
+<tr class="hl"><td>3,4 (Mittel im Feldtest)</td><td class="num">6.640 kWh</td><td class="num">2.070 €</td></tr>
+<tr><td>4,9 (oberer Rand im Feldtest)</td><td class="num">4.610 kWh</td><td class="num">1.440 €</td></tr>
+</tbody></table></div>
+<p class="rg-note">Strompreis 31,2 ct/kWh (Bundesnetzagentur, Wärmepumpenstrom, Stand 01.04.2026), nur Arbeitspreis, ohne Grundpreis, Wartung und Anschaffung. Zum Vergleich: Die 30.000 kWh Gas kosten bei 14,9 ct/kWh (BDEW, Neuverträge, 25.11.2026) 4.470 € Arbeitspreis. Das ist eine Beispielrechnung für ein Haus, keine Zusage für deins.</p>
+<p>Zwischen dem unteren und dem oberen Rand liegen über 4.000 kWh Strom im Jahr. Den größten Teil davon entscheidet die Vorlauftemperatur. Mit Erdwärme und der mittleren Jahresarbeitszahl von 4,3 wären es im Beispiel 5.250 kWh.</p>
+
+<h2 id="heizlast" data-toc="Heizleistung">Die Heizleistung ist oft kleiner als gedacht</h2>
+<p>Die Heizleistung im Angebot sollte zum Haus passen, nicht zur Leistung des alten Kessels. Wie du die Heizlast aus deinem Öl- oder Gasverbrauch selbst nachrechnest, steht im Artikel <a href="/ratgeber/heizlast-berechnen/">Heizlast berechnen</a>. Liegt das Angebot deutlich darüber, frag, wie die Leistung bestimmt wurde. Eine zu große Wärmepumpe kostet in der Anschaffung mehr.</p>
+
+<h2 id="eher-nicht" data-toc="Wann eher nicht">Wann eher nicht</h2>
+<ul>
+<li>Dein Haus wird auch nach dem Test unter 55 °C Vorlauf nicht warm, und Heizkörper tauschen oder dämmen kommt nicht in Frage.</li>
+<li>Dein Haus wird teilweise mit Einzelöfen oder Nachtspeichern geheizt, und ein Heizwassernetz fehlt in diesen Räumen.</li>
+</ul>
+<p>Dann kann eine Öl- oder Gasheizung für dein Haus die bessere Wahl bleiben. Rechtlich ist das wieder möglich. Stand 08.12.2026: Das Gebäudemodernisierungsgesetz wurde am 28.07.2026 verkündet und gilt seit 29.07.2026. Die 65-%-Regel ist entfallen, neue Öl- und Gasheizungen sind im Bestand wieder erlaubt. Sie müssen aber steigende Anteile klimaneutraler Brennstoffe nutzen: ab 2029 mindestens 10 %, ab 2030 15 %, ab 2035 30 %, ab 2040 60 % (§ 43 GModG, Quelle unten). Was diese Brennstoffe kosten werden, weiß heute niemand, deshalb rechnet klarheizen sie nicht ein. Eine Quote für grünes Gas und grünes Heizöl bei den Lieferanten ist angekündigt, aber noch nicht beschlossen.</p>
+""",
+        "faq": [
+            ("Muss ich vor der Wärmepumpe dämmen?",
+             "Nicht unbedingt. Entscheidend ist, ob das Haus mit einer Vorlauftemperatur bis 55 °C warm wird. Dämmung senkt Heizlast und Vorlauf, manchmal reicht ein größerer Heizkörper in dem Raum, der zuerst kalt bleibt."),
+            ("Brauche ich im Altbau eine Fußbodenheizung?",
+             "Nein. Normale Heizkörper funktionieren, wenn sie groß genug für eine niedrige Vorlauftemperatur sind. Fußbodenheizung erlaubt besonders niedrige Temperaturen um 35 °C und damit weniger Strom, ist für eine Wärmepumpe aber keine Voraussetzung."),
+            ("Welche Förderung gibt es für die Wärmepumpe im Altbau?",
+             "Stand 08.12.2026 laut KfW (Programm 458): 30 % Grundförderung, dazu 16 % Klimageschwindigkeitsbonus, wenn du selbst im Haus wohnst und etwa eine Ölheizung oder eine mindestens 20 Jahre alte Gasheizung ersetzt, und bis zu 40 % Einkommensbonus. Zusammen höchstens 80 % von förderfähigen Kosten bis 28.000 € für die erste Wohneinheit. Für Anträge ab 01.02.2027 sinken Bonus und Höchstbetrag halbjährlich, zuerst auf 12 % und 27.250 €. Ein zusätzlicher Bonus für Wärmepumpen aus der EU ist angekündigt, aber noch nicht beschlossen."),
+        ],
+        "ask": ("Prüf dein Altbau-Angebot",
+                "Trag deinen Öl- oder Gasverbrauch und die Werte aus dem Angebot ein. Die Ampel bewertet Heizleistung, Preis, Förderung und Vorlauftemperatur."),
+        "quellen": [Q_EU811, Q_JAZ, Q_DBU, Q_WW, Q_PVGIS, Q_BNETZA, Q_BDEW, Q_GMODG, Q_KFW458],
+    },
+    {
+        "slug": "waermepumpe-stromverbrauch",
+        "kurz": "Stromverbrauch der Wärmepumpe",
+        "title": "Wie viel Strom braucht eine Wärmepumpe? | klarheizen",
+        "h1": "Wie viel Strom braucht eine Wärmepumpe im Einfamilienhaus?",
+        "desc": "Wärme geteilt durch Jahresarbeitszahl: Bei 20.000 kWh Gas braucht eine Luft-Wasser-Wärmepumpe rund 5.100 kWh Strom im Jahr. Tabelle für Öl und Gas.",
+        "datum": "2026-12-08",
+        "meta": "Alle Zahlen aus dem klarheizen-Rechner, Annahmen jeweils dabei.",
+        "teaser": "Vom Öl- oder Gasverbrauch zum Strom und zu den Kosten im Jahr.",
+        "lead": "Der Strom einer Wärmepumpe ist die Wärme, die dein Haus braucht, geteilt durch die Jahresarbeitszahl. Wer bisher 20.000 kWh Gas verbraucht hat, landet mit einer Luft-Wasser-Wärmepumpe bei rund 5.100 kWh Strom im Jahr, mit Erdwärme bei rund 4.000 kWh (Annahmen unten).",
+        "body": """
+<h2 id="formel" data-toc="Die Rechnung">Die Rechnung in zwei Schritten</h2>
+<p>Erst rechnest du aus, wie viel Wärme dein Haus bisher bekommen hat: Öl- oder Gasverbrauch mal Nutzungsgrad des Kessels. Bei einem Brennwertkessel sind das laut Feldtest der Deutschen Bundesstiftung Umwelt 86,6 % des Verbrauchs. Diese Wärme muss die Wärmepumpe künftig liefern, Warmwasser eingeschlossen.</p>
+<p>Dann teilst du durch die Jahresarbeitszahl. Sie sagt, wie viel kWh Wärme die Wärmepumpe im Jahresmittel aus einer kWh Strom macht. Im Feldtest des Fraunhofer ISE lag sie bei Luft-Wasser-Wärmepumpen im Bestand im Mittel bei 3,4, bei Erdwärme bei 4,3.</p>
+<div class="rg-calc">
+<p>Beispiel: 20.000 kWh Gas, Brennwertkessel</p>
+<p>20.000 kWh × 86,6 % = 17.320 kWh Wärme</p>
+<p class="rg-result">17.320 kWh ÷ 3,4 = 5.094 kWh Strom (Luft-Wasser)</p>
+<p>17.320 kWh ÷ 4,3 = 4.028 kWh Strom (Erdwärme)</p>
+</div>
+
+<h2 id="tabelle" data-toc="Tabelle Gas und Öl">Stromverbrauch nach bisherigem Öl- oder Gasverbrauch</h2>
+<div class="rg-table"><table>
+<caption>Gas, Verbrauch laut Rechnung</caption>
+<thead><tr><th>Gas im Jahr</th><th class="num">Wärme</th><th class="num">Strom Luft-Wasser</th><th class="num">Strom Erdwärme</th></tr></thead>
+<tbody>
+<tr><td>12.000 kWh</td><td class="num">10.400 kWh</td><td class="num">3.100 kWh</td><td class="num">2.400 kWh</td></tr>
+<tr><td>15.000 kWh</td><td class="num">13.000 kWh</td><td class="num">3.800 kWh</td><td class="num">3.000 kWh</td></tr>
+<tr class="hl"><td>20.000 kWh</td><td class="num">17.300 kWh</td><td class="num">5.100 kWh</td><td class="num">4.000 kWh</td></tr>
+<tr><td>25.000 kWh</td><td class="num">21.700 kWh</td><td class="num">6.400 kWh</td><td class="num">5.000 kWh</td></tr>
+<tr><td>30.000 kWh</td><td class="num">26.000 kWh</td><td class="num">7.600 kWh</td><td class="num">6.000 kWh</td></tr>
+</tbody></table></div>
+<div class="rg-table"><table>
+<caption>Öl, Verbrauch in Litern</caption>
+<thead><tr><th>Öl im Jahr</th><th class="num">Wärme</th><th class="num">Strom Luft-Wasser</th><th class="num">Strom Erdwärme</th></tr></thead>
+<tbody>
+<tr><td>1.500 Liter</td><td class="num">13.800 kWh</td><td class="num">4.100 kWh</td><td class="num">3.200 kWh</td></tr>
+<tr><td>2.000 Liter</td><td class="num">18.500 kWh</td><td class="num">5.400 kWh</td><td class="num">4.300 kWh</td></tr>
+<tr><td>2.500 Liter</td><td class="num">23.100 kWh</td><td class="num">6.800 kWh</td><td class="num">5.400 kWh</td></tr>
+<tr><td>3.000 Liter</td><td class="num">27.700 kWh</td><td class="num">8.100 kWh</td><td class="num">6.400 kWh</td></tr>
+</tbody></table></div>
+<p class="rg-note">Annahmen: Brennwertkessel, Warmwasser lief über die Heizung und läuft künftig über die Wärmepumpe, Jahresarbeitszahl 3,4 (Luft-Wasser) und 4,3 (Erdwärme) aus dem Fraunhofer-Feldtest. Öl: 10 kWh je Liter (Heizwert), umgerechnet auf den Brennwert mit 0,938 (KfW). Werte auf 100 kWh gerundet.</p>
+
+<h2 id="kosten" data-toc="Kosten im Jahr">Was der Strom im Jahr kostet</h2>
+<p>Haushalte zahlten für Wärmepumpenstrom laut Bundesnetzagentur zum 01.04.2026 im Durchschnitt 31,16 ct/kWh, mit getrenntem Zähler 25,99 ct/kWh. Für das Beispielhaus mit 20.000 kWh Gas:</p>
+<div class="rg-table"><table>
+<caption>20.000 kWh Gas bisher, nur Arbeitspreise</caption>
+<thead><tr><th>Heizung</th><th class="num">Verbrauch</th><th class="num">Kosten im Jahr</th></tr></thead>
+<tbody>
+<tr><td>Gas bisher, 14,9 ct/kWh</td><td class="num">20.000 kWh</td><td class="num">2.980 €</td></tr>
+<tr class="hl"><td>Luft-Wasser, 31,2 ct/kWh</td><td class="num">5.094 kWh</td><td class="num">1.590 €</td></tr>
+<tr><td>Luft-Wasser, getrennter Zähler 25,99 ct/kWh</td><td class="num">5.094 kWh</td><td class="num">1.320 €</td></tr>
+<tr><td>Erdwärme, 31,2 ct/kWh</td><td class="num">4.028 kWh</td><td class="num">1.260 €</td></tr>
+</tbody></table></div>
+<p class="rg-note">Gaspreis: BDEW, Neuverträge für ein Einfamilienhaus mit 20.000 kWh, 25.11.2026. Ohne Grundpreise, Zählermiete, Wartung, Schornsteinfeger und Anschaffung. Ein getrennter Zähler hat einen eigenen Grundpreis. Das ist eine Beispielrechnung, keine Zusage für dein Haus. Für Öl rechnest du mit deinem Preis aus der letzten Rechnung: Bei 2.000 Litern macht jeder Euro je 100 Liter 20 € im Jahr aus.</p>
+
+<h2 id="winter" data-toc="Strom im Winter">Fast die Hälfte im Dezember, Januar und Februar</h2>
+<p>Die Wärmepumpe braucht den Strom dann, wenn geheizt wird. Im Beispielhaus fallen nach den Gradstunden von Region 4 rund 48 % der Jahreswärme in diese drei Monate. Im Januar sind es rund 880 kWh Strom, im Juli rund 60 kWh, fast nur für Warmwasser. Diese Monatswerte sind mit derselben Jahresarbeitszahl gerechnet. Im Winter arbeitet eine Luft-Wasser-Wärmepumpe schlechter als im Jahresmittel, der Winteranteil am Strom liegt deshalb eher noch etwas höher.</p>
+
+<h2 id="hoeher" data-toc="Was ihn erhöht">Was den Stromverbrauch nach oben treibt</h2>
+<ul>
+<li><strong>Hohe Vorlauftemperatur.</strong> Je wärmer das Heizwasser sein muss, desto kleiner die Jahresarbeitszahl. Im Fraunhofer-Feldtest reichte sie bei Luft-Wasser von 2,6 bis 4,9. Bei 20.000 kWh Gas sind das zwischen 6.660 und 3.530 kWh Strom. Mehr dazu im Artikel <a href="/ratgeber/waermepumpe-altbau/">Wärmepumpe im Altbau</a>.</li>
+<li><strong>Heizstab.</strong> Springt der elektrische Heizstab ein, macht er aus einer kWh Strom nur eine kWh Wärme. Bei einer zu knapp ausgelegten Wärmepumpe passiert das an kalten Tagen öfter.</li>
+<li><strong>Warmwasser mit hoher Temperatur.</strong> Wer den Speicher dauerhaft sehr heiß hält, senkt die Jahresarbeitszahl.</li>
+</ul>
+<p>Diese Rechnung trifft dein Haus nicht, wenn sich seit der Öl- oder Gasabrechnung viel geändert hat, etwa durch Dämmung, neue Fenster oder mehr Bewohner. Und die Jahresarbeitszahl ist ein Mittelwert aus dem Feldtest, keine Messung an deinem Haus. An einzelnen Häusern hat klarheizen den Strom der Wärmepumpe noch nicht geprüft.</p>
+""",
+        "faq": [
+            ("Lohnt sich ein eigener Zähler für die Wärmepumpe?",
+             "Das hängt am Grundpreis. Im Beispiel mit 5.094 kWh Strom macht der Unterschied im Arbeitspreis laut Bundesnetzagentur (31,16 zu 25,99 ct/kWh) rund 260 € im Jahr aus. Davon gehen der Grundpreis des zweiten Zählers und die Kosten für den Zählerplatz ab. Frag deinen Netzbetreiber und Stromanbieter nach beiden Zahlen."),
+            ("Wie viel Strom braucht eine Wärmepumpe pro Tag?",
+             "Das schwankt stark mit dem Wetter. Im Beispielhaus mit 20.000 kWh Gas sind es im Januar rund 880 kWh Strom im Monat, also um 28 kWh am Tag, im Juli rund 60 kWh im Monat, also um 2 kWh am Tag."),
+            ("Ist der Strom aus dem Rechner eine Garantie?",
+             "Nein. Die Rechnung nimmt den Mittelwert aus dem Feldtest des Fraunhofer ISE. Wie gut deine Wärmepumpe tatsächlich läuft, hängt an Vorlauftemperatur, Einstellung und Auslegung."),
+        ],
+        "ask": ("Rechne mit deinem eigenen Verbrauch",
+                "Der Rechner nimmt deinen Öl- oder Gasverbrauch, deine Postleitzahl und deinen Strompreis und zeigt Strom und Kosten der Wärmepumpe im Jahr."),
+        "quellen": [Q_DBU, Q_JAZ, Q_KFW_OEL, Q_WW, Q_PVGIS, Q_BNETZA, Q_BDEW],
+    },
+]
+
+UEBERSICHT = {
+    "title": "Ratgeber Wärmepumpe: Heizlast, Altbau, Strom | klarheizen",
+    "h1": "Ratgeber zur Wärmepumpe",
+    "desc": "Artikel von klarheizen zur Wärmepumpe: Heizlast aus dem Öl- oder Gasverbrauch, Wärmepumpe im Altbau, Stromverbrauch. Jede Zahl mit Rechenweg und Quelle.",
+    "lead": "Jede Zahl hier kommt aus dem Rechner oder aus einer genannten Quelle.",
+}

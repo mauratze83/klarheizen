@@ -1,0 +1,80 @@
+// Prüft die Zahlen in den Ratgeber-Artikeln gegen eine frische Rechnung mit heat.js.
+// node --test test/
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const H = require("../heat.js");
+
+const b = { traeger: "gas", menge: 20000, kessel: "brennwert", ww: true, region: "4", wp: "luft" };
+const nf = (v, d = 0) => v.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const r100 = (v) => nf(Math.round(v / 100) * 100);
+const r10 = (v) => nf(Math.round(v / 10) * 10);
+const seite = (slug) => fs.readFileSync(path.join(__dirname, "..", "ratgeber", slug, "index.html"), "utf8");
+const steht = (html, s) => assert.ok(html.includes(s), "fehlt im Artikel: " + s);
+
+test("Heizlast berechnen", () => {
+  const h = seite("heizlast-berechnen");
+  const r = H.rechne(b);
+  steht(h, nf(r.waerme) + " kWh Wärme");
+  steht(h, nf(Math.round(r.raum)) + " kWh Raumwärme");
+  steht(h, nf(r.gradstunden) + " Gradstunden");
+  steht(h, nf(r.steigung, 3) + " kW je Grad");
+  steht(h, nf(r.heizlast, 1) + " kW Heizlast");
+  steht(h, "rund " + r100(r.stundenUeberHalb) + " Stunden");
+  for (const m of [12000, 15000, 20000, 25000, 30000]) {
+    const x = H.rechne({ ...b, menge: m });
+    steht(h, `<td>${nf(m)} kWh</td><td class="num">${r100(x.waerme)} kWh</td><td class="num">${nf(x.heizlast, 1)} kW</td>`);
+  }
+  for (const l of [1500, 2000, 2500, 3000]) {
+    const x = H.rechne({ ...b, traeger: "oel", menge: l });
+    steht(h, `<td>${nf(l)} Liter</td><td class="num">${r100(x.waerme)} kWh</td><td class="num">${nf(x.heizlast, 1)} kW</td>`);
+  }
+  steht(h, nf(H.rechne({ ...b, kessel: "nt" }).heizlast, 1) + " kW statt");
+  for (const g of "0123456789") {
+    const x = H.rechne({ ...b, region: g });
+    steht(h, `<td class="num">${nf(x.tnorm, 1).replace("-", "−")} °C</td><td class="num">${nf(x.heizlast, 1)} kW</td>`);
+  }
+  for (const t of [-10, -12]) steht(h, nf(H.rechne({ ...b, tnorm: t }).heizlast, 1) + " kW");
+});
+
+test("Wärmepumpe im Altbau", () => {
+  const h = seite("waermepumpe-altbau");
+  const a = H.rechne({ ...b, menge: 30000, kessel: "nt" });
+  steht(h, nf(a.waerme) + " kWh als Wärme");
+  steht(h, nf(a.heizlast, 1) + " kW");
+  for (const j of [2.6, 3.4, 4.9]) {
+    const s = a.waerme / j;
+    steht(h, `<td class="num">${r10(s)} kWh</td><td class="num">${r10(s * H.QUELLEN.preisStrom.v / 100)} €</td>`);
+  }
+  steht(h, r10(a.kostenAlt) + " € Arbeitspreis");
+  steht(h, r10(H.rechne({ ...b, menge: 30000, kessel: "nt", wp: "sole" }).strom) + " kWh");
+  steht(h, "16 % Klimageschwindigkeitsbonus");
+  steht(h, nf(H.kfwStufe("2026-12-08").hoechst) + " €");
+  steht(h, nf(H.kfwStufe("2027-02-01").hoechst) + " €");
+});
+
+test("Stromverbrauch", () => {
+  const h = seite("waermepumpe-stromverbrauch");
+  const r = H.rechne(b), s = H.rechne({ ...b, wp: "sole" });
+  steht(h, nf(r.strom) + " kWh Strom (Luft-Wasser)");
+  steht(h, nf(s.strom) + " kWh Strom (Erdwärme)");
+  steht(h, "rund " + r100(r.strom) + " kWh Strom");
+  for (const m of [12000, 15000, 20000, 25000, 30000]) {
+    const x = H.rechne({ ...b, menge: m }), y = H.rechne({ ...b, menge: m, wp: "sole" });
+    steht(h, `<td>${nf(m)} kWh</td><td class="num">${r100(x.waerme)} kWh</td><td class="num">${r100(x.strom)} kWh</td><td class="num">${r100(y.strom)} kWh</td>`);
+  }
+  for (const l of [1500, 2000, 2500, 3000]) {
+    const x = H.rechne({ ...b, traeger: "oel", menge: l }), y = H.rechne({ ...b, traeger: "oel", menge: l, wp: "sole" });
+    steht(h, `<td>${nf(l)} Liter</td><td class="num">${r100(x.waerme)} kWh</td><td class="num">${r100(x.strom)} kWh</td><td class="num">${r100(y.strom)} kWh</td>`);
+  }
+  steht(h, r10(r.kostenAlt) + " €");
+  steht(h, r10(r.kostenWP) + " €");
+  steht(h, r10(r.strom * 0.2599) + " €");
+  steht(h, r10(s.kostenWP) + " €");
+  const winter = (r.monate[0] + r.monate[1] + r.monate[11]) / r.waerme * 100;
+  steht(h, "rund " + nf(winter) + " %");
+  steht(h, "rund " + r10(r.monate[0] / r.jaz) + " kWh Strom");
+  steht(h, "rund " + r10(r.monate[6] / r.jaz) + " kWh");
+  steht(h, r10(r.waerme / 2.6) + " und " + r10(r.waerme / 4.9) + " kWh");
+});
