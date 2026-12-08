@@ -1,7 +1,10 @@
-/* Hallmark · shape: custom swap of draw 6d7b2e (Stage hero, Steps, Rows, Band, mast; the draw's pricing, code and questions do not exist here) · genre: editorial · theme: brand · redesign: full · job: none yet (coming soon, the only ask is the speicherklar.de link) · draw: 6d7b2e
- * paper: oklch(24.1% 0.026 244) · accent: oklch(65.6% 0.177 36) · display: Archivo 800 · body: Source Sans 3 400/600 · hero: Stage (reversed, 7 and 5, the head needs the width) · nav: edge-aligned (wordmark, the build status as a fact) · footer: mast · signature: the Ampel board, four points of an offer lit green, yellow or red, as a marked sample
+/* Hallmark · shape: custom swap of draw 6d7b2e (Stage hero, Steps, Rows, Band, mast; the draw's pricing, code and questions do not exist here) · genre: editorial · theme: brand · redesign: polish (08.12.2026, on the full redesign of 29.11.2026) · job: try the calculator, the only live ask; Pro shown, not orderable until early 2027 · draw: 6d7b2e
+ * paper: oklch(24.1% 0.026 244) · accent: oklch(65.6% 0.177 36) · display: Archivo 800 · body: Source Sans 3 400/600 · hero: Workbench (head and form on 7, the live result on 5) · nav: edge-aligned (wordmark, the build status as a fact) · footer: mast · signature: the heating load in kW, set huge beside the form and live as you type; below it the Ampel board lit from the visitor's own offer
  * axes: dark/grotesk-heavy/chromatic-coral · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a coming-soon page has no product to show; the hero shows the one thing klarheizen will do that nobody else's calculator does, the Ampel, built from the page's own four points and marked as an example */
+/* Hallmark · waive 44c · hero ends at 985px at 1440x900, 85px past the fold · the hero is the working calculator; headline, sentence, the first inputs and the result fit the first screen */
+/* Hallmark · reworded "Kostenlos rechnen, mit Pro gegenrechnen" to "Was kostenlos ist und was Pro kostet" · humanizer: a heading written for effect */
+/* Hallmark · reworded "Bei mir bist du Kunde, nicht Lead" to "Woran klarheizen verdient" · humanizer 1: not X but Y */
 /* Hallmark · waive 47c · the calculator does not run yet · the Ampel board is built only from the page's own four points and captioned as an example */
 /* Hallmark · dismissed kept · "Wärmepumpe ehrlich durchgerechnet." is unchanged, only soft hyphens were added for phones */
 /* Hallmark · reworded "Rechner kostenlos", "Ampel zum Angebot kostenlos", "klarheizen Pro einmaliger Kauf, kein Abo" to the plain title with its terms as a line beneath · 54 names a label glued into a head */
@@ -74,14 +77,14 @@ a:hover { color: var(--color-accent-hover); }
 
 /* Speicherklar band: a change of paper */
 .sister { background: var(--color-light); color: var(--color-light-ink); padding-block: var(--section-gap-s); }
-.sister .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: end; }
+.sister .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; }
 .sister h2 { color: var(--color-light-ink); max-width: 14ch; }
 .sister p { color: var(--color-light-muted); max-width: 46ch; }
 .sister a:hover { color: var(--color-accent-ink); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: var(--space-lg); padding-inline: var(--space-lg); background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-display); font-weight: 800; font-size: var(--text-md); text-decoration: none; border-radius: var(--radius-card); transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .btn:hover { background: var(--color-accent-hover); color: var(--color-accent-ink); }
 .btn:active { transform: translateY(1px); }
-.btn:focus-visible { outline-color: var(--color-light-ink); }
+.sister .btn:focus-visible { outline-color: var(--color-light-ink); }
 
 /* Footer: mast */
 .footer { padding-block: var(--space-3xl) var(--space-2xl); }
@@ -114,22 +117,26 @@ a:hover { color: var(--color-accent-hover); }
 
 /* Hallmark · job: the calculator (Version 1) is the only ask; the Ampel board now shows the result for the visitor's own offer, grey until filled */
 /* Rechner */
-.calc .container { padding-block: var(--space-2xl) var(--section-gap-s); }
+.calc .container { padding-block: var(--space-xl) var(--section-gap-s); }
 .calc-head { max-width: 60rem; }
-.calc-head h1 { max-width: 15ch; font-size: clamp(2.5rem, 4.2vw + 0.6rem, 4.75rem); hyphens: manual; }
-.calc-head .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 46ch; }
-.calc-head .hero-facts { margin-top: var(--space-md); }
+.calc-head h1 { max-width: 15ch; font-size: clamp(2.25rem, 2.6vw + 0.75rem, 3.75rem); hyphens: manual; }
+.calc-head .lead { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 46ch; }
+.calc-head .hero-facts { margin-top: var(--space-sm); }
+.calc-hero { margin-top: 0; }
+.calc-main { display: flex; flex-direction: column; gap: var(--space-xl); min-width: 0; }
+.form-tight { gap: var(--space-md); }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); align-items: start; }
+.form-row .field input, .form-row .field select { max-width: none; width: 100%; }
 .calc-grid { margin-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; }
 .form { display: flex; flex-direction: column; gap: var(--space-lg); }
 .field { display: flex; flex-direction: column; gap: var(--space-2xs); }
 .field > span, .seg legend { font-weight: 600; }
 .field small { color: var(--color-muted); font-size: var(--text-sm); max-width: 52ch; }
-.field input, .field select { min-height: 48px; padding: 0 var(--space-sm); background: var(--color-paper-2); color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); font-size: var(--text-lg); font-variant-numeric: tabular-nums; max-width: 22rem; }
-.field input:focus-visible, .field select:focus-visible { border-color: var(--color-accent); }
+.field input, .field select { min-height: 48px; padding: 0 var(--space-sm); background: var(--color-paper-2); color: var(--color-ink); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-card); font-size: var(--text-lg); font-variant-numeric: tabular-nums; max-width: 22rem; }
 .field input::placeholder { color: var(--color-muted); }
 .seg { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .seg legend { margin-bottom: var(--space-xs); padding: 0; }
-.seg label { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding-inline: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); cursor: pointer; }
+.seg label { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding-inline: var(--space-lg); border: var(--rule-hair) solid var(--color-muted); border-radius: var(--radius-card); cursor: pointer; }
 .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .seg label:has(input:checked) { border-color: var(--color-accent); background: color-mix(in oklab, var(--color-accent) 14%, var(--color-paper)); }
 .seg label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -181,12 +188,13 @@ a:hover { color: var(--color-accent-hover); }
 /* Hallmark · plans: free (calculator, Ampel) and klarheizen Pro side by side; Pro is shown but not orderable until early 2027, its button is disabled, the only live ask stays the calculator */
 /* Kostenlos und Pro */
 .plans { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
-.plan-grid { margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); max-width: 64rem; }
+.plan-grid { margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); max-width: 64rem; }
 .plan { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
 .plan-pro { background: var(--color-paper-2); border-color: var(--color-paper-2); }
-.plan-price { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.015em; }
+.plan-price { font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
 .plan-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--space-xs); color: var(--color-ink-2); flex: 1; }
 .plan-soon { color: var(--color-muted); font-size: var(--text-sm); }
 .plan .btn { align-self: flex-start; margin-top: var(--space-xs); }
-.btn-off, .btn-off:hover { background: transparent; color: var(--color-muted); border: var(--rule-hair) solid var(--color-rule); cursor: not-allowed; transform: none; }
+.btn:disabled, .btn-off, .btn-off:hover { background: transparent; color: var(--color-muted); border: var(--rule-hair) solid var(--color-rule); cursor: not-allowed; transform: none; }
 @media (max-width: 60rem) { .plan-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .form-row { grid-template-columns: minmax(0, 1fr); } }

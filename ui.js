@@ -69,7 +69,7 @@
   }
 
   function leer(msg) {
-    ["o-hl", "o-w", "o-s", "o-ka", "o-kw"].forEach(function (id) { $(id).textContent = "–"; });
+    ["o-hl", "o-w", "o-s", "o-ka", "o-kw"].forEach(function (id) { $(id).textContent = "…"; });
     $("o-hl-sub").textContent = ""; $("o-note").textContent = "";
     var w = $("o-warn"); w.textContent = msg; w.hidden = false;
     ["leistung", "preis", "foerderung", "vorlauf"].forEach(function (k) { setLamp(k, null, ""); });
