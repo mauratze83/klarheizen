@@ -14,7 +14,7 @@
     basis: { v: 16, q: "klarheizen-Prüfung an FeBOp-Messdaten (ISFH), 08.12.2026: gemessene Heizgrenze Median 16,4 °C, Basis 16 °C fest" },
     jazLuft: { v: 3.4, q: "Fraunhofer ISE, Pressemitteilung 20.11.2025: Luft/Wasser-Wärmepumpen im Bestand, Jahresarbeitszahl im Mittel 3,4 (Spanne 2,6 bis 4,9)" },
     jazSole: { v: 4.3, q: "Fraunhofer ISE, Pressemitteilung 20.11.2025: Erdreich-Wärmepumpen im Bestand, Jahresarbeitszahl im Mittel 4,3 (Spanne 3,6 bis 5,4)" },
-    preisStrom: { v: 40.4, q: "BDEW Quick Check Gas- und Strompreise, 25.11.2026: Haushalte, 3.500 kWh im Jahr, Neuverträge, 40,4 ct/kWh (kein Wärmepumpentarif)" },
+    preisStrom: { v: 31.2, q: "Bundesnetzagentur, Monitoringbericht 2026, S. 33: Wärmepumpenstrom für Haushalte, Durchschnitt 31,16 ct/kWh zum 01.04.2026 (mit getrenntem Zähler 25,99 ct/kWh)" },
     preisGas: { v: 14.9, q: "BDEW Quick Check Gas- und Strompreise, 25.11.2026: Einfamilienhaus, 20.000 kWh im Jahr, Neuverträge, 14,9 ct/kWh" },
     preisVZ: { v: { n: 156, median: 4098, max: 8498, totalMedian: 34898, totalMax: 54168 },
       q: "Verbraucherzentrale Rheinland-Pfalz, Luft-Wasser-Wärmepumpen: Zweiter Check von 160 Angeboten (Stand 07/2026), Angebote 09/2025 bis 04/2026" },

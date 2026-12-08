@@ -29,7 +29,7 @@ test("Öl: Liter über Heizwert 10 kWh und Faktor 0,938 auf Brennwert", () => {
 test("Wärmepumpe: Strom = Wärme / JAZ, Kosten mit Standardpreisen", () => {
   const r = H.rechne(basis);
   assert.ok(Math.abs(r.strom - r.waerme / 3.4) < 1e-9);
-  assert.ok(Math.abs(r.kostenWP - r.strom * 0.404) < 1e-9);
+  assert.ok(Math.abs(r.kostenWP - r.strom * 0.312) < 1e-9);
   assert.ok(Math.abs(r.kostenAlt - 20000 * 0.149) < 1e-9);
   const s = H.rechne({ ...basis, wp: "sole" });
   assert.ok(Math.abs(s.strom - s.waerme / 4.3) < 1e-9);
