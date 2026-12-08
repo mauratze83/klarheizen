@@ -8,8 +8,9 @@ Statische Website von klarheizen, dem unabhängigen Wärmepumpen-Rechner. Gehost
 - `heat.js`: Simulationskern. Jede Zahl steht in `QUELLEN` mit Herkunft und Stand
 - `wetter.js`: Wetter je PLZ-Region, erzeugt von `scripts/wetter_pvgis.py` aus `daten/` (nicht von Hand ändern)
 - `ui.js`: Oberfläche, rechnet nichts selbst
-- `test/heat.test.js`: `node --test test/heat.test.js`
+- `test/`: `node --test test/heat.test.js test/ratgeber.test.js`
 - `pruefung/`: Prüfungen des Rechenwegs (FeBOp, Wetter)
+- `ratgeber/`: Ratgeber-Artikel, erzeugt von `scripts/build_ratgeber.py` aus `scripts/ratgeber_artikel.py` (nicht von Hand ändern), dazu `sitemap.xml`. Zahlen prüft `test/ratgeber.test.js` gegen heat.js
 - `impressum.html`, `datenschutz.html`, `style.css` (+ `tokens.css`, `base.css`), `favicon.svg`, `fonts/`, `CNAME`
 
 ## Regeln für Inhalte
