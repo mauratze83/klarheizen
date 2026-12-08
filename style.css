@@ -111,3 +111,69 @@ a:hover { color: var(--color-accent-hover); }
   .ampel-row { gap: var(--space-sm); padding-block: var(--space-md); }
 }
 @media (prefers-reduced-motion: reduce) { .lamp.on::after { animation: none; opacity: 1; } }
+
+/* Hallmark · job: the calculator (Version 1) is the only ask; the Ampel board now shows the result for the visitor's own offer, grey until filled */
+/* Rechner */
+.calc .container { padding-block: var(--space-2xl) var(--section-gap-s); }
+.calc-head { max-width: 60rem; }
+.calc-head h1 { max-width: 15ch; font-size: clamp(2.5rem, 4.2vw + 0.6rem, 4.75rem); hyphens: manual; }
+.calc-head .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 46ch; }
+.calc-head .hero-facts { margin-top: var(--space-md); }
+.calc-grid { margin-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; }
+.form { display: flex; flex-direction: column; gap: var(--space-lg); }
+.field { display: flex; flex-direction: column; gap: var(--space-2xs); }
+.field > span, .seg legend { font-weight: 600; }
+.field small { color: var(--color-muted); font-size: var(--text-sm); max-width: 52ch; }
+.field input, .field select { min-height: 48px; padding: 0 var(--space-sm); background: var(--color-paper-2); color: var(--color-ink); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); font-size: var(--text-lg); font-variant-numeric: tabular-nums; max-width: 22rem; }
+.field input:focus-visible, .field select:focus-visible { border-color: var(--color-accent); }
+.field input::placeholder { color: var(--color-muted); }
+.seg { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.seg legend { margin-bottom: var(--space-xs); padding: 0; }
+.seg label { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding-inline: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); cursor: pointer; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg label:has(input:checked) { border-color: var(--color-accent); background: color-mix(in oklab, var(--color-accent) 14%, var(--color-paper)); }
+.seg label:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.check { display: flex; gap: var(--space-sm); align-items: center; min-height: 44px; }
+.check input { width: 20px; height: 20px; accent-color: var(--color-accent); }
+.more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 0.2em; }
+.more[open] { display: flex; flex-direction: column; gap: var(--space-lg); }
+
+.result { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-xl); position: sticky; top: var(--space-lg); }
+.result-label { color: var(--color-ink-2); font-weight: 600; }
+.result-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.5rem, 5vw + 1rem, 6rem); letter-spacing: -0.04em; line-height: 1; margin-top: var(--space-xs); }
+.result-big .unit { font-size: 0.4em; letter-spacing: 0; color: var(--color-ink-2); }
+.result-sub { margin-top: var(--space-sm); color: var(--color-ink-2); font-size: var(--text-sm); max-width: 48ch; }
+.result-rows { margin: var(--space-xl) 0 0; }
+.result-rows > div { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.result-rows dt { color: var(--color-ink-2); }
+.result-rows dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.result-note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.result-warn { margin-top: var(--space-md); color: var(--color-lamp-yellow); font-weight: 600; }
+
+/* Ampel mit Ergebnis */
+.check-section { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
+.check-section .ampel { min-height: 0; position: sticky; top: var(--space-lg); }
+.ampel-row > div { min-width: 0; }
+.ampel-why { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 44ch; }
+.ampel-why:empty { display: none; }
+.check-section .lamp.on::after { animation-delay: 0ms; }
+
+/* Rechenweg */
+.method { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
+.method-steps { list-style: none; counter-reset: step; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--gap-columns); }
+.method-steps > li { counter-increment: step; border-top: 2px solid var(--color-rule); padding-top: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
+.method-steps > li::before { content: counter(step); font-family: var(--font-display); font-weight: 800; font-size: var(--text-2xl); line-height: 1; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.method-steps p { color: var(--color-ink-2); }
+.rules, .sources, .status { margin-top: var(--space-3xl); max-width: 60rem; }
+.rules h3, .sources h3, .status h3 { margin-bottom: var(--space-lg); }
+.rules .rows dt { font-size: var(--text-lg); }
+.source-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-sm); }
+.source-more { margin-top: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); max-width: 70ch; }
+.status p { color: var(--color-ink-2); max-width: 65ch; }
+.btn-quiet { background: transparent; color: var(--color-light-ink); border: 2px solid var(--color-light-ink); }
+.btn-quiet:hover { background: var(--color-light-ink); color: var(--color-light); }
+
+@media (max-width: 60rem) {
+  .calc-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .result, .check-section .ampel { position: static; }
+}

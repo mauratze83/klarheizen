@@ -1,16 +1,17 @@
 # klarheizen.de
 
-Statische Website von klarheizen, dem unabhängigen Wärmepumpen-Rechner. Gehostet über GitHub Pages.
+Statische Website von klarheizen, dem unabhängigen Wärmepumpen-Rechner. Gehostet über GitHub Pages, Push auf `main` ist live.
 
 ## Aufbau
 
-- `index.html`: Info-Seite „im Aufbau“ (was entsteht, Link zu speicherklar.de)
-- `impressum.html`, `datenschutz.html`
-- `style.css`, `favicon.svg` (Logo als SVG), `fonts/` (lokal, SIL OFL, Lizenzen liegen bei)
-- `CNAME`: klarheizen.de
-
-Push auf `main` ist live, sobald GitHub Pages aktiviert ist.
+- `index.html`: Rechner (Version 1), Ampel zum Angebot, Rechenweg mit Quellen
+- `heat.js`: Simulationskern. Jede Zahl steht in `QUELLEN` mit Herkunft und Stand
+- `wetter.js`: Wetter je PLZ-Region, erzeugt von `scripts/wetter_pvgis.py` aus `daten/` (nicht von Hand ändern)
+- `ui.js`: Oberfläche, rechnet nichts selbst
+- `test/heat.test.js`: `node --test test/heat.test.js`
+- `pruefung/`: Prüfungen des Rechenwegs (FeBOp, Wetter)
+- `impressum.html`, `datenschutz.html`, `style.css` (+ `tokens.css`, `base.css`), `favicon.svg`, `fonts/`, `CNAME`
 
 ## Regeln für Inhalte
 
-Zahlen nur aus dem Simulationskern oder einer genannten Primärquelle. Keine Rendite-Versprechen, kein Newsletter. Speicherklar nur als Querverlinkung.
+Zahlen nur aus dem Simulationskern oder einer genannten Primärquelle. Texte nennen Öl und Gas. Einzige Bitte auf der Seite ist der Rechner. Keine Rendite-Versprechen, kein Newsletter. Speicherklar nur als Querverlinkung.
