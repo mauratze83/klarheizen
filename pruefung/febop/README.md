@@ -67,4 +67,4 @@ Aufruf mit `--basis 16` usw., gleiche 42 Haus-Jahre. Median (Spanne).
 - Gute Kessel (Nutzungsgrad ≥ 0,8, 27 Haus-Jahre): Fehler Steigung +9,4 / −3,4 / −14,2 / −23,7 %. Schlechte Kessel wirken wie eine höhere Basis, weil 0,866 die Wärme dort überschätzt.
 - Gemessene Heizgrenze je Haus gegen Daten, die der Rechner kennt (20 Häuser): Baujahr r = −0,05, Wohnfläche je Wohnung r = −0,09, Endenergie laut Ausweis r = +0,31, Gas je m² r = +0,10, Raumwärme je m² r = +0,48. Zu schwach und zu wenige Häuser für eine Regel.
 
-**Vorschlag:** feste Basis 16 °C für Heizsteigung und Heizlast. Der Monatsverlauf wird dadurch etwas ungenauer, die Jahressumme ändert sich nicht.
+**Entschieden (Manuel, 08.12.2026):** feste Basis 16 °C für heat.js; im Skript jetzt Standard. Der Monatsverlauf wird dadurch etwas ungenauer, die Jahressumme ändert sich nicht.

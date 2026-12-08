@@ -14,7 +14,7 @@ Datenquelle
 
 Aufruf
   python3 -m venv /tmp/febop-venv && /tmp/febop-venv/bin/pip install h5py numpy pandas
-  /tmp/febop-venv/bin/python -I febop_check.py ~/Downloads/FeBOp-data-small.hdf5 [Ausgabeordner] [--basis 15]
+  /tmp/febop-venv/bin/python -I febop_check.py ~/Downloads/FeBOp-data-small.hdf5 [Ausgabeordner] [--basis 16]
 
 Annahmen (Konstanten unten)
   - ETA_BRENNWERT 0,866 bezogen auf Hs (DBU AZ 14133) – Wärme = Gas × ETA.
@@ -22,9 +22,9 @@ Annahmen (Konstanten unten)
     das ist in der Datei nicht dokumentiert und unbestätigt.
   - Warmwasser = mittlerer Gasverbrauch Juni–August je Monat × 12 × ETA (Sommersockel);
     0 bei Häusern ohne zentrales Warmwasser (domestic_hot_water_included = 0).
-  - Stündliche Raumwärme ∝ Gradstunden max(0, 15 °C − T_Stunde).
+  - Stündliche Raumwärme ∝ Gradstunden max(0, 16 °C − T_Stunde) (bis 08.12.2026: 15 °C).
   - Heizsteigung = Raumwärme_Jahr / Σ Gradstunden (kWh/Kh = kW/K),
-    Heizlast = Heizsteigung × (15 − THETA_NORM), THETA_NORM = −12 °C ist PLATZHALTER.
+    Heizlast = Heizsteigung × (16 − THETA_NORM), THETA_NORM = −12 °C ist PLATZHALTER.
   - Jahressummen werden mit der Datenabdeckung des Kanals auf das volle Jahr hochgerechnet
     (Summe / Abdeckung). Nur Haus-Jahre mit Abdeckung ≥ ABDECKUNG_MIN in Gas, Kesselwärme
     und Raumheizung werden bewertet.
@@ -42,7 +42,7 @@ import pandas as pd
 
 # ---- Annahmen heat.js (Arbeitsstand) -------------------------------------------------
 ETA_BRENNWERT = 0.866        # Jahresnutzungsgrad bezogen auf Hs (DBU AZ 14133)
-GS_BASIS = 15.0              # Basis Gradstunden in °C
+GS_BASIS = 16.0              # Basis Gradstunden in °C (Entscheidung Manuel 08.12.2026, vorher 15)
 G_HEIZGRENZE = 15.0          # Heiztag nach VDI 3807, wenn Tagesmittel < 15 °C
 G_RAUM = 20.0                # Raumtemperatur der Gradtagzahl G20/15
 THETA_NORM = -12.0           # Normaußentemperatur, PLATZHALTER
