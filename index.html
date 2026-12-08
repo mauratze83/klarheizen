@@ -3,49 +3,140 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15212B"><link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
 <title>klarheizen · Wärmepumpe ehrlich durchgerechnet</title>
-<meta name="description" content="Hier entsteht ein unabhängiger Wärmepumpen-Rechner: Heizleistung aus deinem bisherigen Gas- oder Ölverbrauch, kostenlose Ampel zum Angebot. Ohne Anmeldung, ohne Provision.">
+<meta name="description" content="Unabhängiger Wärmepumpen-Rechner: Heizleistung aus deinem bisherigen Öl- oder Gasverbrauch, Strom und Kosten im Jahr, kostenlose Ampel zum Angebot. Ohne Anmeldung, ohne Provision.">
 <meta property="og:title" content="klarheizen · Wärmepumpe ehrlich durchgerechnet">
-<meta property="og:description" content="Unabhängiger Wärmepumpen-Rechner, im Aufbau. Ohne Anmeldung, ohne Provision, ohne Werbung.">
+<meta property="og:description" content="Heizleistung aus deinem Öl- oder Gasverbrauch und eine Ampel zu deinem Wärmepumpen-Angebot. Ohne Anmeldung, ohne Provision, ohne Werbung.">
 <meta name="robots" content="index,follow">
 </head>
 <body>
-<header class="nav"><div class="container"><a class="brand" href="./" aria-label="klarheizen, Startseite"><img src="./favicon.svg" alt="" width="32" height="32">klarheizen</a><span class="nav-status">Seite im Aufbau</span></div></header>
+<header class="nav"><div class="container"><a class="brand" href="./" aria-label="klarheizen, Startseite"><img src="./favicon.svg" alt="" width="32" height="32">klarheizen</a><span class="nav-status">Rechner, Version 1</span></div></header>
 
 <main>
-  <section class="hero" aria-labelledby="top">
+  <section class="calc" id="rechner" aria-labelledby="top">
     <div class="container">
-      <div>
+      <div class="calc-head">
         <h1 id="top">Wärme&shy;pumpe ehrlich durch&shy;gerechnet.</h1>
-        <p class="lead">Hier entsteht eine zweite Rechnung zu deinem Wärmepumpen-Angebot.</p>
-        <div class="hero-actions">
-          <a class="link-strong" href="#was">Was hier entsteht</a>
-          <p class="hero-facts">Ohne Anmeldung, ohne Provision, ohne Werbung.</p>
+        <p class="lead">Dein bisheriger Öl- oder Gasverbrauch verrät, wie viel Heizleistung dein Haus braucht. Daraus rechnet klarheizen Strom und Kosten einer Wärmepumpe, und die Ampel zeigt, ob dein Angebot dazu passt.</p>
+        <p class="hero-facts">Ohne Anmeldung, ohne Provision, ohne Werbung. Deine Eingaben bleiben in deinem Browser.</p>
+      </div>
+
+      <div class="calc-grid">
+        <form class="form" id="f" novalidate>
+          <fieldset class="seg">
+            <legend>Bisher heizt du mit</legend>
+            <label><input type="radio" name="traeger" value="gas" checked> Gas</label>
+            <label><input type="radio" name="traeger" value="oel"> Öl</label>
+          </fieldset>
+          <label class="field"><span id="menge-l">Gasverbrauch im Jahr in kWh</span>
+            <input id="menge" type="number" inputmode="numeric" min="0" step="100" value="20000" aria-describedby="menge-h">
+            <small id="menge-h">Steht auf der Jahresabrechnung. Am besten das Mittel aus zwei oder drei Jahren.</small></label>
+          <label class="field"><span>Kessel</span>
+            <select id="kessel"><option value="brennwert">Brennwertkessel</option><option value="nt">Älterer Kessel (Niedertemperatur)</option></select></label>
+          <label class="check"><input id="ww" type="checkbox" checked> Warmwasser lief bisher auch über diese Heizung</label>
+          <label class="field"><span>Postleitzahl</span>
+            <input id="plz" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" value="" placeholder="z. B. 47807" aria-describedby="plz-h">
+            <small id="plz-h">Wählt die Wetterregion. Ohne PLZ rechnet klarheizen mit Region 4.</small></label>
+          <fieldset class="seg">
+            <legend>Wärmepumpe</legend>
+            <label><input type="radio" name="wp" value="luft" checked> Luft-Wasser</label>
+            <label><input type="radio" name="wp" value="sole"> Erdwärme</label>
+          </fieldset>
+          <details class="more">
+            <summary>Preise und Normaußentemperatur ändern</summary>
+            <label class="field"><span>Strompreis in ct/kWh</span><input id="pStrom" type="number" min="0" step="0.1"></label>
+            <label class="field" id="pGas-f"><span>Gaspreis in ct/kWh</span><input id="pGas" type="number" min="0" step="0.1"></label>
+            <label class="field" id="pOel-f" hidden><span>Ölpreis in € je 100 Liter</span><input id="pOel" type="number" min="0" step="1" placeholder="aus deiner letzten Rechnung"></label>
+            <label class="field"><span>Normaußentemperatur in °C</span><input id="tnorm" type="number" step="0.1" aria-describedby="tnorm-h">
+              <small id="tnorm-h">Leer lassen für den Wert der Region. Steht eine im Angebot oder in einer Heizlastberechnung, trag sie hier ein.</small></label>
+          </details>
+        </form>
+
+        <div class="result" aria-live="polite">
+          <p class="result-label">Heizleistung, die dein Haus braucht</p>
+          <p class="result-big"><span id="o-hl" class="num">–</span> <span class="unit">kW</span></p>
+          <p class="result-sub" id="o-hl-sub"></p>
+          <dl class="result-rows">
+            <div><dt>Wärme im Jahr</dt><dd><span id="o-w" class="num">–</span> kWh</dd></div>
+            <div><dt>Strom der Wärmepumpe</dt><dd><span id="o-s" class="num">–</span> kWh</dd></div>
+            <div><dt id="o-alt-l">Gas im Jahr bisher</dt><dd><span id="o-ka" class="num">–</span> €</dd></div>
+            <div><dt>Wärmepumpe im Jahr</dt><dd><span id="o-kw" class="num">–</span> €</dd></div>
+          </dl>
+          <p class="result-note" id="o-note"></p>
+          <p class="result-warn" id="o-warn" hidden></p>
         </div>
       </div>
-      <figure class="ampel" aria-label="Beispiel der Ampel zum Angebot">
-        <ul class="ampel-rows">
-          <li class="ampel-row"><span class="ampel-name">Heizleistung</span><span class="lamps" role="img" aria-label="Beispiel: gelb"><i class="lamp g"></i><i class="lamp y on" style="--i:0"></i><i class="lamp r"></i></span></li>
-          <li class="ampel-row"><span class="ampel-name">Preis</span><span class="lamps" role="img" aria-label="Beispiel: grün"><i class="lamp g on" style="--i:1"></i><i class="lamp y"></i><i class="lamp r"></i></span></li>
-          <li class="ampel-row"><span class="ampel-name">Förderung</span><span class="lamps" role="img" aria-label="Beispiel: rot"><i class="lamp g"></i><i class="lamp y"></i><i class="lamp r on" style="--i:2"></i></span></li>
-          <li class="ampel-row"><span class="ampel-name">Vorlauf&shy;temperatur</span><span class="lamps" role="img" aria-label="Beispiel: grün"><i class="lamp g on" style="--i:3"></i><i class="lamp y"></i><i class="lamp r"></i></span></li>
-        </ul>
-        <figcaption>Ampel zum Angebot, ein Beispiel ohne echtes Angebot dahinter.</figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="steps-section" id="was" aria-labelledby="was-h">
+  <section class="check-section" id="ampel" aria-labelledby="ampel-h">
     <div class="container">
       <div class="head-block">
-        <h2 id="was-h">Vom Gas- oder Ölverbrauch zur passenden Wärmepumpe</h2>
-        <p class="lead">Für alle, die ein Einfamilienhaus haben und ein Angebot vor sich liegen haben oder bald eins einholen.</p>
+        <h2 id="ampel-h">Ampel zu deinem Angebot</h2>
+        <p class="lead">Trag ein, was im Angebot steht. Jeder Punkt bekommt grün, gelb oder rot. Was du leer lässt, bleibt grau.</p>
       </div>
-      <ol class="steps">
-        <li><h3>Rechner</h3><p class="step-terms">kostenlos</p><p>Du gibst deinen bisherigen Gas- oder Ölverbrauch ein, dazu Postleitzahl und ein paar Angaben zum Haus. Daraus rechnet klarheizen, wie viel Heizleistung dein Haus braucht, wie viel Strom die Wärmepumpe zieht und was sie im Jahr kostet, im Vergleich zu deiner Gas- oder Ölheizung.</p></li>
-        <li><h3>Ampel zum Angebot</h3><p class="step-terms">kostenlos</p><p>Du trägst ein, was im Angebot steht. Jeder Punkt bekommt grün, gelb oder rot: Heizleistung, Preis, Förderung und Vorlauftemperatur.</p></li>
-        <li><h3>klarheizen Pro</h3><p class="step-terms">einmaliger Kauf, kein Abo</p><p>Der Angebots-Check als Bericht, mit der Empfehlung, welche Heizleistung zu deinem Haus passt, und den Fragen, die du deinem Installateur stellen kannst.</p></li>
+      <div class="calc-grid">
+        <form class="form" id="fa" novalidate>
+          <label class="field"><span>Heizleistung laut Angebot in kW</span><input id="a-kw" type="number" min="0" step="0.1" aria-describedby="a-kw-h">
+            <small id="a-kw-h">Die Leistung bei Normaußentemperatur, nicht die Höchstleistung bei mildem Wetter.</small></label>
+          <label class="field"><span>Gesamtpreis vor Förderung in €</span><input id="a-preis" type="number" min="0" step="100"></label>
+          <label class="field"><span>Förderung, mit der das Angebot rechnet, in €</span><input id="a-foe" type="number" min="0" step="100"></label>
+          <label class="field"><span>Vorlauftemperatur laut Angebot in °C</span><input id="a-vl" type="number" min="0" step="1" aria-describedby="a-vl-h">
+            <small id="a-vl-h">Bei Normaußentemperatur, also am kältesten Tag.</small></label>
+          <label class="check"><input id="a-selbst" type="checkbox" checked> Ich wohne selbst im Haus</label>
+          <label class="check" id="a-alt20-f"><input id="a-alt20" type="checkbox"> Der Gaskessel ist mindestens 20 Jahre alt</label>
+          <label class="field"><span>Zu versteuerndes Haushaltseinkommen</span>
+            <select id="a-eink" aria-describedby="a-eink-h"><option value="d">über 50.000 € oder keine Angabe</option><option value="c">40.000 bis 50.000 €</option><option value="b">30.000 bis 40.000 €</option><option value="a">bis 30.000 €</option></select>
+            <small id="a-eink-h">Je Kind unter 18 Jahren steigen die Grenzen um 10.000 €.</small></label>
+        </form>
+
+        <figure class="ampel" aria-label="Ampel zu deinem Angebot">
+          <ul class="ampel-rows">
+            <li class="ampel-row" data-k="leistung"><div><span class="ampel-name">Heizleistung</span><p class="ampel-why"></p></div><span class="lamps" role="img" aria-label="grau"><i class="lamp g"></i><i class="lamp y"></i><i class="lamp r"></i></span></li>
+            <li class="ampel-row" data-k="preis"><div><span class="ampel-name">Preis</span><p class="ampel-why"></p></div><span class="lamps" role="img" aria-label="grau"><i class="lamp g"></i><i class="lamp y"></i><i class="lamp r"></i></span></li>
+            <li class="ampel-row" data-k="foerderung"><div><span class="ampel-name">Förderung</span><p class="ampel-why"></p></div><span class="lamps" role="img" aria-label="grau"><i class="lamp g"></i><i class="lamp y"></i><i class="lamp r"></i></span></li>
+            <li class="ampel-row" data-k="vorlauf"><div><span class="ampel-name">Vorlauf&shy;temperatur</span><p class="ampel-why"></p></div><span class="lamps" role="img" aria-label="grau"><i class="lamp g"></i><i class="lamp y"></i><i class="lamp r"></i></span></li>
+          </ul>
+          <figcaption>Die Ampel ersetzt keine Heizlastberechnung durch einen Fachbetrieb. Sie ist die Gegenrechnung, mit der du ins Gespräch gehst.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" id="rechenweg" aria-labelledby="rw-h">
+    <div class="container">
+      <div class="head-block">
+        <h2 id="rw-h">So rechnet klarheizen</h2>
+        <p class="lead">Jeder Schritt, jede Annahme und jede Quelle. Wenn du einen Fehler findest, schreib mir an <a href="mailto:kontakt@klarheizen.de">kontakt@klarheizen.de</a>.</p>
+      </div>
+      <ol class="method-steps">
+        <li><h3>Vom Verbrauch zur Wärme</h3><p>Gas rechnet klarheizen in kWh nach Brennwert, so wie es auf der Gasrechnung steht. Öl in Litern wird über den Heizwert und den Umrechnungsfaktor ebenfalls auf den Brennwert umgerechnet. Mal Jahresnutzungsgrad des Kessels ergibt die Wärme, die im Haus ankam. Die Nutzungsgrade sind an Gaskesseln gemessen, für Ölkessel nimmt klarheizen dieselben Werte an.</p></li>
+        <li><h3>Warmwasser abziehen</h3><p>Lief das Warmwasser über die Heizung, zieht klarheizen einen gemessenen Mittelwert für Warmwasser ab. Der Rest ist Raumwärme.</p></li>
+        <li><h3>Auf das Wetter verteilen</h3><p>Die Raumwärme wird auf jede Stunde eines mittleren Jahres deiner Region verteilt: je kälter die Stunde unter 16 °C, desto mehr Wärme. Grundlage sind stündliche Außentemperaturen 2005 bis 2023 aus PVGIS. Daraus folgt, wie viel Leistung dein Haus je Grad Temperaturunterschied braucht.</p></li>
+        <li><h3>Heizlast am kältesten Tag</h3><p>Diese Leistung je Grad mal Abstand zwischen 16 °C und der Normaußentemperatur ergibt die Heizlast. Die Normaußentemperatur ist das tiefste Zwei-Tages-Mittel, das in 20 Jahren 10-mal erreicht wurde, ermittelt aus denselben Wetterdaten.</p></li>
+        <li><h3>Strom und Kosten</h3><p>Wärme geteilt durch die Jahresarbeitszahl aus dem Feldtest des Fraunhofer ISE ergibt den Strom der Wärmepumpe. Kosten sind Verbrauch mal Arbeitspreis, ohne Grundpreise, Wartung und Schornsteinfeger.</p></li>
       </ol>
-      <p class="note">Der Bericht ersetzt keine Heizlastberechnung durch einen Fachbetrieb. Er ist die Gegenrechnung, mit der du ins Gespräch gehst.</p>
+
+      <div class="rules">
+        <h3>Wann die Ampel welche Farbe zeigt</h3>
+        <dl class="rows">
+          <div><dt>Heizleistung</dt><dd>Grün, wenn das Angebot zwischen 80 und 130 % der klarheizen-Heizlast liegt. Gelb zwischen 70 und 80 % oder 130 und 160 %. Sonst rot. Diese Grenzen sind meine Festlegung für Version 1, keine Norm.</dd></div>
+          <div><dt>Preis</dt><dd>Preis je kW im Vergleich mit 156 Angeboten für Luft-Wasser-Wärmepumpen, die die Verbraucherzentrale Rheinland-Pfalz ausgewertet hat. Grün bis zum oberen Rand der üblichen Spanne für die Leistungsklasse, gelb darüber, rot über dem teuersten ausgewerteten Angebot. Für Erdwärme fehlen Vergleichsdaten, der Punkt bleibt grau.</dd></div>
+          <div><dt>Förderung</dt><dd>Zuschuss der KfW (Programm 458) aus deinen Angaben: Grundförderung, Klimageschwindigkeitsbonus, Einkommensbonus, höchstens 80 % der förderfähigen Kosten bis zum Höchstbetrag. Rot, wenn das Angebot mit mehr rechnet, gelb, wenn dir vermutlich mehr zusteht. Voraussetzungen wie BAFA-Liste und hydraulischer Abgleich prüft die Ampel nicht.</dd></div>
+          <div><dt>Vorlauf&shy;temperatur</dt><dd>Grün bis 35 °C, gelb bis 55 °C, rot darüber. Die beiden Grenzen sind die Prüfpunkte für Wärmepumpen aus der EU-Verordnung 811/2013.</dd></div>
+        </dl>
+      </div>
+
+      <div class="sources">
+        <h3>Quellen und Annahmen</h3>
+        <ol id="quellen" class="source-list"></ol>
+        <p class="source-more">Wetter: PVGIS 5.3 © Europäische Union, Lufttemperatur aus ERA5, stündlich 2005 bis 2023. Das Wetter-Gitter glättet Kältespitzen, und die Jahre seit 2005 waren milder als die hinter den Normtabellen. Die Normaußentemperatur hier liegt deshalb meist 2 bis 4 Grad über dem Wert, mit dem Fachbetriebe nach DIN/TS 12831-1 rechnen. Deshalb kannst du oben den Wert aus deinem Angebot eintragen.</p>
+        <p class="source-more">Politik, Stand 08.12.2026: KfW-Förderung laut Produktseite der KfW zum Programm 458. Ab 01.02.2027 sinken Klimageschwindigkeitsbonus und Höchstbetrag halbjährlich, das ist eingerechnet. Ein Wertschöpfungsbonus für Wärmepumpen aus der EU ist angekündigt, aber noch nicht beschlossen, und deshalb nicht eingerechnet.</p>
+      </div>
+
+      <div class="status">
+        <h3>Stand der Prüfung</h3>
+        <p>Der Weg vom Verbrauch zur Raumwärme und zur Heizlast ist an Messdaten von Mehrfamilienhäusern mit Gaskessel geprüft (Projekt FeBOp des ISFH, 42 Haus-Jahre): Die Raumwärme im Jahr liegt im Median 0,6 % neben der Messung. Für Einfamilienhäuser mit Öl- oder Gasheizung gibt es dazu keine offenen Messdaten. Strom und Kosten der Wärmepumpe beruhen auf den Mittelwerten des Fraunhofer-Feldtests und sind an einzelnen Häusern noch nicht geprüft.</p>
+      </div>
     </div>
   </section>
 
@@ -53,9 +144,9 @@
     <div class="container">
       <h2 id="warum">Bei mir bist du Kunde, nicht Lead</h2>
       <dl class="rows">
-        <div><dt>Ich verdiene nur am Bericht</dt><dd>Keine Provision, keine Partner-Betriebe, keine Weitergabe deiner Daten an Installateure. Deshalb darf das Ergebnis auch heißen: eine kleinere Wärmepumpe reicht, oder dein Angebot passt so.</dd></div>
-        <div><dt>Keine Glaubensfrage</dt><dd>Wenn bei deinem Haus eine Gas- oder Ölheizung besser passt, steht das auch da.</dd></div>
-        <div><dt>Der Rechenweg wird offen gelegt</dt><dd>Bevor der Rechner online geht, prüfe ich das Modell an gemessenen Daten von Häusern mit Wärmepumpe.</dd></div>
+        <div><dt>Ich verdiene nicht am Angebot</dt><dd>Keine Provision, keine Partner-Betriebe, keine Weitergabe deiner Daten an Installateure. Deshalb darf das Ergebnis auch heißen: eine kleinere Wärmepumpe reicht, oder dein Angebot passt so.</dd></div>
+        <div><dt>Keine Glaubensfrage</dt><dd>Wenn bei deinem Haus eine Öl- oder Gasheizung besser passt, steht das auch da.</dd></div>
+        <div><dt>Der Rechenweg ist offen</dt><dd>Jede Zahl auf dieser Seite hat eine Quelle oder kommt aus dem Rechenweg oben.</dd></div>
       </dl>
     </div>
   </section>
@@ -64,8 +155,8 @@
     <div class="container">
       <h2 id="sk">Planst du auch PV und einen Stromspeicher?</h2>
       <div>
-        <p>klarheizen kommt vom selben Macher wie Speicherklar. Der Rechner für Stromspeicher ist schon online, nach denselben Regeln: kostenlos, ohne Anmeldung, ohne Provision.</p>
-        <a class="btn" href="https://speicherklar.de">Speicherklar öffnen</a>
+        <p>klarheizen kommt vom selben Macher wie Speicherklar. Der Rechner für Stromspeicher arbeitet nach denselben Regeln: kostenlos, ohne Anmeldung, ohne Provision.</p>
+        <a class="btn btn-quiet" href="https://speicherklar.de">Speicherklar öffnen</a>
       </div>
     </div>
   </section>
@@ -74,7 +165,10 @@
 <footer class="footer"><div class="container">
   <p class="footer-mark">klarheizen</p>
   <ul class="footer-links"><li><a href="./impressum.html">Impressum</a></li><li><a href="./datenschutz.html">Datenschutz</a></li><li><a href="https://www.instagram.com/klarheizen/">Instagram</a></li><li><a href="https://www.facebook.com/klarheizen">Facebook</a></li><li><a href="https://speicherklar.de">speicherklar.de</a></li></ul>
-  <p class="footer-line">Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung.</p>
+  <p class="footer-line">Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Wetterdaten: PVGIS © Europäische Union.</p>
 </div></footer>
+<script src="./wetter.js"></script>
+<script src="./heat.js"></script>
+<script src="./ui.js"></script>
 </body>
 </html>
