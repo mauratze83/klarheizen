@@ -27,3 +27,24 @@ Deshalb kann man auf der Seite den Wert aus dem Angebot eintragen. Offene Entsch
 eingebauten Browser abgerufen und mit derselben Rechnung wie in `scripts/wetter_pvgis.py`
 zusammengefasst. Ergebnis: `daten/pvgis-regionen-2005-2023.json`. Wer PVGIS erreicht, kann mit
 `python3 -I scripts/wetter_pvgis.py holen` alles neu erzeugen; `bauen` schreibt `wetter.js`.
+
+## Wetter des Abrechnungszeitraums (ab 08.12.2026)
+
+PVGIS endet 2023. Für die Bereinigung des Abrechnungszeitraums nimmt heat.js deshalb eine zweite Reihe:
+ERA5 (Copernicus Climate Change Service) über die Open-Meteo Historical Weather API
+(`archive-api.open-meteo.com`, `models=era5`, `temperature_2m`, stündlich, UTC), Lizenz CC BY 4.0.
+Gleiche Mittelpunkte wie oben, Open-Meteo nimmt den nächsten ERA5-Gitterpunkt (0,25°).
+
+`daten/era5-gradstunden-monate.txt` enthält je Region die Gradstunden (Basis 16 °C) jedes Monats von
+Januar 2016 bis November 2026 und das Jahresmittel 2005 bis 2023 derselben Reihe. heat.js teilt die
+Gradstunden der 12 (24, 36) Monate bis zum Ende der Abrechnung durch dieses Mittel und rechnet die
+Raumwärme damit auf ein mittleres Jahr um. Weil Zähler und Nenner aus derselben Reihe kommen, stört der
+andere Gitterpunkt nicht: Die Jahresmittel liegen 4 bis 6 % neben PVGIS (Region 9 am weitesten),
+einzelne Jahre laufen parallel (Region 0: 2010 PVGIS 78.653, ERA5 78.046; 2023 54.305 und 55.052).
+
+Abruf am 08.12.2026 im eingebauten Browser (Cloud-Proxy sperrt Open-Meteo), Summe und gewichtete
+Prüfsumme je Region gegen die Abfrage geprüft. Der Dezember 2026 fehlt noch; zum Aktualisieren die
+Monate anhängen und `python3 -I scripts/wetter_pvgis.py bauen` laufen lassen.
+
+Wirkung im Beispiel (20.000 kWh Gas, Region 4): Abrechnung 2024 ergibt 8,3 statt 7,1 kW Heizlast,
+weil 2024 dort rund 15 % weniger Gradstunden hatte als ein mittleres Jahr.

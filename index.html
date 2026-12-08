@@ -36,7 +36,14 @@
           </div>
           <label class="field"><span id="menge-l">Gasverbrauch im Jahr in kWh</span>
             <input id="menge" type="number" inputmode="numeric" min="0" step="100" value="20000" aria-describedby="menge-h">
-            <small id="menge-h">Steht auf der Jahresabrechnung, am besten gemittelt über zwei oder drei Jahre.</small></label>
+            <small id="menge-h">Steht auf der Jahresabrechnung. Hast du zwei oder drei Rechnungen, nimm den Mittelwert je Jahr.</small></label>
+          <div class="form-row">
+          <label class="field"><span>Abrechnung endet im</span>
+            <span class="pair"><select id="ende-m" aria-label="Monat"><option value="">Monat</option><option value="01">Januar</option><option value="02">Februar</option><option value="03">März</option><option value="04">April</option><option value="05">Mai</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">August</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Dezember</option></select><select id="ende-j" aria-label="Jahr"><option value="">Jahr</option></select></span></label>
+          <label class="field"><span>Verbrauch über</span>
+            <select id="jahre"><option value="1">1 Jahr</option><option value="2">2 Jahre, Mittelwert</option><option value="3">3 Jahre, Mittelwert</option></select></label>
+          </div>
+          <p class="field-hint" id="ende-h">Damit rechnet klarheizen das Wetter deiner Abrechnung heraus. Ein milder Winter macht den Verbrauch kleiner, als dein Haus im Mittel braucht.</p>
           <div class="form-row">
           <label class="field"><span>Kessel</span>
             <select id="kessel"><option value="brennwert">Brennwertkessel</option><option value="nt">Älterer Kessel (Niedertemperatur)</option></select></label>
@@ -47,8 +54,13 @@
           <label class="check"><input id="ww" type="checkbox" checked> Warmwasser lief bisher auch über diese Heizung</label>
           <details class="more">
             <summary>Preise und Normaußentemperatur ändern</summary>
+            <label class="field"><span>Strom für die Wärmepumpe</span>
+              <select id="zaehler"><option value="gemeinsam">über den Haushaltszähler</option><option value="eigen">eigener Wärmepumpenzähler</option></select></label>
             <label class="field"><span>Strompreis in ct/kWh</span><input id="pStrom" type="number" min="0" step="0.1"></label>
             <label class="field" id="pGas-f"><span>Gaspreis in ct/kWh</span><input id="pGas" type="number" min="0" step="0.1"></label>
+            <label class="field" id="gGas-f"><span>Grundpreis Gas in € im Jahr</span><input id="gGas" type="number" min="0" step="1" placeholder="0" aria-describedby="g-h"></label>
+            <label class="field" id="gWP-f" hidden><span>Grundpreis Wärmepumpenzähler in € im Jahr</span><input id="gWP" type="number" min="0" step="1" placeholder="0" aria-describedby="g-h"></label>
+            <p class="field-hint" id="g-h">Die voreingestellten Preise sind Gesamtpreise je kWh: Gas laut BDEW mit anteiligem Grundpreis, Strom als Bruttogesamtpreis der Bundesnetzagentur. Trägst du die Arbeitspreise aus deinem Vertrag ein, gehören die Grundpreise hierher.</p>
             <label class="field" id="pOel-f" hidden><span>Ölpreis in € je 100 Liter</span><input id="pOel" type="number" min="0" step="1" placeholder="aus deiner letzten Rechnung"></label>
             <label class="field"><span>Normaußentemperatur in °C</span><input id="tnorm" type="number" step="0.1" aria-describedby="tnorm-h">
               <small id="tnorm-h">Leer lassen für den Wert der Region. Steht eine im Angebot oder in einer Heizlastberechnung, trag sie hier ein.</small></label>
@@ -63,9 +75,10 @@
           <dl class="result-rows">
             <div><dt>Wärme im Jahr</dt><dd><span id="o-w" class="num">…</span> kWh</dd></div>
             <div><dt>Strom der Wärmepumpe</dt><dd><span id="o-s" class="num">…</span> kWh</dd></div>
-            <div><dt id="o-alt-l">Gas im Jahr bisher</dt><dd><span id="o-ka" class="num">…</span> €</dd></div>
+            <div><dt id="o-alt-l">Gas im mittleren Jahr</dt><dd><span id="o-ka" class="num">…</span> €</dd></div>
             <div><dt>Wärmepumpe im Jahr</dt><dd><span id="o-kw" class="num">…</span> €</dd></div>
           </dl>
+          <p class="result-verdict" id="o-urteil"></p>
           <p class="result-note" id="o-note"></p>
           <p class="result-warn" id="o-warn" hidden></p>
         </div>
@@ -148,15 +161,16 @@
       <ol class="method-steps">
         <li><h3>Vom Verbrauch zur Wärme</h3><p>Gas rechnet klarheizen in kWh nach Brennwert, so wie es auf der Gasrechnung steht. Öl in Litern wird über den Heizwert und den Umrechnungsfaktor ebenfalls auf den Brennwert umgerechnet. Mal Jahresnutzungsgrad des Kessels ergibt die Wärme, die im Haus ankam. Die Nutzungsgrade sind an Gaskesseln gemessen, für Ölkessel nimmt klarheizen dieselben Werte an.</p></li>
         <li><h3>Warmwasser abziehen</h3><p>Lief das Warmwasser über die Heizung, zieht klarheizen einen gemessenen Mittelwert für Warmwasser ab. Der Rest ist Raumwärme.</p></li>
+        <li><h3>Das Wetter deiner Abrechnung herausrechnen</h3><p>Mit dem Ende deiner Abrechnung vergleicht klarheizen die Gradstunden dieses Zeitraums mit einem mittleren Jahr deiner Region und rechnet die Raumwärme darauf um. Nach einem milden Winter steigt sie, nach einem kalten sinkt sie. Monatswerte von Januar 2016 bis November 2026 aus ERA5. Ohne Angabe gilt dein Verbrauch als mittleres Jahr.</p></li>
         <li><h3>Auf das Wetter verteilen</h3><p>klarheizen verteilt die Raumwärme auf jede Stunde eines mittleren Jahres deiner Region: je kälter die Stunde unter 16 °C, desto mehr Wärme. Grundlage sind stündliche Außentemperaturen 2005 bis 2023 aus PVGIS. Daraus folgt, wie viel Leistung dein Haus je Grad Temperaturunterschied braucht.</p></li>
         <li><h3>Heizlast am kältesten Tag</h3><p>Diese Leistung je Grad mal Abstand zwischen 16 °C und der Normaußentemperatur ergibt die Heizlast. Die Normaußentemperatur ist das tiefste Zwei-Tages-Mittel, das in 20 Jahren 10-mal erreicht wurde, ermittelt aus denselben Wetterdaten.</p></li>
-        <li><h3>Strom und Kosten</h3><p>Wärme geteilt durch die Jahresarbeitszahl aus dem Feldtest des Fraunhofer ISE ergibt den Strom der Wärmepumpe. Kosten sind Verbrauch mal Arbeitspreis, ohne Grundpreise, Wartung und Schornsteinfeger.</p></li>
+        <li><h3>Strom und Kosten</h3><p>Wärme geteilt durch die Jahresarbeitszahl aus dem Feldtest des Fraunhofer ISE ergibt den Strom der Wärmepumpe. Die Kosten sind Verbrauch mal Preis je kWh, beides für ein mittleres Jahr. Die voreingestellten Preise sind Gesamtpreise je kWh: beim Gas mit anteiligem Grundpreis (BDEW), beim Strom der Bruttogesamtpreis der Bundesnetzagentur. Wartung, Schornsteinfeger und Kaufpreis rechnet klarheizen nicht ein, dafür fehlen offene Durchschnittswerte.</p></li>
       </ol>
 
       <div class="rules">
         <h3>Wann die Ampel welche Farbe zeigt</h3>
         <dl class="rows">
-          <div><dt>Heizleistung</dt><dd>Grün, wenn das Angebot zwischen 80 und 130 % der klarheizen-Heizlast liegt. Gelb zwischen 70 und 80 % oder 130 und 160 %. Sonst rot. Diese Grenzen sind meine Festlegung für Version 1, keine Norm.</dd></div>
+          <div><dt>Heizleistung</dt><dd>Die Grenzen stammen aus der Prüfung an Messdaten (FeBOp, 42 Haus-Jahre). Bei der Hälfte lag die berechnete Heizleistung je Grad höchstens 10,8 % neben der Messung, im ungünstigsten Fall 45 % darunter oder 48 % darüber. Daraus folgt: grün bei rund 90 bis 112 % der klarheizen-Heizlast, gelb bei rund 68 bis 182 %, sonst rot. Ohne Normaußentemperatur aus dem Angebot rechnet klarheizen oben bis zu 4 Grad kältere Normwerte nach DIN mit ein. Gemessen wurde an Mehrfamilienhäusern, für Einfamilienhäuser fehlen offene Daten.</dd></div>
           <div><dt>Preis</dt><dd>Preis je kW im Vergleich mit 156 Angeboten für Luft-Wasser-Wärmepumpen, die die Verbraucherzentrale Rheinland-Pfalz ausgewertet hat. Grün bis zum oberen Rand der üblichen Spanne für die Leistungsklasse, gelb darüber, rot über dem teuersten ausgewerteten Angebot. Für Erdwärme fehlen Vergleichsdaten, der Punkt bleibt grau.</dd></div>
           <div><dt>Förderung</dt><dd>Zuschuss der KfW (Programm 458) aus deinen Angaben: Grundförderung, Klimageschwindigkeitsbonus, Einkommensbonus, höchstens 80 % der förderfähigen Kosten bis zum Höchstbetrag. Rot, wenn das Angebot mit mehr rechnet, gelb, wenn dir vermutlich mehr zusteht. Voraussetzungen wie BAFA-Liste und hydraulischer Abgleich prüft die Ampel nicht.</dd></div>
           <div><dt>Vorlauf&shy;temperatur</dt><dd>Grün bis 35 °C, gelb bis 55 °C, rot darüber. Die beiden Grenzen sind die Prüfpunkte für Wärmepumpen aus der EU-Verordnung 811/2013.</dd></div>
@@ -166,6 +180,7 @@
       <div class="sources">
         <h3>Quellen und Annahmen</h3>
         <ol id="quellen" class="source-list"></ol>
+        <p class="source-more">Wetter des Abrechnungszeitraums: ERA5 des Copernicus Climate Change Service, abgerufen über die Open-Meteo Historical Weather API (CC BY 4.0), Gradstunden je Monat Januar 2016 bis November 2026.</p>
         <p class="source-more">Wetter: PVGIS 5.3 © Europäische Union, Lufttemperatur aus ERA5, stündlich 2005 bis 2023. Das Wetter-Gitter glättet Kältespitzen, und die Jahre seit 2005 waren milder als die hinter den Normtabellen. Die Normaußentemperatur hier liegt deshalb meist 2 bis 4 Grad über dem Wert, mit dem Fachbetriebe nach DIN/TS 12831-1 rechnen. Deshalb kannst du oben den Wert aus deinem Angebot eintragen.</p>
         <p class="source-more">Politik, Stand 08.12.2026: KfW-Förderung laut Produktseite der KfW zum Programm 458. Ab 01.02.2027 sinken Klimageschwindigkeitsbonus und Höchstbetrag halbjährlich, das ist eingerechnet. Ein Wertschöpfungsbonus für Wärmepumpen aus der EU ist angekündigt, aber noch nicht beschlossen, und deshalb nicht eingerechnet.</p>
       </div>
@@ -202,7 +217,7 @@
 <footer class="footer"><div class="container">
   <p class="footer-mark">klarheizen</p>
   <ul class="footer-links"><li><a href="./impressum.html">Impressum</a></li><li><a href="./datenschutz.html">Datenschutz</a></li><li><a href="/ratgeber/">Ratgeber</a></li><li><a href="https://www.instagram.com/klarheizen/">Instagram</a></li><li><a href="https://www.facebook.com/klarheizen">Facebook</a></li><li><a href="https://speicherklar.de">speicherklar.de</a></li></ul>
-  <p class="footer-line">Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Wetterdaten: PVGIS © Europäische Union.</p>
+  <p class="footer-line">Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Wetterdaten: PVGIS © Europäische Union, ERA5 (Copernicus) über Open-Meteo.</p>
 </div></footer>
 <script src="./wetter.js"></script>
 <script src="./heat.js"></script>

@@ -47,7 +47,7 @@ test("Wärmepumpe im Altbau", () => {
     const s = a.waerme / j;
     steht(h, `<td class="num">${r10(s)} kWh</td><td class="num">${r10(s * H.QUELLEN.preisStrom.v / 100)} €</td>`);
   }
-  steht(h, r10(a.kostenAlt) + " € Arbeitspreis");
+  steht(h, r10(a.kostenAlt) + " € im Jahr");
   steht(h, r10(H.rechne({ ...b, menge: 30000, kessel: "nt", wp: "sole" }).strom) + " kWh");
   steht(h, "16 % Klimageschwindigkeitsbonus");
   steht(h, nf(H.kfwStufe("2026-12-08").hoechst) + " €");
