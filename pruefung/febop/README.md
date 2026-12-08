@@ -48,3 +48,23 @@ python3 -m venv /tmp/febop-venv && /tmp/febop-venv/bin/pip install h5py numpy pa
 4. Gradstunden-Verteilung reicht für Monat und Jahr, nicht für die Stunde (Nachtabsenkung, Sonne, Warmwasser-Vorrang fehlen).
 5. Die Heizgrenze liegt über 15 °C. Eine Basis von 16 bis 17 °C würde Steigung und Heizlast vermutlich näher an die Messung bringen. Das ist eine offene Entscheidung für heat.js.
 6. Nur Mehrfamilienhäuser mit stark überdimensionierten Kesseln; Übertragung auf Einfamilienhäuser nur mit Vorsicht.
+
+## Test der Gradstunden-Basis (Lauf 08.12.2026)
+
+Aufruf mit `--basis 16` usw., gleiche 42 Haus-Jahre. Median (Spanne).
+
+| Kennzahl | 15 °C | 16 °C | 17 °C | 18 °C |
+|---|---|---|---|---|
+| Fehler Heizsteigung | +14,8 % (−38…+71) | +1,4 % (−45…+48) | −10,1 % (−51…+30) | −19,9 % (−56…+15) |
+| Betrag Fehler Heizsteigung | 16,5 % | 10,8 % | 13,9 % | 19,9 % |
+| dito mit gemessenem Nutzungsgrad | +7,9 % | −4,9 % | −15,9 % | −24,9 % |
+| Heizlast −12 °C geschätzt/gemessen | 1,08 | 0,98 | 0,90 | 0,83 |
+| CV(RMSE) Stunde / Tag / Monat | 69 / 36 / 21 % | 66 / 36 / 24 % | 66 / 37 / 28 % | 67 / 39 / 31 % |
+| R² Stunde / Tag / Monat | 0,61 / 0,86 / 0,94 | 0,61 / 0,86 / 0,92 | 0,61 / 0,85 / 0,90 | 0,61 / 0,84 / 0,87 |
+
+- Basis, bei der der Steigungsfehler je Haus-Jahr null wäre: Median 16,2 °C (mittlere Hälfte 15,2 bis 17,0 °C).
+- Je Jahr schwankt das Optimum um etwa ±1 K: 2021/22 16 °C, 2022/23 15 °C (Winter der Energiekrise, Ursache nicht belegt), 2023/24 16,5 bis 17 °C.
+- Gute Kessel (Nutzungsgrad ≥ 0,8, 27 Haus-Jahre): Fehler Steigung +9,4 / −3,4 / −14,2 / −23,7 %. Schlechte Kessel wirken wie eine höhere Basis, weil 0,866 die Wärme dort überschätzt.
+- Gemessene Heizgrenze je Haus gegen Daten, die der Rechner kennt (20 Häuser): Baujahr r = −0,05, Wohnfläche je Wohnung r = −0,09, Endenergie laut Ausweis r = +0,31, Gas je m² r = +0,10, Raumwärme je m² r = +0,48. Zu schwach und zu wenige Häuser für eine Regel.
+
+**Vorschlag:** feste Basis 16 °C für Heizsteigung und Heizlast. Der Monatsverlauf wird dadurch etwas ungenauer, die Jahressumme ändert sich nicht.

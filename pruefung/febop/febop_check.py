@@ -14,7 +14,7 @@ Datenquelle
 
 Aufruf
   python3 -m venv /tmp/febop-venv && /tmp/febop-venv/bin/pip install h5py numpy pandas
-  /tmp/febop-venv/bin/python -I febop_check.py ~/Downloads/FeBOp-data-small.hdf5 [Ausgabeordner]
+  /tmp/febop-venv/bin/python -I febop_check.py ~/Downloads/FeBOp-data-small.hdf5 [Ausgabeordner] [--basis 15]
 
 Annahmen (Konstanten unten)
   - ETA_BRENNWERT 0,866 bezogen auf Hs (DBU AZ 14133) – Wärme = Gas × ETA.
@@ -165,6 +165,9 @@ def pruefe(b, temp_h, jahr, attrs):
     raum_h_ges = raum_ges * gs / gs_sum
     steigung_ges = raum_ges / gs_sum                     # kWh/Kh = kW/K
     heizlast_ges = steigung_ges * (GS_BASIS - THETA_NORM)
+    # nur Diagnose: dieselbe Steigung mit gemessenem statt angenommenem Nutzungsgrad
+    raum_ges_etagem = gas_jahr * eta_gem - (sockel * 12 * eta_gem if ww_zentral else 0.0)
+    steigung_ges_etagem = raum_ges_etagem / gs_sum
 
     # Gradtagzahl G20/15 (Tagesmittel aus Stundenmitteln, lokale Kalendertage)
     tag = lokal(h_soll).normalize()
@@ -223,6 +226,8 @@ def pruefe(b, temp_h, jahr, attrs):
         'n_monate': len(mo),
         'steigung_ges_kw_k': round(steigung_ges, 3), 'steigung_gem_kw_k': round(steigung_gem, 3),
         'fehler_steigung_pct': round(pct(steigung_ges, steigung_gem), 1),
+        'fehler_steigung_etagem_pct': round(pct(steigung_ges_etagem, steigung_gem), 1),
+        'gs_basis': GS_BASIS,
         'heizgrenze_gem_c': round(heizgrenze_gem, 1),
         'heizlast_ges_kw': round(heizlast_ges, 1), 'heizlast_gem_norm_kw': round(heizlast_gem_norm, 1),
         'spitze_gem_kw': round(spitze_gem, 1), 'spitze_T_c': round(spitze_T, 1),
@@ -243,8 +248,16 @@ def wert(v):
 
 
 def main():
-    pfad = sys.argv[1]
-    aus = sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(os.path.abspath(__file__))
+    global GS_BASIS
+    args = sys.argv[1:]
+    datei = 'ergebnis_je_haus.csv'
+    if '--basis' in args:                      # optional: --basis 16 -> ergebnis_je_haus_basis16.csv
+        i = args.index('--basis')
+        GS_BASIS = float(args[i + 1])
+        del args[i:i + 2]
+        datei = f'ergebnis_je_haus_basis{GS_BASIS:g}.csv'
+    pfad = args[0]
+    aus = args[1] if len(args) > 1 else os.path.dirname(os.path.abspath(__file__))
     f = h5py.File(pfad, 'r')
     zeilen = []
     for cn in [k for k in f if isinstance(f[k], h5py.Group)]:
@@ -258,7 +271,8 @@ def main():
             basis = {'cluster': cn.split('_')[1], 'haus': nr,
                      'erzeuger': f"{attrs.get('heat_generator_1_type')}/{attrs.get('heat_generator_2_type') or '-'}",
                      'baujahr': attrs.get('construction_year', ''), 'wohnflaeche_m2': attrs.get('living_space', ''),
-                     'wohnungen': attrs.get('housing_units', '')}
+                     'wohnungen': attrs.get('housing_units', ''),
+                     'endenergie_ausweis': attrs.get('final_energy_need_according_to_certificate', '')}
             grund = None
             if nr in AUSSCHLUSS:
                 grund = 'ausgeschlossen: ' + AUSSCHLUSS[nr]
@@ -277,7 +291,7 @@ def main():
     df = pd.DataFrame(zeilen)
     df['hinweis'] = GAS_HS_HINWEIS
     os.makedirs(aus, exist_ok=True)
-    out = os.path.join(aus, 'ergebnis_je_haus.csv')
+    out = os.path.join(aus, datei)
     df.to_csv(out, index=False)
 
     ok = df[df['status'] == 'ok']
