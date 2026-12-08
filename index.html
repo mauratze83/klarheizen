@@ -14,33 +14,37 @@
 <main>
   <section class="calc" id="rechner" aria-labelledby="top">
     <div class="container">
-      <div class="calc-head">
-        <h1 id="top">Wärme&shy;pumpe ehrlich durch&shy;gerechnet.</h1>
-        <p class="lead">Dein bisheriger Öl- oder Gasverbrauch verrät, wie viel Heizleistung dein Haus braucht. Daraus rechnet klarheizen Strom und Kosten einer Wärmepumpe, und die Ampel zeigt, ob dein Angebot dazu passt.</p>
-        <p class="hero-facts">Ohne Anmeldung, ohne Provision, ohne Werbung. Deine Eingaben bleiben in deinem Browser.</p>
-      </div>
-
-      <div class="calc-grid">
-        <form class="form" id="f" novalidate>
+      <div class="calc-grid calc-hero">
+        <div class="calc-main">
+        <div class="calc-head">
+          <h1 id="top">Wärme&shy;pumpe ehrlich durch&shy;gerechnet.</h1>
+          <p class="lead">Dein Öl- oder Gasverbrauch zeigt, wie viel Heizleistung dein Haus braucht.</p>
+          <p class="hero-facts">Ohne Anmeldung, ohne Provision, ohne Werbung. Deine Eingaben bleiben in deinem Browser.</p>
+        </div>
+        <form class="form form-tight" id="f" novalidate>
+          <div class="form-row">
           <fieldset class="seg">
             <legend>Bisher heizt du mit</legend>
             <label><input type="radio" name="traeger" value="gas" checked> Gas</label>
             <label><input type="radio" name="traeger" value="oel"> Öl</label>
           </fieldset>
-          <label class="field"><span id="menge-l">Gasverbrauch im Jahr in kWh</span>
-            <input id="menge" type="number" inputmode="numeric" min="0" step="100" value="20000" aria-describedby="menge-h">
-            <small id="menge-h">Steht auf der Jahresabrechnung. Am besten das Mittel aus zwei oder drei Jahren.</small></label>
-          <label class="field"><span>Kessel</span>
-            <select id="kessel"><option value="brennwert">Brennwertkessel</option><option value="nt">Älterer Kessel (Niedertemperatur)</option></select></label>
-          <label class="check"><input id="ww" type="checkbox" checked> Warmwasser lief bisher auch über diese Heizung</label>
-          <label class="field"><span>Postleitzahl</span>
-            <input id="plz" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" value="" placeholder="z. B. 47807" aria-describedby="plz-h">
-            <small id="plz-h">Wählt die Wetterregion. Ohne PLZ rechnet klarheizen mit Region 4.</small></label>
           <fieldset class="seg">
             <legend>Wärmepumpe</legend>
             <label><input type="radio" name="wp" value="luft" checked> Luft-Wasser</label>
             <label><input type="radio" name="wp" value="sole"> Erdwärme</label>
           </fieldset>
+          </div>
+          <label class="field"><span id="menge-l">Gasverbrauch im Jahr in kWh</span>
+            <input id="menge" type="number" inputmode="numeric" min="0" step="100" value="20000" aria-describedby="menge-h">
+            <small id="menge-h">Steht auf der Jahresabrechnung, am besten gemittelt über zwei oder drei Jahre.</small></label>
+          <div class="form-row">
+          <label class="field"><span>Kessel</span>
+            <select id="kessel"><option value="brennwert">Brennwertkessel</option><option value="nt">Älterer Kessel (Niedertemperatur)</option></select></label>
+          <label class="field"><span>Postleitzahl</span>
+            <input id="plz" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" value="" placeholder="z. B. 47807" aria-describedby="plz-h">
+            <small id="plz-h">Für das Wetter. Ohne PLZ: Region 4.</small></label>
+          </div>
+          <label class="check"><input id="ww" type="checkbox" checked> Warmwasser lief bisher auch über diese Heizung</label>
           <details class="more">
             <summary>Preise und Normaußentemperatur ändern</summary>
             <label class="field"><span>Strompreis in ct/kWh</span><input id="pStrom" type="number" min="0" step="0.1"></label>
@@ -50,16 +54,17 @@
               <small id="tnorm-h">Leer lassen für den Wert der Region. Steht eine im Angebot oder in einer Heizlastberechnung, trag sie hier ein.</small></label>
           </details>
         </form>
+        </div>
 
         <div class="result" aria-live="polite">
           <p class="result-label">Heizleistung, die dein Haus braucht</p>
-          <p class="result-big"><span id="o-hl" class="num">–</span> <span class="unit">kW</span></p>
+          <p class="result-big"><span id="o-hl" class="num">…</span> <span class="unit">kW</span></p>
           <p class="result-sub" id="o-hl-sub"></p>
           <dl class="result-rows">
-            <div><dt>Wärme im Jahr</dt><dd><span id="o-w" class="num">–</span> kWh</dd></div>
-            <div><dt>Strom der Wärmepumpe</dt><dd><span id="o-s" class="num">–</span> kWh</dd></div>
-            <div><dt id="o-alt-l">Gas im Jahr bisher</dt><dd><span id="o-ka" class="num">–</span> €</dd></div>
-            <div><dt>Wärmepumpe im Jahr</dt><dd><span id="o-kw" class="num">–</span> €</dd></div>
+            <div><dt>Wärme im Jahr</dt><dd><span id="o-w" class="num">…</span> kWh</dd></div>
+            <div><dt>Strom der Wärmepumpe</dt><dd><span id="o-s" class="num">…</span> kWh</dd></div>
+            <div><dt id="o-alt-l">Gas im Jahr bisher</dt><dd><span id="o-ka" class="num">…</span> €</dd></div>
+            <div><dt>Wärmepumpe im Jahr</dt><dd><span id="o-kw" class="num">…</span> €</dd></div>
           </dl>
           <p class="result-note" id="o-note"></p>
           <p class="result-warn" id="o-warn" hidden></p>
@@ -105,7 +110,7 @@
   <section class="plans" id="pro" aria-labelledby="pro-h">
     <div class="container">
       <div class="head-block">
-        <h2 id="pro-h">Kostenlos rechnen, mit Pro gegenrechnen</h2>
+        <h2 id="pro-h">Was kostenlos ist und was Pro kostet</h2>
         <p class="lead">Rechner und Ampel bleiben kostenlos und ohne Anmeldung. klarheizen Pro ist der Angebots-Check als Bericht.</p>
       </div>
       <div class="plan-grid">
@@ -127,7 +132,7 @@
             <li>Empfehlung, welche Heizleistung zu deinem Haus passt</li>
           </ul>
           <p class="plan-soon">Noch nicht bestellbar. klarheizen Pro kommt Anfang 2027.</p>
-          <button class="btn btn-off" type="button" disabled aria-disabled="true">Noch nicht bestellbar</button>
+          <button class="btn btn-off" type="button" disabled aria-disabled="true">Bald bestellbar</button>
         </article>
       </div>
       <p class="note">Der Bericht ersetzt keine Heizlastberechnung durch einen Fachbetrieb. Er ist die Gegenrechnung, mit der du ins Gespräch gehst.</p>
@@ -138,12 +143,12 @@
     <div class="container">
       <div class="head-block">
         <h2 id="rw-h">So rechnet klarheizen</h2>
-        <p class="lead">Jeder Schritt, jede Annahme und jede Quelle. Wenn du einen Fehler findest, schreib mir an <a href="mailto:kontakt@klarheizen.de">kontakt@klarheizen.de</a>.</p>
+        <p class="lead">Alle Schritte, Annahmen und Quellen. Wenn du einen Fehler findest, schreib mir an <a href="mailto:kontakt@klarheizen.de">kontakt@klarheizen.de</a>.</p>
       </div>
       <ol class="method-steps">
         <li><h3>Vom Verbrauch zur Wärme</h3><p>Gas rechnet klarheizen in kWh nach Brennwert, so wie es auf der Gasrechnung steht. Öl in Litern wird über den Heizwert und den Umrechnungsfaktor ebenfalls auf den Brennwert umgerechnet. Mal Jahresnutzungsgrad des Kessels ergibt die Wärme, die im Haus ankam. Die Nutzungsgrade sind an Gaskesseln gemessen, für Ölkessel nimmt klarheizen dieselben Werte an.</p></li>
         <li><h3>Warmwasser abziehen</h3><p>Lief das Warmwasser über die Heizung, zieht klarheizen einen gemessenen Mittelwert für Warmwasser ab. Der Rest ist Raumwärme.</p></li>
-        <li><h3>Auf das Wetter verteilen</h3><p>Die Raumwärme wird auf jede Stunde eines mittleren Jahres deiner Region verteilt: je kälter die Stunde unter 16 °C, desto mehr Wärme. Grundlage sind stündliche Außentemperaturen 2005 bis 2023 aus PVGIS. Daraus folgt, wie viel Leistung dein Haus je Grad Temperaturunterschied braucht.</p></li>
+        <li><h3>Auf das Wetter verteilen</h3><p>klarheizen verteilt die Raumwärme auf jede Stunde eines mittleren Jahres deiner Region: je kälter die Stunde unter 16 °C, desto mehr Wärme. Grundlage sind stündliche Außentemperaturen 2005 bis 2023 aus PVGIS. Daraus folgt, wie viel Leistung dein Haus je Grad Temperaturunterschied braucht.</p></li>
         <li><h3>Heizlast am kältesten Tag</h3><p>Diese Leistung je Grad mal Abstand zwischen 16 °C und der Normaußentemperatur ergibt die Heizlast. Die Normaußentemperatur ist das tiefste Zwei-Tages-Mittel, das in 20 Jahren 10-mal erreicht wurde, ermittelt aus denselben Wetterdaten.</p></li>
         <li><h3>Strom und Kosten</h3><p>Wärme geteilt durch die Jahresarbeitszahl aus dem Feldtest des Fraunhofer ISE ergibt den Strom der Wärmepumpe. Kosten sind Verbrauch mal Arbeitspreis, ohne Grundpreise, Wartung und Schornsteinfeger.</p></li>
       </ol>
@@ -174,7 +179,7 @@
 
   <section class="rows-section" aria-labelledby="warum">
     <div class="container">
-      <h2 id="warum">Bei mir bist du Kunde, nicht Lead</h2>
+      <h2 id="warum">Woran klarheizen verdient</h2>
       <dl class="rows">
         <div><dt>Ich verdiene nur an klarheizen Pro</dt><dd>Keine Provision, keine Partner-Betriebe, keine Weitergabe deiner Daten an Installateure. Deshalb darf das Ergebnis auch heißen: eine kleinere Wärmepumpe reicht, oder dein Angebot passt so.</dd></div>
         <div><dt>Keine Glaubensfrage</dt><dd>Wenn bei deinem Haus eine Öl- oder Gasheizung besser passt, steht das auch da.</dd></div>
