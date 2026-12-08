@@ -4,7 +4,7 @@ Statische Website von klarheizen, dem unabhängigen Wärmepumpen-Rechner. Gehost
 
 ## Aufbau
 
-- `index.html`: Rechner (Version 1), Ampel zum Angebot, Rechenweg mit Quellen
+- `index.html`: Rechner (Version 1), Ampel zum Angebot, Kostenlos und Pro (Pro noch nicht bestellbar), Rechenweg mit Quellen
 - `heat.js`: Simulationskern. Jede Zahl steht in `QUELLEN` mit Herkunft und Stand
 - `wetter.js`: Wetter je PLZ-Region, erzeugt von `scripts/wetter_pvgis.py` aus `daten/` (nicht von Hand ändern)
 - `ui.js`: Oberfläche, rechnet nichts selbst
