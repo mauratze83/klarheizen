@@ -128,7 +128,7 @@
     var fo = res.foerderung;
     if (fo) {
       var t = "Dir stehen laut deinen Angaben " + nf0.format(fo.quote) + " % zu, also " + r10(fo.zuschuss) + "\u00a0€" +
-        (fo.quote === Q.kfw.v.maxQuote ? " (Höchstsatz)" : "") + ". Förderfähig sind bis " + nf0.format(fo.hoechst) + "\u00a0€.";
+        (fo.quote === fo.deckel ? " (Höchstsatz)" : "") + ". Förderfähig sind bis " + nf0.format(fo.hoechst) + "\u00a0€.";
       if (fo.f === "r") t += " Das Angebot rechnet mit mehr.";
       if (fo.f === "y") t += " Das Angebot rechnet mit weniger, frag nach.";
       setLamp("foerderung", fo.f, t);

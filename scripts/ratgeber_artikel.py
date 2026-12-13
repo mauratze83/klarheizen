@@ -13,7 +13,7 @@ Q_BNETZA = "Bundesnetzagentur, Monitoringbericht 2026, S. 33: Wärmepumpenstrom 
 Q_BDEW = "BDEW, Quick Check Gas- und Strompreise vom 25.11.2026: Einfamilienhaus mit 20.000 kWh im Jahr, Neuverträge, 14,9 ct/kWh"
 Q_EU811 = "Verordnung (EU) 811/2013, Art. 2: Niedertemperaturanwendung 35 °C, Mitteltemperaturanwendung 55 °C"
 Q_GMODG = 'Gleiss Lutz, <a href="https://www.gleisslutz.com/de/know-how/ueberblick-ueber-das-neue-gebaeudemodernisierungsgesetz">Überblick über das neue Gebäudemodernisierungsgesetz</a> (21.08.2026), abgerufen 08.12.2026'
-Q_KFW458 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für Privatpersonen (458)</a>, Stand der Seite 08.12.2026'
+Q_KFW458 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für Privatpersonen (458)</a>, Stand der Seite 08.12.2026, und Merkblatt 458 (Stand 09/2026), abgerufen 13.12.2026'
 
 BEISPIEL = ("Annahmen, wenn nicht anders genannt: Gas-Brennwertkessel, Warmwasser lief über die Heizung, "
             "Region 4 (Ruhrgebiet, Niederrhein, Münsterland, Westfalen) mit −8,1 °C Normaußentemperatur.")
@@ -176,7 +176,7 @@ ARTIKEL = [
             ("Brauche ich im Altbau eine Fußbodenheizung?",
              "Nein. Normale Heizkörper funktionieren, wenn sie groß genug für eine niedrige Vorlauftemperatur sind. Fußbodenheizung erlaubt besonders niedrige Temperaturen um 35 °C und damit weniger Strom, ist für eine Wärmepumpe aber keine Voraussetzung."),
             ("Welche Förderung gibt es für die Wärmepumpe im Altbau?",
-             "Stand 08.12.2026 laut KfW (Programm 458): 30 % Grundförderung, dazu 16 % Klimageschwindigkeitsbonus, wenn du selbst im Haus wohnst und etwa eine Ölheizung oder eine mindestens 20 Jahre alte Gasheizung ersetzt, und bis zu 40 % Einkommensbonus. Zusammen höchstens 80 % von förderfähigen Kosten bis 28.000 € für die erste Wohneinheit. Für Anträge ab 01.02.2027 sinken Bonus und Höchstbetrag halbjährlich, zuerst auf 12 % und 27.250 €. Ein zusätzlicher Bonus für Wärmepumpen aus der EU ist angekündigt, aber noch nicht beschlossen."),
+             "Stand 13.12.2026 laut KfW (Programm 458): 30 % Grundförderung, dazu 16 % Klimageschwindigkeitsbonus, wenn du selbst im Haus wohnst und etwa eine Ölheizung oder eine mindestens 20 Jahre alte Gasheizung ersetzt, und bis zu 40 % Einkommensbonus. Zusammen höchstens 70 % von förderfähigen Kosten bis 28.000 € für die erste Wohneinheit, bei einem zu versteuernden Haushaltseinkommen bis 30.000 € (mit Kind unter 18 bis 40.000 €) höchstens 80 %. Für Anträge ab 01.02.2027 sinken Bonus und Höchstbetrag halbjährlich, zuerst auf 12 % und 27.250 €. Ein zusätzlicher Bonus für Wärmepumpen aus der EU ist angekündigt, aber noch nicht beschlossen."),
         ],
         "ask": ("Prüf dein Altbau-Angebot",
                 "Trag deinen Öl- oder Gasverbrauch und die Werte aus dem Angebot ein. Die Ampel bewertet Heizleistung, Preis, Förderung und Vorlauftemperatur."),
