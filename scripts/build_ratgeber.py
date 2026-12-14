@@ -22,7 +22,7 @@ HEAD = """<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15212B">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ratgeber/ratgeber.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ratgeber/ratgeber.css">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
@@ -88,7 +88,7 @@ def artikel_seite(a):
                 "mainEntityOfPage": url,
                 "author": {"@type": "Organization", "name": "klarheizen", "url": SITE + "/"},
                 "publisher": {"@type": "Organization", "name": "klarheizen", "url": SITE + "/",
-                              "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"}},
+                              "logo": {"@type": "ImageObject", "url": SITE + "/img/logo-512.png"}},
             },
             {
                 "@type": "BreadcrumbList",
