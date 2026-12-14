@@ -1,4 +1,4 @@
-/* heat.js – Simulationskern von klarheizen (Version 1).
+/* heat.js – Simulationskern von klarheizen (Version 2: Wärmepumpe stündlich mit KEYMARK-Kennfeld).
  * Vom bisherigen Öl- oder Gasverbrauch zu Wärmebedarf, Heizlast, Wärmepumpen-Strom, Kosten und Ampel.
  * Jede Zahl hier steht in QUELLEN mit Herkunft und Stand. Läuft im Browser und in Node (test/heat.test.js). */
 (function (root) {
@@ -12,8 +12,17 @@
     oelHiHs: { v: 0.938, q: "KfW Infoblatt CO₂-Faktoren (Stand 06/2026), Tab. 3: Umrechnung Brennwert in Heizwert, Heizöl 0,938" },
     wwTag: { v: 3.1, q: "Fraunhofer ISE, WPsmart im Bestand, Schlussbericht S. 55: Warmwasser Median 3,1 kWh je Tag und Wohneinheit (55 Gebäude)" },
     basis: { v: 16, q: "klarheizen-Prüfung an FeBOp-Messdaten (ISFH), 08.12.2026: gemessene Heizgrenze Median 16,4 °C, Basis 16 °C fest" },
-    jazLuft: { v: 3.4, q: "Fraunhofer ISE, Pressemitteilung 20.11.2025: Luft/Wasser-Wärmepumpen im Bestand, Jahresarbeitszahl im Mittel 3,4 (Spanne 2,6 bis 4,9)" },
-    jazSole: { v: 4.3, q: "Fraunhofer ISE, Pressemitteilung 20.11.2025: Erdreich-Wärmepumpen im Bestand, Jahresarbeitszahl im Mittel 4,3 (Spanne 3,6 bis 5,4)" },
+    jazLuft: { v: 3.4, q: "Fraunhofer ISE, Pressemitteilung 20.11.2025 (WP-QS im Bestand, 77 Anlagen, Bezugsjahr 2024): Luft/Wasser-Wärmepumpen im Bestand, Jahresarbeitszahl im Mittel 3,4 (Spanne 2,6 bis 4,9). Eichpunkt für das Kennfeld" },
+    jazSole: { v: 4.3, q: "Fraunhofer ISE, Pressemitteilung 20.11.2025 (WP-QS im Bestand): Erdreich-Wärmepumpen im Bestand, Jahresarbeitszahl im Mittel 4,3 (Spanne 3,6 bis 5,4). Eichpunkt für das Kennfeld" },
+    keymark: { v: { b0: -1.8528, b1: 18.0463, b2: 7.2602, dtMin: 12 },
+      q: "Võsa, Simson, Mikola, Kurnitski (TalTech, Aalto), Heat Pump KEYMARK Datensatz, Zenodo 10.5281/zenodo.20627397, v1 vom 10.06.2026, CC BY 4.0: COP = 7,2602 − 1,8528·ln(ΔT) + 18,0463/√ΔT aus 53.551 Prüfpunkten nach EN 14825 (Luft-Wasser, alle Klimazonen). ΔT = Vorlauf minus Außenluft (Annahme klarheizen, die Quelle sagt Temperaturhub), nicht unter 12 K (kleinster Hub der Prüfpunkte, A12/W24)" },
+    heizkurve: { v: { t20: 20 },
+      q: "EN 14825, Prüfbedingungen mittleres Klima (Prüfresultate WPZ Buchs, OST, 21.05.2024): Vorlauf 35/34/30/27/24 °C und 55/52/42/36/30 °C bei −10/−7/2/7/12 °C Außenluft. klarheizen legt die Heizkurve gerade von der Vorlauftemperatur bei Normaußentemperatur auf 20 °C bei 20 °C; das trifft diese Punkte auf 1 K" },
+    feldVorlauf: { v: { luft: [43.6, -3.0], sole: [45.4, -4.6] },
+      q: "Fraunhofer ISE, WPsmart im Bestand, Abschlussbericht 2020, S. 6–7: höchste Vorlauftemperatur im Mittel 43,6 °C bei −3,0 °C (Luft, 29 Anlagen) und 45,4 °C bei −4,6 °C (Erdreich, 12 Anlagen). Standard, wenn kein Vorlauf eingetragen ist, und Heizkurve der Eichung" },
+    feldWW: { v: { anteil: 0.15, temp: 47.1 },
+      q: "Fraunhofer ISE, WPsmart im Bestand, S. 69: Warmwasser im Mittel 15 % der Wärme, Mitteltemperatur zur Trinkwassererwärmung 47,1 °C (nur für die Eichung und den Hub beim Warmwasser)" },
+    soleQuelle: { v: 4.8, q: "Fraunhofer ISE, WPsmart im Bestand, S. 68: Erdreich-Wärmepumpen, Wärmequellentemperatur im Mittel (energetisch gewichtet) 4,8 °C" },
     preisStrom: { v: 31.2, q: "Bundesnetzagentur, Monitoringbericht 2026, S. 33: Wärmepumpenstrom für Haushalte, Durchschnitt 31,16 ct/kWh zum 01.04.2026 (mit getrenntem Zähler 25,99 ct/kWh)" },
     preisGas: { v: 14.9, q: "BDEW Quick Check Gas- und Strompreise, 25.11.2026: Einfamilienhaus, 20.000 kWh im Jahr, Neuverträge, 14,9 ct/kWh" },
     preisVZ: { v: { n: 156, median: 4098, max: 8498, totalMedian: 34898, totalMax: 54168 },
@@ -41,6 +50,51 @@
     return { ab: s[0], klima: s[1], hoechst: s[2] };
   }
 
+  /* Wärmepumpe über jede Stunde des mittleren Jahres (Stunden in 1-K-Klassen der Außentemperatur).
+   * COP aus dem KEYMARK-Kennfeld, Hub = Vorlauf der Heizkurve minus Quelle (Außenluft oder Erdreich 4,8 °C).
+   * vln: Vorlauf bei Normaußentemperatur tn. raum: kWh Raumwärme, ww: kWh Warmwasser im Jahr. */
+  function copKennfeld(dt) {
+    var k = Q.keymark.v; dt = Math.max(k.dtMin, dt);
+    return k.b2 + k.b0 * Math.log(dt) + k.b1 / Math.sqrt(dt);
+  }
+  function vorlaufBei(t, vln, tn) {
+    var t20 = Q.heizkurve.v.t20;
+    return Math.max(t20, vln - (vln - t20) * (t - tn) / (t20 - tn));
+  }
+  function kennfeldJahr(R, wp, vln, tn, raum, ww, feld) {
+    var quelle = wp === "sole" ? Q.soleQuelle.v : null, gs = 0, eRaum = 0, h = 0, eWW = 0, vlq = 0;
+    for (var i = 0; i < R.h.length; i++) {
+      var t = R.hf + i + 0.5, n = R.h[i], src = quelle === null ? t : quelle;
+      h += n; eWW += n / copKennfeld(Q.feldWW.v.temp - src);
+      var g = Math.max(0, Q.basis.v - t) * n;
+      if (!g) continue;
+      var vl = vorlaufBei(t, vln, tn);
+      gs += g; vlq += g * vl; eRaum += g / copKennfeld(vl - src);
+    }
+    var copRaum = feld * gs / eRaum, copWW = feld * h / eWW;
+    var stromRaum = raum / copRaum, stromWW = ww / copWW;
+    return { copRaum: copRaum, copWW: copWW, stromRaum: stromRaum, stromWW: stromWW, strom: stromRaum + stromWW,
+      jaz: (raum + ww) / (stromRaum + stromWW), vorlaufMittel: vlq / gs };
+  }
+  // Vorlauf bei Normaußentemperatur, wenn die Heizkurve durch den Feldwert (Vorlauf, Außentemperatur) läuft
+  function vorlaufFeld(wp, tn) {
+    var f = Q.feldVorlauf.v[wp === "sole" ? "sole" : "luft"], t20 = Q.heizkurve.v.t20;
+    return t20 + (f[0] - t20) * (t20 - tn) / (t20 - f[1]);
+  }
+  /* Feldfaktor: Das Kennfeld stammt aus Prüfstandswerten. Über alle Regionen gemittelt, mit der Heizkurve der
+   * WPsmart-Anlagen und 15 % Warmwasser, soll es die gemessene Jahresarbeitszahl im Bestand treffen (3,4 bzw. 4,3).
+   * Rechnet sich aus den Wetterdaten neu, wenn sich die Regionen ändern. */
+  var FELD = {};
+  ["luft", "sole"].forEach(function (wp) {
+    // geeicht über die 10 großen Regionen (erste PLZ-Ziffer), nicht über die PLZ-Gebiete
+    var keys = Object.keys(WETTER).filter(function (k) { return k.length === 1; }), sum = 0, a = Q.feldWW.v.anteil;
+    keys.forEach(function (k) {
+      var R = WETTER[k];
+      sum += kennfeldJahr(R, wp, vorlaufFeld(wp, R.tn), R.tn, 1 - a, a, 1).jaz;
+    });
+    FELD[wp] = (wp === "sole" ? Q.jazSole.v : Q.jazLuft.v) / (sum / keys.length);
+  });
+
   /* Wetter im Abrechnungszeitraum gegen das mittlere Jahr derselben Reihe.
    * ende "JJJJ-MM" (letzter Monat der Abrechnung), jahre 1 bis 3 (Verbrauch ist der Mittelwert je Jahr). */
   function wetterFaktor(R, ende, jahre) {
@@ -60,9 +114,9 @@
 
   /* Eingaben p:
    *  traeger "gas" | "oel", menge (kWh Gas laut Rechnung oder Liter Öl, je Jahr), kessel "brennwert" | "nt",
-   *  ww (Warmwasser lief über die Heizung), region "0".."9", tnorm (optional, °C),
+   *  ww (Warmwasser lief über die Heizung), region "0".."9" oder PLZ-Gebiet "01".."99", tnorm (optional, °C),
    *  ende "JJJJ-MM" und jahre 1..3 (optional: Abrechnungszeitraum, für die Wetterbereinigung),
-   *  wp "luft" | "sole", zaehler "gemeinsam" | "eigen", preisStrom (ct/kWh), preisGas (ct/kWh), preisOel (€ je 100 Liter),
+   *  wp "luft" | "sole", vorlauf (optional, °C bei Normaußentemperatur laut Angebot), zaehler "gemeinsam" | "eigen", preisStrom (ct/kWh), preisGas (ct/kWh), preisOel (€ je 100 Liter),
    *  grundGas, grundWP (optional, € im Jahr, nur bei eigenen Arbeitspreisen) */
   function rechne(p) {
     var R = WETTER[p.region];
@@ -96,10 +150,17 @@
       var tage = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m];
       return raum * g / R.gs + (p.ww ? Q.wwTag.v * tage : 0);
     });
-    // Wärmepumpe: deckt Raumwärme und, wenn bisher auch, Warmwasser
-    var jaz = p.wp === "sole" ? Q.jazSole.v : Q.jazLuft.v;
-    out.jaz = jaz;
-    out.strom = waerme / jaz;
+    // Wärmepumpe: deckt Raumwärme und, wenn bisher auch, Warmwasser. Stunde für Stunde mit dem KEYMARK-Kennfeld,
+    // Vorlauf laut Angebot (bei Normaußentemperatur) oder wie im Feldtest gemessen.
+    var vlEigen = p.vorlauf > 0;
+    out.vorlauf = vlEigen ? +p.vorlauf : vorlaufFeld(p.wp, tn);
+    out.vorlaufEigen = vlEigen;
+    var wpj = kennfeldJahr(R, p.wp, out.vorlauf, tn, raum, ww, FELD[p.wp === "sole" ? "sole" : "luft"]);
+    out.jaz = wpj.jaz;
+    out.copRaum = wpj.copRaum;
+    out.copWW = wpj.copWW;
+    out.vorlaufMittel = wpj.vorlaufMittel;
+    out.strom = wpj.strom;
     var pS = num(p.preisStrom, p.zaehler === "eigen" ? Q.preisStromWP.v : Q.preisStrom.v);
     out.preisStrom = pS;
     out.kostenWP = out.strom * pS / 100 + num(p.grundWP, 0);
@@ -179,6 +240,7 @@
 
   function heute() { return new Date().toISOString().slice(0, 10); }
 
-  var api = { QUELLEN: Q, rechne: rechne, ampel: ampel, kfwStufe: kfwStufe, wetterFaktor: wetterFaktor };
+  var api = { QUELLEN: Q, rechne: rechne, ampel: ampel, kfwStufe: kfwStufe, wetterFaktor: wetterFaktor,
+    copKennfeld: copKennfeld, vorlaufBei: vorlaufBei, vorlaufFeld: vorlaufFeld, kennfeldJahr: kennfeldJahr, FELD: FELD };
   if (typeof module !== "undefined") module.exports = api; else root.HEAT = api;
 })(typeof window !== "undefined" ? window : globalThis);

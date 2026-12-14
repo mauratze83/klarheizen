@@ -23,12 +23,15 @@
 
   function eingaben() {
     var plz = $("plz").value.trim();
-    var region = /^[0-9]{5}$/.test(plz) ? plz[0] : "4";
+    var ok = /^[0-9]{5}$/.test(plz);
+    // PLZ-Gebiet (zwei Ziffern), wenn es Wetterdaten dafür gibt, sonst die große Region (erste Ziffer)
+    var region = !ok ? "4" : W[plz.slice(0, 2)] ? plz.slice(0, 2) : plz[0];
     return {
       traeger: radio("traeger"), menge: val("menge"), kessel: $("kessel").value, ww: $("ww").checked,
-      region: region, plzOk: region === plz[0], tnorm: val("tnorm"), wp: radio("wp"),
+      region: region, plzOk: ok, tnorm: val("tnorm"), wp: radio("wp"),
       ende: $("ende-j").value && $("ende-m").value ? $("ende-j").value + "-" + $("ende-m").value : null,
       jahre: +$("jahre").value, zaehler: $("zaehler").value,
+      vorlauf: val("a-vl"),
       preisStrom: val("pStrom"), preisGas: val("pGas"), preisOel: val("pOel"), grundGas: val("gGas"), grundWP: val("gWP")
     };
   }
@@ -60,7 +63,7 @@
 
     $("o-hl").textContent = nf1.format(r.heizlast);
     $("o-hl-sub").textContent = "bei " + nf1.format(r.tnorm) + " °C Normaußentemperatur" +
-      (p.tnorm === p.tnorm ? " (deine Eingabe)" : ", Region " + p.region + ": " + r.region.split(",")[0]) +
+      (p.tnorm === p.tnorm ? " (deine Eingabe)" : (p.region.length === 2 ? ", PLZ-Gebiet " : ", Region ") + p.region + ": " + r.region.split(",")[0]) +
       ". An rund " + r100(r.stundenUeberHalb) + " Stunden im Jahr braucht dein Haus mehr als die Hälfte davon.";
     $("o-w").textContent = r100(r.waerme);
     $("o-s").textContent = r100(r.strom);
@@ -82,6 +85,7 @@
     $("o-note").textContent = wtr + "Annahmen: Jahresnutzungsgrad " + nf1.format(r.eta * 100) + " %, " +
       (p.ww ? "Warmwasser " + r100(r.ww) + " kWh, " : "ohne Warmwasser, ") +
       (p.wp === "sole" ? "Erdwärme" : "Luft-Wasser") + " mit Jahresarbeitszahl " + nf1.format(r.jaz) +
+      " bei " + nf0.format(r.vorlauf) + " °C Vorlauf am kältesten Tag" + (r.vorlaufEigen ? " (laut Angebot)" : " (wie im Fraunhofer-Feldtest)") +
       ", Strom " + nf1.format(pS) + " ct/kWh" +
       (oel ? (r.kostenAlt === null ? "" : ", Öl " + nf0.format(p.preisOel) + " € je 100 Liter")
         : ", Gas " + nf1.format(p.preisGas === p.preisGas ? p.preisGas : Q.preisGas.v) + " ct/kWh") +
@@ -134,8 +138,12 @@
       setLamp("foerderung", fo.f, t);
     } else setLamp("foerderung", null, "Trag den Gesamtpreis aus dem Angebot ein.");
 
-    var vl = res.vorlauf;
-    setLamp("vorlauf", vl && vl.f, vl ? (vl.f === "g" ? "Niedrig, gut für die Jahresarbeitszahl." : vl.f === "y" ? "Machbar. Je niedriger, desto weniger Strom." : "Je höher der Vorlauf, desto mehr Strom braucht die Wärmepumpe. Frag, ob einzelne Heizkörper getauscht werden können.")
+    var vl = res.vorlauf, mehr = "";
+    if (vl && vl.f !== "g") {
+      var r35 = H.rechne(Object.assign({}, p, { vorlauf: Q.vorlauf.v[0] }));
+      mehr = " Mit " + Q.vorlauf.v[0] + " °C bräuchte sie im mittleren Jahr rund " + r100(r.strom - r35.strom) + " kWh Strom weniger.";
+    }
+    setLamp("vorlauf", vl && vl.f, vl ? (vl.f === "g" ? "Niedrig, gut für die Jahresarbeitszahl." : vl.f === "y" ? "Machbar. Je niedriger, desto weniger Strom." + mehr : "Je höher der Vorlauf, desto mehr Strom braucht die Wärmepumpe." + mehr + " Frag, ob einzelne Heizkörper getauscht werden können.")
       : "Trag die Vorlauftemperatur aus dem Angebot ein.");
   }
 
