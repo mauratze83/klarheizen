@@ -20,8 +20,8 @@
       q: "Verbraucherzentrale Rheinland-Pfalz, Luft-Wasser-Wärmepumpen: Zweiter Check von 160 Angeboten (Stand 07/2026), Angebote 09/2025 bis 04/2026" },
     preisBand: { v: [[0, 7.5, 8500], [7.5, 12.5, 5000], [12.5, 999, 3500]],
       q: "Verbraucherzentrale Rheinland-Pfalz (Stand 07/2026), S. 6: meist 5.000–8.500 €/kW bei 4–7 kW, 3.000–5.000 €/kW bei 8–12 kW, 2.300–3.500 €/kW ab 12 kW" },
-    kfw: { v: { grund: 30, maxQuote: 80, einkommen: { a: 40, b: 30, c: 10, d: 0 } },
-      q: "KfW, Heizungsförderung für Privatpersonen (458), Stand der Seite 08.12.2026: Grundförderung 30 %, Einkommensbonus 40/30/10 %, höchstens 80 %" },
+    kfw: { v: { grund: 30, maxQuote: 70, maxQuoteNiedrig: 80, einkommen: { a: 40, b: 30, c: 10, d: 0 } },
+      q: "KfW, Merkblatt 458 BEG Heizungsförderung für Privatpersonen, Stand 09/2026 (gültig ab 24.09.2026), abgerufen 13.12.2026: Grundförderung 30 %, Einkommensbonus 40/30/10 % bis 30.000/40.000/50.000 € zvE, höchstens 70 %, 80 % nur für Selbstnutzer bis 30.000 € (mit Familienzuschlag 40.000 €). Familienzuschlag: Grenze einmalig +10.000 €, unabhängig von der Zahl der Kinder" },
     vorlauf: { v: [35, 55], q: "Verordnung (EU) 811/2013, Art. 2: Niedertemperaturanwendung 35 °C, Mitteltemperaturanwendung 55 °C" },
     preisStromWP: { v: 26.0, q: "Bundesnetzagentur, Monitoringbericht 2026, S. 33: Wärmepumpenstrom mit getrennter Messung, Bruttogesamtpreis 25,99 ct/kWh zum 01.04.2026" },
     wetterJahr: { v: "ERA5", q: "Wetter des Abrechnungszeitraums: ERA5 (Copernicus Climate Change Service) über die Open-Meteo Historical Weather API (CC BY 4.0), Gradstunden je Monat Januar 2016 bis November 2026, abgerufen 08.12.2026" },
@@ -157,7 +157,9 @@
       var k = Q.kfw.v, st = kfwStufe(a.datum || heute());
       var klima = a.selbst && (p.traeger === "oel" || a.alt20) ? st.klima : 0;
       var eink = a.selbst ? (k.einkommen[a.einkommen] || 0) : 0;
-      var quote = Math.min(k.maxQuote, k.grund + klima + eink);
+      // Höchstsatz 70 %, 80 % nur in der niedrigsten Einkommensstufe (Selbstnutzer)
+      var deckel = a.selbst && a.einkommen === "a" ? k.maxQuoteNiedrig : k.maxQuote;
+      var quote = Math.min(deckel, k.grund + klima + eink);
       var basisKosten = Math.min(a.preis, st.hoechst);
       var zuschuss = basisKosten * quote / 100;
       var ff = null;
@@ -165,7 +167,7 @@
         var vf = a.foerderung / zuschuss;
         ff = vf > 1.02 ? "r" : vf < 0.9 ? "y" : "g";
       }
-      res.foerderung = { f: ff, quote: quote, klima: klima, eink: eink, hoechst: st.hoechst, stufeAb: st.ab, zuschuss: zuschuss };
+      res.foerderung = { f: ff, quote: quote, deckel: deckel, klima: klima, eink: eink, hoechst: st.hoechst, stufeAb: st.ab, zuschuss: zuschuss };
     }
     // 4. Vorlauftemperatur
     if (a.vorlauf > 0) {

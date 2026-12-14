@@ -92,6 +92,15 @@ test("Ampel Förderung KfW 458", () => {
   assert.strictEqual(a({ selbst: true, alt20: false, einkommen: "d", foerderung: 8400 }).f, "g");
   assert.strictEqual(a({ selbst: true, alt20: false, einkommen: "d", foerderung: 12000 }).f, "r");
   assert.strictEqual(a({ selbst: true, alt20: false, einkommen: "d", foerderung: 6000 }).f, "y");
+  // Deckel 70 %, 80 % nur in der niedrigsten Einkommensstufe (Merkblatt 458, Stand 09/2026)
+  assert.strictEqual(a({ selbst: true, alt20: true, einkommen: "b" }).quote, 70);
+  assert.strictEqual(a({ selbst: true, alt20: true, einkommen: "c" }).quote, 56);
+  assert.strictEqual(a({ selbst: true, alt20: false, einkommen: "a" }).quote, 70);
+  // Manuels Testfall 13.12.2026: Angebot setzt 20.800 € an, vorher 21.280 € geschätzt, richtig höchstens 19.600 €
+  const m = a({ selbst: true, alt20: true, einkommen: "b", foerderung: 20800 });
+  assert.strictEqual(m.zuschuss, 19600);
+  assert.strictEqual(m.f, "r");
+  assert.strictEqual(a({ selbst: true, alt20: true, einkommen: "a", foerderung: 20800 }).zuschuss, 22400);
   // Öl: Klimageschwindigkeitsbonus auch ohne Altersgrenze
   const o = { ...basis, traeger: "oel", menge: 2000 };
   assert.strictEqual(H.ampel(o, H.rechne(o), { preis: 40000, selbst: true, einkommen: "d", datum: "2026-12-08" }).foerderung.quote, 46);
