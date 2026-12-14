@@ -43,12 +43,16 @@ test("Wärmepumpe im Altbau", () => {
   const a = H.rechne({ ...b, menge: 30000, kessel: "nt" });
   steht(h, nf(a.waerme) + " kWh als Wärme");
   steht(h, nf(a.heizlast, 1) + " kW");
-  for (const j of [2.6, 3.4, 4.9]) {
-    const s = a.waerme / j;
-    steht(h, `<td class="num">${r10(s)} kWh</td><td class="num">${r10(s * H.QUELLEN.preisStrom.v / 100)} €</td>`);
+  const vl = {};
+  for (const v of [35, 45, 55, 65]) {
+    const x = vl[v] = H.rechne({ ...b, menge: 30000, kessel: "nt", vorlauf: v });
+    steht(h, `<td>${v} °C</td><td class="num">${nf(x.jaz, 1)}</td><td class="num">${r10(x.strom)} kWh</td><td class="num">${r10(x.kostenWP)} €</td>`);
   }
+  steht(h, "rund " + r100(vl[65].strom - vl[35].strom) + " kWh Strom im Jahr");
+  steht(h, "Vorlauf bei " + nf(a.tnorm, 1).replace("-", "−") + " °C");
+  steht(h, "rund " + nf(H.rechne({ ...b, menge: 30000, kessel: "nt", wp: "sole" }).vorlauf) + " °C bei");
   steht(h, r10(a.kostenAlt) + " € im Jahr");
-  steht(h, r10(H.rechne({ ...b, menge: 30000, kessel: "nt", wp: "sole" }).strom) + " kWh");
+  steht(h, r10(H.rechne({ ...b, menge: 30000, kessel: "nt", wp: "sole" }).strom) + " kWh.");
   steht(h, "16 % Klimageschwindigkeitsbonus");
   steht(h, nf(H.kfwStufe("2026-12-08").hoechst) + " €");
   steht(h, nf(H.kfwStufe("2027-02-01").hoechst) + " €");
@@ -57,9 +61,18 @@ test("Wärmepumpe im Altbau", () => {
 test("Stromverbrauch", () => {
   const h = seite("waermepumpe-stromverbrauch");
   const r = H.rechne(b), s = H.rechne({ ...b, wp: "sole" });
-  steht(h, nf(r.strom) + " kWh Strom (Luft-Wasser)");
-  steht(h, nf(s.strom) + " kWh Strom (Erdwärme)");
-  steht(h, "rund " + r100(r.strom) + " kWh Strom");
+  steht(h, nf(r.waerme) + " kWh ÷ " + nf(r.jaz, 2) + " = rund " + r10(r.strom) + " kWh Strom (Luft-Wasser)");
+  steht(h, nf(s.waerme) + " kWh ÷ " + nf(s.jaz, 2) + " = rund " + r10(s.strom) + " kWh Strom (Erdwärme)");
+  steht(h, "auf " + nf(r.jaz, 2) + ", Erdwärme auf " + nf(s.jaz, 2));
+  steht(h, "3,64 (Luft-Wasser) und 4,53 (Erdwärme)".replace("3,64", nf(r.jaz, 2)).replace("4,53", nf(s.jaz, 2)));
+  steht(h, "rund " + r100(r.strom) + " kWh Strom im Jahr, mit Erdwärme bei rund " + r100(s.strom) + " kWh");
+  steht(h, `<td class="num">${nf(r.strom)} kWh</td><td class="num">${r10(r.kostenWP)} €</td>`);
+  steht(h, "Im Beispiel mit " + nf(r.strom) + " kWh Strom");
+  steht(h, "rund " + r10(r.strom * (0.3116 - 0.2599)) + " € im Jahr aus");
+  steht(h, `<td class="num">${nf(s.strom)} kWh</td><td class="num">${r10(s.kostenWP)} €</td>`);
+  const v35 = H.rechne({ ...b, vorlauf: 35 }), v55 = H.rechne({ ...b, vorlauf: 55 });
+  steht(h, "rund " + r10(v55.strom - v35.strom) + " kWh Strom im Jahr");
+  steht(h, "um " + nf(r.monate[0] / r.jaz / 31) + " kWh am Tag");
   for (const m of [12000, 15000, 20000, 25000, 30000]) {
     const x = H.rechne({ ...b, menge: m }), y = H.rechne({ ...b, menge: m, wp: "sole" });
     steht(h, `<td>${nf(m)} kWh</td><td class="num">${r100(x.waerme)} kWh</td><td class="num">${r100(x.strom)} kWh</td><td class="num">${r100(y.strom)} kWh</td>`);

@@ -29,6 +29,7 @@
       region: region, plzOk: region === plz[0], tnorm: val("tnorm"), wp: radio("wp"),
       ende: $("ende-j").value && $("ende-m").value ? $("ende-j").value + "-" + $("ende-m").value : null,
       jahre: +$("jahre").value, zaehler: $("zaehler").value,
+      vorlauf: val("a-vl"),
       preisStrom: val("pStrom"), preisGas: val("pGas"), preisOel: val("pOel"), grundGas: val("gGas"), grundWP: val("gWP")
     };
   }
@@ -82,6 +83,7 @@
     $("o-note").textContent = wtr + "Annahmen: Jahresnutzungsgrad " + nf1.format(r.eta * 100) + " %, " +
       (p.ww ? "Warmwasser " + r100(r.ww) + " kWh, " : "ohne Warmwasser, ") +
       (p.wp === "sole" ? "Erdwärme" : "Luft-Wasser") + " mit Jahresarbeitszahl " + nf1.format(r.jaz) +
+      " bei " + nf0.format(r.vorlauf) + " °C Vorlauf am kältesten Tag" + (r.vorlaufEigen ? " (laut Angebot)" : " (wie im Fraunhofer-Feldtest)") +
       ", Strom " + nf1.format(pS) + " ct/kWh" +
       (oel ? (r.kostenAlt === null ? "" : ", Öl " + nf0.format(p.preisOel) + " € je 100 Liter")
         : ", Gas " + nf1.format(p.preisGas === p.preisGas ? p.preisGas : Q.preisGas.v) + " ct/kWh") +
@@ -134,8 +136,12 @@
       setLamp("foerderung", fo.f, t);
     } else setLamp("foerderung", null, "Trag den Gesamtpreis aus dem Angebot ein.");
 
-    var vl = res.vorlauf;
-    setLamp("vorlauf", vl && vl.f, vl ? (vl.f === "g" ? "Niedrig, gut für die Jahresarbeitszahl." : vl.f === "y" ? "Machbar. Je niedriger, desto weniger Strom." : "Je höher der Vorlauf, desto mehr Strom braucht die Wärmepumpe. Frag, ob einzelne Heizkörper getauscht werden können.")
+    var vl = res.vorlauf, mehr = "";
+    if (vl && vl.f !== "g") {
+      var r35 = H.rechne(Object.assign({}, p, { vorlauf: Q.vorlauf.v[0] }));
+      mehr = " Mit " + Q.vorlauf.v[0] + " °C bräuchte sie im mittleren Jahr rund " + r100(r.strom - r35.strom) + " kWh Strom weniger.";
+    }
+    setLamp("vorlauf", vl && vl.f, vl ? (vl.f === "g" ? "Niedrig, gut für die Jahresarbeitszahl." : vl.f === "y" ? "Machbar. Je niedriger, desto weniger Strom." + mehr : "Je höher der Vorlauf, desto mehr Strom braucht die Wärmepumpe." + mehr + " Frag, ob einzelne Heizkörper getauscht werden können.")
       : "Trag die Vorlauftemperatur aus dem Angebot ein.");
   }
 

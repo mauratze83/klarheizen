@@ -48,3 +48,26 @@ Monate anhängen und `python3 -I scripts/wetter_pvgis.py bauen` laufen lassen.
 
 Wirkung im Beispiel (20.000 kWh Gas, Region 4): Abrechnung 2024 ergibt 8,3 statt 7,1 kW Heizlast,
 weil 2024 dort rund 15 % weniger Gradstunden hatte als ein mittleres Jahr.
+
+## Wärmepumpe Stunde für Stunde (ab 14.12.2026)
+
+heat.js rechnet den Strom der Wärmepumpe nicht mehr mit einer festen Jahresarbeitszahl, sondern für jede
+1-K-Klasse der Außentemperatur im mittleren Jahr (`h`, `hf` oben):
+
+- Vorlauf aus einer geraden Heizkurve: Wert bei Normaußentemperatur (Angebot, sonst Feldtest), 20 °C bei 20 °C.
+  Trifft die Prüfpunkte mittleres Klima der EN 14825 (35/34/30/27/24 °C und 55/52/42/36/30 °C bei
+  −10/−7/2/7/12 °C) auf 1 K.
+- COP aus dem KEYMARK-Kennfeld (Zenodo 10.5281/zenodo.20627397, CC BY 4.0), Hub = Vorlauf − Außenluft
+  (Luft) bzw. Vorlauf − 4,8 °C (Erdreich, WPsmart S. 68), Hub nicht unter 12 K.
+- Warmwasser gleichmäßig über alle Stunden mit 47,1 °C (WPsmart S. 69).
+- Feldfaktor: Mit der Heizkurve der WPsmart-Anlagen (43,6 °C bei −3,0 °C Luft, 45,4 °C bei −4,6 °C
+  Erdreich) und 15 % Warmwasser soll das Mittel über alle Regionen die gemessenen 3,4 bzw. 4,3 aus
+  WP-QS im Bestand (Fraunhofer ISE 2025) treffen. Ergebnis 14.12.2026: Luft 0,929, Erdreich 1,137.
+  Das Kennfeld ist nur aus Luft-Wasser-Geräten gefittet; für Erdreich gleicht der Faktor über 1 das aus.
+  Mit den älteren WPsmart-JAZ (3,1 und 4,1) wären es 0,847 und 1,084.
+- Annahme ohne Beleg: Die Quelle nennt ΔT nur „Temperaturhub“. klarheizen setzt Vorlauf minus
+  Außenluft. Bei A7/W35 ergibt das 4,50, bei A2/W35 3,92, bei A−7/W52 2,05 (Prüfstand, vor Feldfaktor).
+
+Wirkung im Standard-Beispiel (20.000 kWh Gas, Brennwert, Warmwasser, Region 4, Luft-Wasser):
+JAZ 3,64 statt 3,4, Strom 4.763 statt 5.094 kWh. Mit 35 °C Vorlauf 4,5 (3.851 kWh), mit 55 °C 3,3
+(5.224 kWh). Region 8 (München) 3,18, Region 4 (Ruhrgebiet) 3,64.
