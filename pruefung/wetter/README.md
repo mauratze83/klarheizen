@@ -71,3 +71,21 @@ heat.js rechnet den Strom der Wärmepumpe nicht mehr mit einer festen Jahresarbe
 Wirkung im Standard-Beispiel (20.000 kWh Gas, Brennwert, Warmwasser, Region 4, Luft-Wasser):
 JAZ 3,64 statt 3,4, Strom 4.763 statt 5.094 kWh. Mit 35 °C Vorlauf 4,5 (3.851 kWh), mit 55 °C 3,3
 (5.224 kWh). Region 8 (München) 3,18, Region 4 (Ruhrgebiet) 3,64.
+
+## PLZ-Gebiete mit zwei Ziffern (ab 14.12.2026)
+
+`daten/plz2-wetter.json` enthält für 96 PLZ-Gebiete dieselben Werte wie oben. Mittelpunkt je Gebiet: Mittel
+aller Postleitzahlen des Gebiets aus GeoNames (CC BY 4.0), dieselben Punkte wie bei Speicherklar (nur die
+Geografie ist gemeinsam). Abruf am 14.12.2026 im eingebauten Browser, gleiche Rechnung wie
+`scripts/wetter_pvgis.py`. Gegenprobe: Der Mittelpunkt von Region 4 ergab genau die vorhandenen Werte
+(PVGIS Gradstunden 55.111, ERA5-Jahresmittel 53.250, Monatsreihe gleich).
+
+- PVGIS: alle 96 Gebiete.
+- Open-Meteo: 87 Gebiete. Für 01 bis 09 und 99 griff das Stundenlimit; diese Gebiete nehmen die
+  Monatsreihe ihrer großen Region (Feld `era5.ersatz`). Für die Wetterbereinigung zählt nur das
+  Verhältnis innerhalb einer Reihe, deshalb ist der Fehler klein. Nachholen, sobald das Limit es zulässt.
+- PVGIS rechnet die Temperatur auf die Höhe des Punkts um, Open-Meteo nimmt die Höhe der Gitterzelle.
+  Deshalb weichen die Jahresmittel beider Reihen in einzelnen Gebieten bis zu 24 % voneinander ab
+  (65 Wiesbaden, 79 Freiburg). Beide werden nie gemischt, nur jede in sich verglichen.
+- Die Eichung des Kennfelds bleibt über die 10 großen Regionen. Ohne PLZ oder bei einem Gebiet ohne
+  Daten (05, 43, 62 gibt es nicht) rechnet der Rechner mit der großen Region.

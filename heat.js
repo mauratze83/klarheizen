@@ -86,7 +86,8 @@
    * Rechnet sich aus den Wetterdaten neu, wenn sich die Regionen ändern. */
   var FELD = {};
   ["luft", "sole"].forEach(function (wp) {
-    var keys = Object.keys(WETTER), sum = 0, a = Q.feldWW.v.anteil;
+    // geeicht über die 10 großen Regionen (erste PLZ-Ziffer), nicht über die PLZ-Gebiete
+    var keys = Object.keys(WETTER).filter(function (k) { return k.length === 1; }), sum = 0, a = Q.feldWW.v.anteil;
     keys.forEach(function (k) {
       var R = WETTER[k];
       sum += kennfeldJahr(R, wp, vorlaufFeld(wp, R.tn), R.tn, 1 - a, a, 1).jaz;
@@ -113,7 +114,7 @@
 
   /* Eingaben p:
    *  traeger "gas" | "oel", menge (kWh Gas laut Rechnung oder Liter Öl, je Jahr), kessel "brennwert" | "nt",
-   *  ww (Warmwasser lief über die Heizung), region "0".."9", tnorm (optional, °C),
+   *  ww (Warmwasser lief über die Heizung), region "0".."9" oder PLZ-Gebiet "01".."99", tnorm (optional, °C),
    *  ende "JJJJ-MM" und jahre 1..3 (optional: Abrechnungszeitraum, für die Wetterbereinigung),
    *  wp "luft" | "sole", vorlauf (optional, °C bei Normaußentemperatur laut Angebot), zaehler "gemeinsam" | "eigen", preisStrom (ct/kWh), preisGas (ct/kWh), preisOel (€ je 100 Liter),
    *  grundGas, grundWP (optional, € im Jahr, nur bei eigenen Arbeitspreisen) */

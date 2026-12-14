@@ -38,6 +38,10 @@ DATEI = ROOT / 'daten' / 'pvgis-regionen-2005-2023.json'
 # siehe Kopf der Datei und pruefung/wetter/README.md)
 MONATE = ROOT / 'daten' / 'era5-gradstunden-monate.txt'
 MONATE_AB = '2016-01'
+# Zweistellige PLZ-Gebiete: Mittelpunkte aus GeoNames (CC BY 4.0), Werte wie oben, Abruf im eingebauten Browser
+PLZ2 = ROOT / 'daten' / 'plz2-wetter.json'
+# Namen, bei denen GeoNames eine Großkunden-PLZ oder einen Doppelnamen liefert
+NAMEN = {}  # Namen stehen bereinigt in daten/plz2-wetter.json
 BASIS = 16.0
 JAHRE = (2005, 2023)
 
@@ -118,6 +122,14 @@ def bauen():
         reg[k] = {'n': name, 'lat': lat, 'lon': lon, 'gs': r['gsMean'], 'gsm': r['gsm'],
                   'tn': theta_norm(r['low2d']), 'hf': r['histFrom'], 'h': r['hist'],
                   'ym': mon[k][0], 'y0': MONATE_AB, 'y': mon[k][1]}
+    # Zweistellige PLZ-Gebiete (daten/plz2-wetter.json, siehe pruefung/wetter/README.md)
+    if PLZ2.exists():
+        p2 = json.loads(PLZ2.read_text())['gebiete']
+        for k, g in sorted(p2.items()):
+            r, e = g['pvgis'], g['era5']
+            reg[k] = {'n': NAMEN.get(k, g['n']), 'lat': g['lat'], 'lon': g['lon'], 'gs': r['gsMean'], 'gsm': r['gsm'],
+                      'tn': theta_norm(r['low2d']), 'hf': r['histFrom'], 'h': r['hist'],
+                      'ym': e['ym'], 'y0': MONATE_AB, 'y': e['y']}
     js = ('/* Erzeugt von scripts/wetter_pvgis.py aus daten/pvgis-regionen-2005-2023.json. Nicht von Hand ändern.\n'
           ' * Quelle: PVGIS 5.3 © Europäische Union, T2m aus ERA5, 2005–2023, stündlich.\n'
           ' * gs: mittlere Gradstunden je Jahr, Basis 16 °C (K·h); gsm: dasselbe je Monat;\n'

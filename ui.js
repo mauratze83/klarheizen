@@ -23,10 +23,12 @@
 
   function eingaben() {
     var plz = $("plz").value.trim();
-    var region = /^[0-9]{5}$/.test(plz) ? plz[0] : "4";
+    var ok = /^[0-9]{5}$/.test(plz);
+    // PLZ-Gebiet (zwei Ziffern), wenn es Wetterdaten dafür gibt, sonst die große Region (erste Ziffer)
+    var region = !ok ? "4" : W[plz.slice(0, 2)] ? plz.slice(0, 2) : plz[0];
     return {
       traeger: radio("traeger"), menge: val("menge"), kessel: $("kessel").value, ww: $("ww").checked,
-      region: region, plzOk: region === plz[0], tnorm: val("tnorm"), wp: radio("wp"),
+      region: region, plzOk: ok, tnorm: val("tnorm"), wp: radio("wp"),
       ende: $("ende-j").value && $("ende-m").value ? $("ende-j").value + "-" + $("ende-m").value : null,
       jahre: +$("jahre").value, zaehler: $("zaehler").value,
       vorlauf: val("a-vl"),
@@ -61,7 +63,7 @@
 
     $("o-hl").textContent = nf1.format(r.heizlast);
     $("o-hl-sub").textContent = "bei " + nf1.format(r.tnorm) + " °C Normaußentemperatur" +
-      (p.tnorm === p.tnorm ? " (deine Eingabe)" : ", Region " + p.region + ": " + r.region.split(",")[0]) +
+      (p.tnorm === p.tnorm ? " (deine Eingabe)" : (p.region.length === 2 ? ", PLZ-Gebiet " : ", Region ") + p.region + ": " + r.region.split(",")[0]) +
       ". An rund " + r100(r.stundenUeberHalb) + " Stunden im Jahr braucht dein Haus mehr als die Hälfte davon.";
     $("o-w").textContent = r100(r.waerme);
     $("o-s").textContent = r100(r.strom);

@@ -50,7 +50,7 @@ test("KEYMARK-Kennfeld: Formel, Untergrenze des Hubs, Heizkurve nach EN 14825", 
 test("Kennfeld geeicht: Mittel über alle Regionen trifft den Fraunhofer-Feldtest", () => {
   for (const [wp, soll] of [["luft", 3.4], ["sole", 4.3]]) {
     let sum = 0;
-    for (const R of Object.values(W)) sum += H.kennfeldJahr(R, wp, H.vorlaufFeld(wp, R.tn), R.tn, 0.85, 0.15, H.FELD[wp]).jaz;
+    for (const R of "0123456789".split("").map((k) => W[k])) sum += H.kennfeldJahr(R, wp, H.vorlaufFeld(wp, R.tn), R.tn, 0.85, 0.15, H.FELD[wp]).jaz;
     assert.ok(Math.abs(sum / 10 - soll) < 1e-9, wp);
   }
   // Standard-Vorlauf: Heizkurve durch den gemessenen Punkt 43,6 °C bei −3 °C (Luft)
@@ -147,9 +147,9 @@ test("Ampel Förderung KfW 458", () => {
 });
 
 test("Wetterdaten: 10 Regionen, plausible Normaußentemperatur und Stundenzahl", () => {
-  assert.strictEqual(Object.keys(W).length, 10);
+  assert.strictEqual(Object.keys(W).filter((k) => k.length === 1).length, 10);
   for (const [k, r] of Object.entries(W)) {
-    assert.ok(r.tn < -5 && r.tn > -15, k + " " + r.tn);
+    assert.ok(r.tn < -4 && r.tn > -17, k + " " + r.tn);
     const std = r.h.reduce((a, b) => a + b, 0);
     assert.ok(Math.abs(std - 8766) < 2, k + " " + std);
     assert.ok(Math.abs(r.gsm.reduce((a, b) => a + b, 0) - r.gs) < 15, k);
@@ -185,7 +185,8 @@ test("Wetter des Abrechnungszeitraums", () => {
   for (const [k, x] of Object.entries(W)) {
     assert.strictEqual(x.y0, "2016-01");
     assert.strictEqual(x.y.length, 131);
-    assert.ok(Math.abs(x.ym / x.gs - 1) < 0.07, k); // anderer Gitterpunkt, deshalb nur das Verhältnis innerhalb der Reihe
+    // anderer Gitterpunkt und andere Höhe (PVGIS rechnet auf die Höhe des Punkts um), deshalb nur das Verhältnis innerhalb der Reihe
+    assert.ok(Math.abs(x.ym / x.gs - 1) < (k.length === 1 ? 0.07 : 0.3), k);
   }
 });
 
@@ -208,4 +209,20 @@ test("Heizstab bei zu kleiner Wärmepumpe", () => {
   const klein = H.ampel(basis, r, { kw: r.heizlast * 0.7 }).leistung;
   assert.ok(klein.heizstab > 5 * voll.heizstab);
   assert.ok(Math.abs(klein.heizstabKosten - klein.heizstab * (1 - 1 / r.jaz) * 0.312) < 1e-9);
+});
+
+test("PLZ-Gebiete: zwei Ziffern, gleiche Reihe wie die großen Regionen", () => {
+  const p2 = Object.keys(W).filter((k) => k.length === 2);
+  assert.ok(p2.length >= 90, p2.length);
+  for (const k of p2) assert.ok(W[k[0]], k);   // jedes Gebiet hat seine große Region als Rückfall
+  // Mittelpunkt von 47 (Duisburg, Krefeld) liegt nah an Region 4: Gradstunden auf 5 % gleich
+  assert.ok(Math.abs(W["47"].gs / W["4"].gs - 1) < 0.05);
+  // gebirgige Gebiete sind kälter als ihre Region
+  assert.ok(W["87"].tn < W["8"].tn || W["87"].gs > W["8"].gs);
+  const r = H.rechne({ ...basis, region: "47" });
+  assert.ok(r.ok && r.heizlast > 0 && r.jaz > 3 && r.jaz < 4.2);
+  // Eichung bleibt über die 10 Regionen
+  let sum = 0;
+  for (const k of "0123456789") sum += H.kennfeldJahr(W[k], "luft", H.vorlaufFeld("luft", W[k].tn), W[k].tn, 0.85, 0.15, H.FELD.luft).jaz;
+  assert.ok(Math.abs(sum / 10 - 3.4) < 1e-9);
 });
