@@ -11,7 +11,7 @@ Statische Website von klarheizen, dem unabhängigen Wärmepumpen-Rechner. Gehost
 - `test/`: `node --test test/heat.test.js test/ratgeber.test.js`
 - `pruefung/`: Prüfungen des Rechenwegs (FeBOp, Wetter)
 - `ratgeber/`: Ratgeber-Artikel, erzeugt von `scripts/build_ratgeber.py` aus `scripts/ratgeber_artikel.py` (nicht von Hand ändern), dazu `sitemap.xml`. Zahlen prüft `test/ratgeber.test.js` gegen heat.js
-- `impressum.html`, `datenschutz.html`, `style.css` (+ `tokens.css`, `base.css`), `favicon.svg`, `fonts/`, `CNAME`
+- `impressum.html`, `datenschutz.html`, `style.css` (+ `tokens.css`, `base.css`), `favicon.svg` (+ `favicon.ico`, `apple-touch-icon.png`, `img/favicon-96.png`, `img/logo-512.png`, aus dem SVG gerendert), `fonts/`, `CNAME`
 
 ## Regeln für Inhalte
 
