@@ -81,9 +81,9 @@ Geografie ist gemeinsam). Abruf am 14.12.2026 im eingebauten Browser, gleiche Re
 (PVGIS Gradstunden 55.111, ERA5-Jahresmittel 53.250, Monatsreihe gleich).
 
 - PVGIS: alle 96 Gebiete.
-- Open-Meteo: 87 Gebiete. Für 01 bis 09 und 99 griff das Stundenlimit; diese Gebiete nehmen die
-  Monatsreihe ihrer großen Region (Feld `era5.ersatz`). Für die Wetterbereinigung zählt nur das
-  Verhältnis innerhalb einer Reihe, deshalb ist der Fehler klein. Nachholen, sobald das Limit es zulässt.
+- Open-Meteo: alle 96 Gebiete. 01 bis 09 und 99 kamen wegen des Stundenlimits erst am 14.12.2026 um
+  11 Uhr dazu (vorher Reihe der großen Region). Gegenprobe beim zweiten Abruf: Gebiet 47 ergab wieder
+  genau das Jahresmittel 51.524 und dieselbe Monatsreihe.
 - PVGIS rechnet die Temperatur auf die Höhe des Punkts um, Open-Meteo nimmt die Höhe der Gitterzelle.
   Deshalb weichen die Jahresmittel beider Reihen in einzelnen Gebieten bis zu 24 % voneinander ab
   (65 Wiesbaden, 79 Freiburg). Beide werden nie gemischt, nur jede in sich verglichen.
