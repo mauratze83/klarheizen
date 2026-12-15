@@ -17,6 +17,9 @@ Q_EU811 = "Verordnung (EU) 811/2013, Art. 2: Niedertemperaturanwendung 35 °C, M
 Q_GMODG = 'Gleiss Lutz, <a href="https://www.gleisslutz.com/de/know-how/ueberblick-ueber-das-neue-gebaeudemodernisierungsgesetz">Überblick über das neue Gebäudemodernisierungsgesetz</a> (21.08.2026), abgerufen 08.12.2026'
 Q_KFW458 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für Privatpersonen (458)</a>, Stand der Seite 08.12.2026, und Merkblatt 458 (Stand 09/2026), abgerufen 13.12.2026'
 
+Q_VZRLP = 'Verbraucherzentrale Rheinland-Pfalz, <a href="https://www.verbraucherzentrale-rlp.de/media/34390/download">Luft-Wasser-Wärmepumpen: Zweiter Check von 160 Angeboten aus Rheinland-Pfalz</a> (Stand 07/2026), S. 3 bis 14, abgerufen 15.12.2026'
+Q_KFW458_1512 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für Privatpersonen (458)</a>, Konditionen seit 21.07.2026, abgerufen 15.12.2026'
+
 BEISPIEL = ("Annahmen, wenn nicht anders genannt: Gas-Brennwertkessel, Warmwasser lief über die Heizung, "
             "Region 4 (Ruhrgebiet, Niederrhein, Münsterland, Westfalen) mit −8,1 °C Normaußentemperatur.")
 
@@ -266,11 +269,99 @@ ARTIKEL = [
                 "Der Rechner nimmt deinen Öl- oder Gasverbrauch, deine Postleitzahl und deinen Strompreis und zeigt Strom und Kosten der Wärmepumpe im Jahr."),
         "quellen": [Q_DBU, Q_JAZ, Q_KEYMARK, Q_WPSMART, Q_KFW_OEL, Q_WW, Q_PVGIS, Q_BNETZA, Q_BDEW],
     },
+    {
+        "slug": "waermepumpe-angebot-pruefen",
+        "kurz": "Wärmepumpen-Angebot prüfen",
+        "title": "Wärmepumpe: Angebot prüfen in vier Punkten | klarheizen",
+        "h1": "Wärmepumpe: Angebot prüfen, bevor du unterschreibst",
+        "desc": "Wärmepumpen-Angebot prüfen: Heizleistung, Preis je kW, Förderung und Vorlauftemperatur. Mit Zahlen aus 160 Angeboten und einem Beispiel für Öl und Gas.",
+        "datum": "2026-12-15",
+        "meta": "Beispielzahlen aus dem klarheizen-Rechner, Preise und Förderung mit Quelle.",
+        "teaser": "Heizleistung, Preis, Förderung und Vorlauf: vier Punkte, an denen du ein Angebot misst.",
+        "lead": "Ein Wärmepumpen-Angebot prüfst du an vier Punkten: Passt die Heizleistung zu deinem Haus, liegt der Preis je kW im üblichen Rahmen, ist die Förderung richtig angesetzt, und mit welcher Vorlauftemperatur rechnet der Betrieb? Für die ersten drei reichen deine Öl- oder Gasrechnung und das Angebot selbst.",
+        "body": """
+<p>Die Verbraucherzentrale Rheinland-Pfalz hat 160 Angebote für Luft-Wasser-Wärmepumpen aus der Zeit von September 2025 bis April 2026 ausgewertet. Das günstigste kostete 21.099 €, das teuerste 54.168 €, der Median lag bei 34.898 €. Bei solchen Unterschieden lohnt es sich, ein Angebot nachzurechnen, bevor du es unterschreibst.</p>
+
+<h2 id="heizleistung" data-toc="1. Heizleistung">Angebot prüfen, Punkt 1: die Heizleistung</h2>
+<p>Die Wärmepumpe muss am kältesten Tag so viel leisten, wie dein Haus dann verliert. Diese Heizlast kannst du aus deinem bisherigen Öl- oder Gasverbrauch nachrechnen, wie im Artikel <a href="/ratgeber/heizlast-berechnen/">Heizlast berechnen</a> beschrieben. Bei 20.000 kWh Gas im Jahr kommt klarheizen auf 7,1 kW.</p>
+<p>Ganz genau ist diese Gegenrechnung nicht. An Messdaten aus 42 Haus-Jahren lag sie bei der Hälfte höchstens 10,8 % neben der Messung. Dazu rechnen Fachbetriebe nach DIN/TS 12831-1 oft mit einer bis zu 4 Grad kälteren Normaußentemperatur. Daraus ergibt sich für das Beispielhaus ein Bereich:</p>
+<div class="rg-table"><table>
+<caption>20.000 kWh Gas, Heizlast nach klarheizen 7,1 kW</caption>
+<thead><tr><th>Heizleistung im Angebot</th><th>Ampel</th><th>Was das heißt</th></tr></thead>
+<tbody>
+<tr class="hl"><td>6,4 bis 9,3 kW</td><td>grün</td><td>passt zur Gegenrechnung</td></tr>
+<tr><td>4,8 bis 6,4 kW oder 9,3 bis 15,0 kW</td><td>gelb</td><td>nachfragen, wie die Leistung bestimmt wurde</td></tr>
+<tr><td>unter 4,8 kW oder über 15,0 kW</td><td>rot</td><td>weiter weg, als die Gegenrechnung je danebenlag</td></tr>
+</tbody></table></div>
+<p class="rg-note">""" + BEISPIEL + """ Grenzen aus der klarheizen-Prüfung an FeBOp-Messdaten (ISFH) und bis zu 4 Grad kälterer Normaußentemperatur.</p>
+<p>Eine etwas zu kleine Wärmepumpe ist weniger schlimm, als viele denken. Hätte das Beispielhaus nur 6 kW, müsste der Heizstab in einem mittleren Jahr rund 70 kWh Wärme zuheizen. Das kostet nach klarheizen rund 16 € Strom mehr als mit der Wärmepumpe. Eine deutlich zu große Wärmepumpe kostet dagegen schon beim Kauf mehr.</p>
+
+<h2 id="preis" data-toc="2. Preis je kW">Punkt 2: der Preis je kW</h2>
+<p>Teil den Gesamtpreis vor Förderung durch die Heizleistung. Bei den 156 Angeboten der Verbraucherzentrale mit Leistungsangabe lag der Preis je kW zwischen 2.248 € und 8.498 €, im Median bei 4.098 €. Kleine Wärmepumpen sind je kW teurer, weil Montage, Fundament und Elektrik ungefähr gleich viel kosten:</p>
+<div class="rg-table"><table>
+<caption>Übliche Preise je kW, Luft-Wasser-Wärmepumpen</caption>
+<thead><tr><th>Heizleistung</th><th class="num">meist je kW</th></tr></thead>
+<tbody>
+<tr><td>etwa 4 bis 7 kW</td><td class="num">5.000 bis 8.500 €</td></tr>
+<tr><td>etwa 8 bis 12 kW</td><td class="num">3.000 bis 5.000 €</td></tr>
+<tr><td>ab etwa 12 kW</td><td class="num">2.300 bis 3.500 €</td></tr>
+</tbody></table></div>
+<p class="rg-note">Verbraucherzentrale Rheinland-Pfalz, Stand 07/2026, S. 6. Für Erdwärme gibt es keine vergleichbare Auswertung, die Preis-Ampel bleibt dort grau.</p>
+<p>Ein Angebot über 8 kW für 36.000 € kommt auf 4.500 € je kW. Das liegt im üblichen Rahmen für diese Größe, die Ampel steht auf grün. Ein sehr günstiger Preis ist aber kein gutes Zeichen, wenn Leistungen fehlen. Darum geht es im nächsten Abschnitt.</p>
+
+<h2 id="vollstaendig" data-toc="Was oft fehlt">Was in vielen Angeboten fehlt</h2>
+<p>Zwei Angebote kannst du nur vergleichen, wenn sie dasselbe enthalten. Bei der Verbraucherzentrale war das oft nicht so:</p>
+<ul>
+<li>Der hydraulische Abgleich stand in 86 % der Angebote, die Elektroinstallation in 80 %, das Fundament in 68 %.</li>
+<li>Montage und Lohn waren nur in 49 % ausgewiesen, ein Heizkörpertausch in 23 %.</li>
+<li>Der Umbau des Zählerschranks war in 73 Angeboten ausdrücklich nicht enthalten und in 37 unklar.</li>
+<li>Welches Zählerkonzept gilt, also ob die Wärmepumpe einen eigenen Zähler bekommt, ging nur aus 16 von 160 Angeboten hervor.</li>
+<li>Wartungskosten standen nur in 22 Angeboten, im Mittel rund 360 € je Wartung.</li>
+<li>Bei etwa einem Drittel der Angebote mit Zahlungsbedingungen sollte bei Auftrag eine Anzahlung von 12 bis 85 % fließen.</li>
+</ul>
+<p>Was im Angebot fehlt oder als „bauseits“ markiert ist, zahlst du später extra oder machst es selbst. Frag nach und lass es schriftlich ergänzen.</p>
+
+<h2 id="foerderung" data-toc="3. Förderung">Punkt 3: Ist die Förderung richtig angesetzt?</h2>
+<p>Viele Angebote rechnen den Zuschuss der KfW schon ein. Prüf, ob der Betrag stimmt. Stand 15.12.2026 gilt laut KfW (Programm 458): 30 % Grundförderung für alle. Wohnst du selbst im Haus, kommen 16 % Klimageschwindigkeitsbonus dazu, wenn du etwa eine Ölheizung oder eine mindestens 20 Jahre alte Gasheizung ersetzt, und ein Einkommensbonus von 10 bis 40 % bei einem zu versteuernden Haushaltseinkommen bis 50.000 €. Zusammen gibt es höchstens 70 %, bis 30.000 € Einkommen (mit Kind unter 18 bis 40.000 €) höchstens 80 %. Gefördert werden Kosten bis 28.000 € für die erste Wohneinheit.</p>
+<div class="rg-calc">
+<p>Beispiel: Angebot 36.000 €, selbst bewohnt, Gasheizung älter als 20 Jahre, Einkommen über 50.000 €</p>
+<p>30 % Grundförderung + 16 % Klimageschwindigkeitsbonus = 46 %</p>
+<p class="rg-result">46 % von 28.000 € = 12.880 € Zuschuss</p>
+<p>Antrag ab 01.02.2027: 42 % von 27.250 € = 11.445 € Zuschuss</p>
+</div>
+<p>Steht im Angebot deutlich mehr, ist entweder die Höchstgrenze vergessen oder ein Bonus angesetzt, der dir nicht zusteht. Wichtig für den Vertrag: Der Antrag muss vor Beginn der Arbeiten gestellt werden, und der Vertrag braucht eine aufschiebende oder auflösende Bedingung, die an die Förderzusage geknüpft ist. Nachträglich lässt sich das nicht ergänzen. Für das erste Quartal 2027 plant die Bundesregierung laut KfW einen Wertschöpfungsbonus: Wärmepumpen aus der EU sollen die 30 % Grundförderung behalten, bei anderen könnte sie sinken. Beschlossen ist das noch nicht.</p>
+
+<h2 id="vorlauf" data-toc="4. Vorlauftemperatur">Punkt 4: die Vorlauftemperatur im Angebot</h2>
+<p>Frag, mit welcher Vorlauftemperatur der Betrieb am kältesten Tag rechnet, und lass sie dir ins Angebot schreiben. Die EU prüft Wärmepumpen bei 35 °C und bei 55 °C. Bis 35 °C zeigt die Ampel grün, bis 55 °C gelb, darüber rot. Je höher der Vorlauf, desto mehr Strom braucht die Wärmepumpe für dieselbe Wärme. Wie viel das ausmacht und wie du deinen Vorlauf mit der jetzigen Öl- oder Gasheizung testest, steht im Artikel <a href="/ratgeber/waermepumpe-altbau/">Wärmepumpe im Altbau</a>.</p>
+
+<h2 id="fragen" data-toc="Fragen an den Betrieb">Fragen, die du dem Betrieb stellen kannst</h2>
+<ul>
+<li>Wie haben Sie die Heizleistung bestimmt, und mit welcher Normaußentemperatur?</li>
+<li>Mit welcher Vorlauftemperatur rechnen Sie, und müssen dafür Heizkörper getauscht werden?</li>
+<li>Sind hydraulischer Abgleich, Fundament, Elektrik und Zählerschrank enthalten?</li>
+<li>Bekommt die Wärmepumpe einen eigenen Zähler?</li>
+<li>Was kostet die Wartung im Jahr?</li>
+<li>Steht die Förderbedingung im Vertrag, und wer stellt den Antrag?</li>
+</ul>
+<p>Die Ampel im Rechner prüft die vier Punkte kostenlos. klarheizen Pro soll daraus einen Angebots-Check als Bericht machen, mit Empfehlung der passenden Heizleistung (89 € einmalig, noch nicht bestellbar).</p>
+""",
+        "faq": [
+            ("Was kostet eine Luft-Wasser-Wärmepumpe im Einfamilienhaus?",
+             "In der Auswertung der Verbraucherzentrale Rheinland-Pfalz (160 Angebote, September 2025 bis April 2026) lag der Gesamtpreis vor Förderung im Median bei 34.898 €, zwischen 21.099 € und 54.168 €. Was enthalten war, unterschied sich stark."),
+            ("Wie viele Angebote sollte ich einholen?",
+             "Mehr als eins, damit du vergleichen kannst. Die Verbraucherzentrale rät, Angebote umfassend zu vergleichen, weil die Preise weit auseinanderliegen. Achte darauf, dass alle dieselben Leistungen enthalten."),
+            ("Ersetzt die Ampel eine Heizlastberechnung?",
+             "Nein. Der Fachbetrieb rechnet raumweise nach DIN/TS 12831-1. Die Ampel ist deine Gegenrechnung aus dem Öl- oder Gasverbrauch und zeigt, ob das Angebot dazu passt oder wo du nachfragen solltest."),
+        ],
+        "ask": ("Leg dein Angebot neben die Ampel",
+                "Trag deinen Öl- oder Gasverbrauch und die Werte aus dem Angebot ein. Die Ampel bewertet Heizleistung, Preis, Förderung und Vorlauftemperatur."),
+        "quellen": [Q_VZRLP, Q_KFW458_1512, Q_FEBOP, Q_DBU, Q_WW, Q_PVGIS, Q_EU811],
+    },
 ]
 
 UEBERSICHT = {
-    "title": "Ratgeber Wärmepumpe: Heizlast, Altbau, Strom | klarheizen",
+    "title": "Ratgeber Wärmepumpe: Heizlast, Altbau, Strom, Angebot | klarheizen",
     "h1": "Ratgeber zur Wärmepumpe",
-    "desc": "Artikel von klarheizen zur Wärmepumpe: Heizlast aus dem Öl- oder Gasverbrauch, Wärmepumpe im Altbau, Stromverbrauch. Jede Zahl mit Rechenweg und Quelle.",
+    "desc": "Artikel von klarheizen zur Wärmepumpe: Heizlast aus dem Öl- oder Gasverbrauch, Wärmepumpe im Altbau, Stromverbrauch, Angebot prüfen. Jede Zahl mit Rechenweg und Quelle.",
     "lead": "Jede Zahl hier kommt aus dem Rechner oder aus einer genannten Quelle.",
 }
