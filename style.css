@@ -1,5 +1,5 @@
 /* Hallmark · shape: custom swap of draw 6d7b2e (Stage hero, Steps, Rows, Band, mast; the draw's pricing, code and questions do not exist here) · genre: editorial · theme: brand · redesign: polish (08.12.2026, on the full redesign of 29.11.2026) · job: try the calculator, the only live ask; Pro shown, not orderable until early 2027 · draw: 6d7b2e
- * paper: oklch(24.1% 0.026 244) · accent: oklch(65.6% 0.177 36) · display: Archivo 800 · body: Source Sans 3 400/600 · hero: Workbench (head and form on 7, the live result on 5) · nav: edge-aligned (wordmark, the build status as a fact) · footer: mast · signature: the heating load in kW, set huge beside the form and live as you type; below it the Ampel board lit from the visitor's own offer
+ * paper: oklch(24.1% 0.026 244) · accent: oklch(65.6% 0.177 36) · display: Archivo 800 · body: Source Sans 3 400/600 · hero: Workbench (head and form on 7, the live result on 5) · nav: edge-aligned, sticky (wordmark; Rechner, Ratgeber, Rechenweg, klarheizen Pro, Instagram; a menu button on phones) · footer: mast · signature: the heating load in kW, set huge beside the form and live as you type; below it the Ampel board lit from the visitor's own offer
  * axes: dark/grotesk-heavy/chromatic-coral · posture: Restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a coming-soon page has no product to show; the hero shows the one thing klarheizen will do that nobody else's calculator does, the Ampel, built from the page's own four points and marked as an example */
 /* Hallmark · waive 44c · hero ends at 985px at 1440x900, 85px past the fold · the hero is the working calculator; headline, sentence, the first inputs and the result fit the first screen */
@@ -8,6 +8,7 @@
 /* Hallmark · waive 47c · the calculator does not run yet · the Ampel board is built only from the page's own four points and captioned as an example */
 /* Hallmark · dismissed kept · "Wärmepumpe ehrlich durchgerechnet." is unchanged, only soft hyphens were added for phones */
 /* Hallmark · reworded "Rechner kostenlos", "Ampel zum Angebot kostenlos", "klarheizen Pro einmaliger Kauf, kein Abo" to the plain title with its terms as a line beneath · 54 names a label glued into a head */
+/* Hallmark · not a run · 15.12.2026: header navigation after the sister site's pattern, in this page's own tokens; sticky tops of result, Ampel and row heads moved below the nav */
 /* Hallmark · not a run · 08.12.2026: Abrechnungszeitraum, Wärmepumpenzähler, Grundpreise, Urteil im Ergebnis, in the page's own system; sloplint 0 FAIL, NOTE 58 word count already over before */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -20,12 +21,36 @@
 body { font-size: 1.0625rem; line-height: 1.6; }
 a:hover { color: var(--color-accent-hover); }
 
-/* Nav */
-.nav { border-bottom: var(--rule-hair) solid var(--color-rule); }
-.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 72px; }
-.brand { display: inline-flex; align-items: center; gap: var(--space-sm); color: var(--color-ink); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.01em; }
+/* Nav: sticky, wordmark left, sections right; on phones the links fold behind a menu button */
+:root { --nav-h: 73px; /* 12 + 48 + 12 + 1px rule */ }
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: color-mix(in oklch, var(--color-paper) 82%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
+}
+.nav .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-lg); row-gap: 0; padding-block: var(--space-sm); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 48px; color: var(--color-ink); text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: var(--text-lg); letter-spacing: -0.01em; }
 .brand img { width: 32px; height: 32px; flex-shrink: 0; }
-.nav-status { font-size: var(--text-sm); color: var(--color-muted); }
+.nav nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-lg); font-size: var(--text-md); }
+.nav nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-ink-2); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 0.35em; transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out); }
+.nav nav a:hover { color: var(--color-ink); text-decoration-color: var(--color-rule); }
+.nav nav a:active { color: var(--color-accent); }
+.nav nav a[aria-current] { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+.menu-btn { display: none; }
+.menu-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+@media (max-width: 45rem) {
+  .nav.js .menu-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; border-radius: var(--radius-card); background: none; color: var(--color-ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .nav.js .menu-btn:hover { background: var(--color-paper-2); }
+  .menu-btn path { stroke: currentColor; stroke-width: 2; stroke-linecap: round; transform-origin: 11px 11px; transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) ease; }
+  .nav.open .menu-btn .l1 { transform: translateY(5px) rotate(45deg); }
+  .nav.open .menu-btn .l2 { opacity: 0; }
+  .nav.open .menu-btn .l3 { transform: translateY(-5px) rotate(-45deg); }
+  .nav.js nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; font-size: var(--text-lg); margin-top: var(--space-2xs); border-top: var(--rule-hair) solid var(--color-rule); }
+  .nav.js.open nav { display: flex; }
+  .nav.js nav a { min-height: 52px; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .nav.js nav a:last-child { border-bottom: 0; }
+  .nav nav { column-gap: var(--space-md); }
+}
+@media (max-width: 45rem) and (prefers-reduced-motion: reduce) { .menu-btn path { transition: none; } }
 
 /* Hero: Stage */
 .hero .container { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; min-height: calc(100dvh - 73px); padding-block: var(--space-2xl); }
@@ -69,7 +94,7 @@ a:hover { color: var(--color-accent-hover); }
 /* Rows */
 .rows-section { padding-block: var(--section-gap-s) var(--section-gap-l); }
 .rows-section .container { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
-.rows-section h2 { max-width: 9ch; position: sticky; top: var(--space-xl); }
+.rows-section h2 { max-width: 9ch; position: sticky; top: calc(var(--nav-h) + var(--space-xl)); }
 .rows { margin: 0; }
 .rows > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: var(--gap-columns); padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
 .rows > div:first-child { border-top: 0; padding-top: 0; }
@@ -146,7 +171,7 @@ a:hover { color: var(--color-accent-hover); }
 .more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--color-ink-2); text-decoration: underline; text-underline-offset: 0.2em; }
 .more[open] { display: flex; flex-direction: column; gap: var(--space-lg); }
 
-.result { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-xl); position: sticky; top: var(--space-lg); }
+.result { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-xl); position: sticky; top: calc(var(--nav-h) + var(--space-lg)); }
 .result-label { color: var(--color-ink-2); font-weight: 600; }
 .result-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(3.5rem, 5vw + 1rem, 6rem); letter-spacing: -0.04em; line-height: 1; margin-top: var(--space-xs); }
 .result-big .unit { font-size: 0.4em; letter-spacing: 0; color: var(--color-ink-2); }
@@ -167,7 +192,7 @@ a:hover { color: var(--color-accent-hover); }
 
 /* Ampel mit Ergebnis */
 .check-section { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
-.check-section .ampel { min-height: 0; position: sticky; top: var(--space-lg); }
+.check-section .ampel { min-height: 0; position: sticky; top: calc(var(--nav-h) + var(--space-lg)); }
 .ampel-row > div { min-width: 0; }
 .ampel-why { margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 44ch; }
 .ampel-why:empty { display: none; }

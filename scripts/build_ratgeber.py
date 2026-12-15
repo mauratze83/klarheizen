@@ -15,6 +15,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from ratgeber_artikel import ARTIKEL, UEBERSICHT  # noqa: E402
+from nav_html import nav_header  # noqa: E402
 
 SITE = "https://klarheizen.de"
 
@@ -32,8 +33,7 @@ HEAD = """<!doctype html>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="nav"><div class="container"><a class="brand" href="/" aria-label="klarheizen, Startseite"><img src="/favicon.svg" alt="" width="32" height="32">klarheizen</a><a class="nav-status" href="/ratgeber/">Ratgeber</a></div></header>
-"""
+{nav}"""
 
 FOOT = """<footer class="footer"><div class="container">
   <p class="footer-mark">klarheizen</p>
@@ -108,7 +108,8 @@ def artikel_seite(a):
         ],
     }
     out = [HEAD.format(title=html.escape(a["title"]), desc=html.escape(a["desc"]), url=url, ogtype="article",
-                       ogtitle=html.escape(a["h1"]), ld=ld_json(ld))]
+                       ogtitle=html.escape(a["h1"]), ld=ld_json(ld),
+                       nav=nav_header(current="ratgeber", current_attr="true"))]
     out.append("<main>\n")
     out.append(crumbs([("klarheizen", "/"), ("Ratgeber", "/ratgeber/"), (a["kurz"], None)]))
     out.append('<article class="rg container"><div class="rg-grid">\n')
@@ -166,7 +167,8 @@ def uebersicht():
         "hasPart": [{"@type": "Article", "headline": a["h1"], "url": f"{SITE}/ratgeber/{a['slug']}/"} for a in ARTIKEL],
     }
     out = [HEAD.format(title=html.escape(UEBERSICHT["title"]), desc=html.escape(UEBERSICHT["desc"]), url=url,
-                       ogtype="website", ogtitle=html.escape(UEBERSICHT["h1"]), ld=ld_json(ld))]
+                       ogtype="website", ogtitle=html.escape(UEBERSICHT["h1"]), ld=ld_json(ld),
+                       nav=nav_header(current="ratgeber"))]
     out.append("<main>\n")
     out.append(crumbs([("klarheizen", "/"), ("Ratgeber", None)]))
     out.append('<section class="rg container" aria-labelledby="top">\n')
