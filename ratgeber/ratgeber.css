@@ -1,5 +1,5 @@
 /* Hallmark · shape: Long Document, extends the site's existing system (style.css stamp, draw 6d7b2e) · genre: editorial · theme: brand (inherited) · redesign: none · job: read, then open the calculator (one ask per article) · draw: inherited
- * paper: oklch(24.1% 0.026 244) · accent: oklch(65.6% 0.177 36) · display: Archivo 800 · body: Source Sans 3 400/600 · hero: the article head (h1, date line, lead) · nav: edge-aligned (wordmark, Ratgeber) · footer: mast, as on the home page · signature: the worked calculation box, each step of heat.js with the reader's kind of numbers; overview: question cards, then all articles newest first, each card led by its heat.js figure
+ * paper: oklch(24.1% 0.026 244) · accent: oklch(65.6% 0.177 36) · display: Archivo 800 · body: Source Sans 3 400/600 · hero: the article head (h1, date line, lead) · nav: edge-aligned, sticky, shared with the home page (Ratgeber marked current) · footer: mast, as on the home page · signature: the worked calculation box, each step of heat.js with the reader's kind of numbers; overview: question cards, then all articles newest first, each card led by its heat.js figure
  * axes: dark/grotesk-heavy/chromatic-coral · posture: Restrained · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R5 V4 · weakest: S, articles are words and tables by nature; every figure is a real heat.js result and the table is the picture */
 /* Hallmark · waive 78 · Abschnittsköpfe der Artikel bei --text-2xl, nur Quellen, Weiterlesen und Seitenleiste bei 20px · ein Lesetext braucht keine Landing-Page-Köpfe */
@@ -15,7 +15,7 @@
 .rg { padding-block: var(--space-xl) var(--section-gap-s); }
 .rg-grid { display: grid; grid-template-columns: minmax(0, 44rem) minmax(0, 18rem); justify-content: space-between; gap: var(--space-2xl); align-items: start; }
 .rg-body { max-width: 44rem; min-width: 0; grid-column: 1; grid-row: 1; }
-.rg-side { grid-column: 2; grid-row: 1; position: sticky; top: var(--space-xl); margin-top: var(--space-sm); padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.rg-side { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--nav-h) + var(--space-xl)); margin-top: var(--space-sm); padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
 .rg-side-h { font-weight: 600; color: var(--color-ink); }
 .rg-side ol { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-xs); font-size: var(--text-sm); }
 .rg-side a { color: var(--color-ink-2); text-decoration: none; }
