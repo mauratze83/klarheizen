@@ -91,3 +91,45 @@ test("Stromverbrauch", () => {
   steht(h, "rund " + r10(r.monate[6] / r.jaz) + " kWh");
   steht(h, r10(r.waerme / 2.6) + " und " + r10(r.waerme / 4.9) + " kWh");
 });
+
+test("Wärmepumpe Angebot prüfen", () => {
+  const h = seite("waermepumpe-angebot-pruefen");
+  const r = H.rechne(b);
+  steht(h, "kommt klarheizen auf " + nf(r.heizlast, 1) + " kW");
+  steht(h, "Heizlast nach klarheizen " + nf(r.heizlast, 1) + " kW");
+  const L = H.ampel(b, r, { kw: 6 }).leistung;
+  const g = L.gruen.map((x) => nf(x * r.heizlast, 1)), y = L.gelb.map((x) => nf(x * r.heizlast, 1));
+  steht(h, `<td>${g[0]} bis ${g[1]} kW</td><td>grün</td>`);
+  steht(h, `<td>${y[0]} bis ${g[0]} kW oder ${g[1]} bis ${y[1]} kW</td><td>gelb</td>`);
+  steht(h, `<td>unter ${y[0]} kW oder über ${y[1]} kW</td><td>rot</td>`);
+  // Grenzen aus QUELLEN, im Text genannt
+  steht(h, "höchstens " + nf(H.QUELLEN.ampelLeistung.v.haelfte * 100, 1) + " % neben der Messung");
+  steht(h, "bis zu " + H.QUELLEN.ampelLeistung.v.dinK + " Grad kälteren");
+  // 6 kW: Heizstab-Wärme und Mehrkosten
+  steht(h, "nur 6 kW, müsste der Heizstab in einem mittleren Jahr rund " + r10(L.heizstab) + " kWh");
+  steht(h, "rund " + nf(L.heizstabKosten) + " € Strom mehr");
+  assert.strictEqual(H.ampel(b, r, { kw: 7 }).leistung.f, "g");
+  // Preis: 8 kW, 36.000 €
+  const P = H.ampel(b, r, { kw: 8, preis: 36000, datum: "2026-12-15" }).preis;
+  assert.strictEqual(P.f, "g");
+  steht(h, "kommt auf " + nf(P.proKw) + " € je kW");
+  const vz = H.QUELLEN.preisVZ.v;
+  steht(h, nf(vz.n) + " Angeboten der Verbraucherzentrale");
+  steht(h, "im Median bei " + nf(vz.median) + " €");
+  steht(h, "und " + nf(vz.max) + " €");
+  steht(h, "Median lag bei " + nf(vz.totalMedian) + " €");
+  steht(h, "teuerste " + nf(vz.totalMax) + " €");
+  for (const [, , band] of H.QUELLEN.preisBand.v) steht(h, " bis " + nf(band) + " €</td>");
+  // Förderung
+  const f1 = H.ampel(b, r, { kw: 8, preis: 36000, selbst: true, alt20: true, einkommen: "d", datum: "2026-12-15" }).foerderung;
+  const f2 = H.ampel(b, r, { kw: 8, preis: 36000, selbst: true, alt20: true, einkommen: "d", datum: "2027-02-01" }).foerderung;
+  steht(h, `${f1.quote} % von ${nf(f1.hoechst)} € = ${nf(f1.zuschuss)} € Zuschuss`);
+  steht(h, `${f2.quote} % von ${nf(f2.hoechst)} € = ${nf(f2.zuschuss)} € Zuschuss`);
+  steht(h, `${H.QUELLEN.kfw.v.grund} % Grundförderung + ${f1.klima} % Klimageschwindigkeitsbonus = ${f1.quote} %`);
+  steht(h, "höchstens " + H.QUELLEN.kfw.v.maxQuote + " %");
+  steht(h, "höchstens " + H.QUELLEN.kfw.v.maxQuoteNiedrig + " %");
+  // Vorlauf-Ampel
+  assert.strictEqual(H.ampel(b, r, { vorlauf: 35 }).vorlauf.f, "g");
+  assert.strictEqual(H.ampel(b, r, { vorlauf: 55 }).vorlauf.f, "y");
+  assert.strictEqual(H.ampel(b, r, { vorlauf: 56 }).vorlauf.f, "r");
+});
