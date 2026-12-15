@@ -133,3 +133,20 @@ test("Wärmepumpe Angebot prüfen", () => {
   assert.strictEqual(H.ampel(b, r, { vorlauf: 55 }).vorlauf.f, "y");
   assert.strictEqual(H.ampel(b, r, { vorlauf: 56 }).vorlauf.f, "r");
 });
+
+test("Übersicht: Kennzahlen aus heat.js, neuester Artikel zuerst", () => {
+  const h = fs.readFileSync(path.join(__dirname, "..", "ratgeber", "index.html"), "utf8");
+  const r = H.rechne(b);
+  const zahl = (slug, z) => assert.ok(new RegExp(`data-kat="[a-z]+"[^\\n]*?<span class="rg-fig-n">${z}</span>[^\\n]*?href="/ratgeber/${slug}/"`).test(h), "Kennzahl fehlt: " + slug + " " + z);
+  zahl("heizlast-berechnen", nf(r.heizlast, 1) + " kW");
+  zahl("waermepumpe-stromverbrauch", r100(r.strom) + " kWh");
+  zahl("waermepumpe-altbau", H.QUELLEN.vorlauf.v[1] + " °C");
+  zahl("waermepumpe-angebot-pruefen", nf(H.QUELLEN.preisVZ.v.totalMedian) + " €");
+  steht(h, "Median aus 160 Angeboten");
+  // Reihenfolge: nach Datum absteigend, der neueste trägt das Etikett
+  const slugs = [...h.matchAll(/<h3><a href="\/ratgeber\/([^/]+)\/">/g)].map((m) => m[1]);
+  const src = fs.readFileSync(path.join(__dirname, "..", "scripts", "ratgeber_artikel.py"), "utf8");
+  const datum = (s) => src.match(new RegExp(`"slug": "${s}",[\\s\\S]*?"datum": "([0-9-]+)"`))[1];
+  for (let i = 1; i < slugs.length; i++) assert.ok(datum(slugs[i - 1]) >= datum(slugs[i]), "Reihenfolge: " + slugs.join(", "));
+  assert.ok(/<li class="rg-card"[^>]*><p class="rg-new">Neuester Artikel<\/p>[\s\S]*?href="\/ratgeber\/([^/]+)\//.exec(h)[1] === slugs[0]);
+});
