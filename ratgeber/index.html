@@ -12,7 +12,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Ratgeber zur Wärmepumpe","description":"Artikel von klarheizen zur Wärmepumpe: Heizlast aus dem Öl- oder Gasverbrauch, Wärmepumpe im Altbau, Stromverbrauch, Angebot prüfen. Jede Zahl mit Rechenweg und Quelle.","url":"https://klarheizen.de/ratgeber/","inLanguage":"de-DE","hasPart":[{"@type":"Article","headline":"Heizlast berechnen: Wie viel kW braucht dein Haus?","url":"https://klarheizen.de/ratgeber/heizlast-berechnen/"},{"@type":"Article","headline":"Wärmepumpe im Altbau: Wann passt sie?","url":"https://klarheizen.de/ratgeber/waermepumpe-altbau/"},{"@type":"Article","headline":"Wie viel Strom braucht eine Wärmepumpe im Einfamilienhaus?","url":"https://klarheizen.de/ratgeber/waermepumpe-stromverbrauch/"},{"@type":"Article","headline":"Wärmepumpe: Angebot prüfen, bevor du unterschreibst","url":"https://klarheizen.de/ratgeber/waermepumpe-angebot-pruefen/"}]}</script>
 </head>
 <body>
-<header class="nav"><div class="container"><a class="brand" href="/" aria-label="klarheizen, Startseite"><img src="/favicon.svg" alt="" width="32" height="32">klarheizen</a><a class="nav-status" href="/ratgeber/">Ratgeber</a></div></header>
+<header class="nav"><div class="container"><a class="brand" href="/" aria-label="klarheizen, Startseite"><img src="/favicon.svg" alt="" width="32" height="32">klarheizen</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptmenu" aria-label="Menü öffnen"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="l1" d="M3 6h16"/><path class="l2" d="M3 11h16"/><path class="l3" d="M3 16h16"/></svg></button><nav id="hauptmenu" aria-label="Hauptmenü"><a href="/#rechner">Rechner</a><a href="/ratgeber/" aria-current="page">Ratgeber</a><a href="/#rechenweg">Rechenweg</a><a href="/#pro">klarheizen Pro</a><a href="https://www.instagram.com/klarheizen/" target="_blank" rel="noopener">Instagram</a></nav></div></header>
+<script>(function(){var h=document.querySelector('header.nav');if(!h)return;var b=h.querySelector('.menu-btn'),n=h.querySelector('nav');h.classList.add('js');
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(h.classList.contains('open')&&!h.contains(e.target))set(false)});
+matchMedia('(min-width:45.0625rem)').addEventListener('change',function(m){if(m.matches)set(false)});})();</script>
 <main>
 <nav class="rg-crumbs container" aria-label="Brotkrümel"><ol><li><a href="/">klarheizen</a></li><li aria-current="page">Ratgeber</li></ol></nav>
 <section class="rg container" aria-labelledby="top">
