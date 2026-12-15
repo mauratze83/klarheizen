@@ -14,7 +14,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from ratgeber_artikel import ARTIKEL, UEBERSICHT  # noqa: E402
+from ratgeber_artikel import ARTIKEL, KATEGORIEN, UEBERSICHT  # noqa: E402
 
 SITE = "https://klarheizen.de"
 
@@ -154,8 +154,26 @@ def strip_tags(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s))
 
 
+def neueste_zuerst():
+    """Artikel nach Erscheinungsdatum, der neueste zuerst; am selben Tag der später eingetragene zuerst."""
+    return [a for _, a in sorted(enumerate(ARTIKEL), key=lambda x: (x[1]["datum"], x[0]), reverse=True)]
+
+
+def karte(a, kat_name, neu=False, gross=True):
+    label = '<p class="rg-new">Neuester Artikel</p>' if neu else ""
+    cls = "rg-card" if gross else "rg-row"
+    return (f'<li class="{cls}" data-kat="{a["kat"]}">{label}'
+            f'<p class="rg-fig"><span class="rg-fig-n">{a["zahl"]}</span> <span class="rg-fig-t">{a["zahl_text"]}</span></p>'
+            f'<h3><a href="/ratgeber/{a["slug"]}/">{a["h1"]}</a></h3>'
+            f'<p class="rg-teaser">{a["teaser"]}</p>'
+            f'<p class="rg-card-foot"><span class="rg-tag">{kat_name}</span> <span aria-hidden="true">Artikel lesen →</span></p></li>\n')
+
+
 def uebersicht():
     url = f"{SITE}/ratgeber/"
+    liste = neueste_zuerst()
+    namen = {k: n for k, n, _, _ in KATEGORIEN}
+    anzahl = {k: sum(1 for a in ARTIKEL if a["kat"] == k) for k in namen}
     ld = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -163,21 +181,67 @@ def uebersicht():
         "description": UEBERSICHT["desc"],
         "url": url,
         "inLanguage": "de-DE",
-        "hasPart": [{"@type": "Article", "headline": a["h1"], "url": f"{SITE}/ratgeber/{a['slug']}/"} for a in ARTIKEL],
+        "hasPart": [{"@type": "Article", "headline": a["h1"], "url": f"{SITE}/ratgeber/{a['slug']}/",
+                     "datePublished": a["datum"]} for a in liste],
     }
     out = [HEAD.format(title=html.escape(UEBERSICHT["title"]), desc=html.escape(UEBERSICHT["desc"]), url=url,
                        ogtype="website", ogtitle=html.escape(UEBERSICHT["h1"]), ld=ld_json(ld))]
     out.append("<main>\n")
     out.append(crumbs([("klarheizen", "/"), ("Ratgeber", None)]))
     out.append('<section class="rg container" aria-labelledby="top">\n')
-    out.append(f'<h1 id="top">{UEBERSICHT["h1"]}</h1>\n<p class="rg-lead">{UEBERSICHT["lead"]}</p>\n</section>\n<section class="rg rg-index container" aria-label="Artikel">\n<ul class="rg-list">\n')
-    for a in ARTIKEL:
-        out.append(f'<li><h2><a href="/ratgeber/{a["slug"]}/">{a["h1"]}</a></h2><p>{a["teaser"]}</p></li>\n')
+    out.append(f'<h1 id="top">{UEBERSICHT["h1"]}</h1>\n<p class="rg-lead">{UEBERSICHT["lead"]}</p>\n</section>\n')
+
+    # Wo fange ich an?
+    out.append('<section class="rg rg-start container" aria-labelledby="start-h">\n<h2 id="start-h">Wo fange ich an?</h2>\n<ol class="rg-entry">\n')
+    for i, (k, n, frage, text) in enumerate(KATEGORIEN, 1):
+        wort = "Artikel"
+        out.append(f'<li><a href="#alle" data-filter="{k}"><span class="rg-entry-n" aria-hidden="true">{i}</span>'
+                   f'<span class="rg-entry-q">{frage}</span><span class="rg-entry-t">{text}</span>'
+                   f'<span class="rg-entry-c">{anzahl[k]} {wort}</span></a></li>\n')
+    out.append("</ol>\n</section>\n")
+
+    # Alle Artikel, neueste zuerst
+    out.append('<section class="rg rg-all container" id="alle" aria-labelledby="alle-h">\n<h2 id="alle-h">Alle Artikel, neueste zuerst</h2>\n')
+    out.append('<div class="rg-filter" role="group" aria-label="Nach Thema filtern" hidden>')
+    out.append(f'<button type="button" data-filter="alle" aria-pressed="true">Alle <span>{len(ARTIKEL)}</span></button>')
+    for k, n, _, _ in KATEGORIEN:
+        out.append(f'<button type="button" data-filter="{k}" aria-pressed="false">{n} <span>{anzahl[k]}</span></button>')
+    out.append("</div>\n")
+    out.append('<ul class="rg-cards">\n')
+    for i, a in enumerate(liste[:3]):
+        out.append(karte(a, namen[a["kat"]], neu=(i == 0)))
     out.append("</ul>\n")
-    out.append(ASK.format(h="Erst rechnen, dann lesen?", p="Der Rechner braucht deinen Öl- oder Gasverbrauch und deine Postleitzahl. Ohne Anmeldung, die Eingaben bleiben in deinem Browser."))
+    if len(liste) > 3:
+        out.append('<h2 class="rg-more-h" id="weitere-h">Weitere Ratgeber</h2>\n<ul class="rg-rows" aria-labelledby="weitere-h">\n')
+        for a in liste[3:]:
+            out.append(karte(a, namen[a["kat"]], gross=False))
+        out.append("</ul>\n")
+    out.append('<p class="rg-empty" hidden>Zu diesem Thema gibt es noch keinen Artikel.</p>\n')
+    out.append(ASK.format(h="Rechne dein eigenes Haus durch", p="Der Rechner braucht deinen Öl- oder Gasverbrauch und deine Postleitzahl. Kostenlos, ohne Anmeldung, die Eingaben bleiben in deinem Browser."))
     out.append("</section>\n</main>\n")
+    out.append(FILTER_JS)
     out.append(FOOT)
     return "".join(out)
+
+
+# Filter auf der Übersicht. Ohne JavaScript bleibt die Filterzeile versteckt und alle Artikel sind sichtbar.
+FILTER_JS = """<script>
+(function () {
+  var bar = document.querySelector(".rg-filter"); if (!bar) return;
+  bar.hidden = false;
+  var items = document.querySelectorAll(".rg-all [data-kat]"), more = document.querySelector(".rg-more-h"), leer = document.querySelector(".rg-empty");
+  function setze(k) {
+    var n = 0, rest = 0;
+    bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === k ? "true" : "false"); });
+    items.forEach(function (li) { var an = k === "alle" || li.dataset.kat === k; li.hidden = !an; if (an) { n++; if (li.classList.contains("rg-row")) rest++; } });
+    if (more) more.hidden = rest === 0;
+    leer.hidden = n > 0;
+  }
+  bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setze(b.dataset.filter); });
+  document.querySelectorAll(".rg-entry a[data-filter]").forEach(function (a) { a.addEventListener("click", function () { setze(a.dataset.filter); }); });
+})();
+</script>
+"""
 
 
 def sitemap():

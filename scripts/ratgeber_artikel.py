@@ -26,6 +26,7 @@ BEISPIEL = ("Annahmen, wenn nicht anders genannt: Gas-Brennwertkessel, Warmwasse
 ARTIKEL = [
     {
         "slug": "heizlast-berechnen",
+        "kat": "haus", "zahl": "7,1 kW", "zahl_text": "Heizlast bei 20.000 kWh Gas",
         "kurz": "Heizlast aus dem Verbrauch",
         "title": "Heizlast berechnen aus dem Öl- oder Gasverbrauch | klarheizen",
         "h1": "Heizlast berechnen: Wie viel kW braucht dein Haus?",
@@ -130,6 +131,7 @@ ARTIKEL = [
     },
     {
         "slug": "waermepumpe-altbau",
+        "kat": "haus", "zahl": "55 °C", "zahl_text": "Vorlauf, bis zu dem die EU prüft",
         "geaendert": "2026-12-14",
         "kurz": "Wärmepumpe im Altbau",
         "title": "Wärmepumpe im Altbau: Wann passt sie? | klarheizen",
@@ -191,6 +193,7 @@ ARTIKEL = [
     },
     {
         "slug": "waermepumpe-stromverbrauch",
+        "kat": "kosten", "zahl": "4.800 kWh", "zahl_text": "Strom im Jahr bei 20.000 kWh Gas",
         "geaendert": "2026-12-14",
         "kurz": "Stromverbrauch der Wärmepumpe",
         "title": "Wie viel Strom braucht eine Wärmepumpe? | klarheizen",
@@ -271,6 +274,7 @@ ARTIKEL = [
     },
     {
         "slug": "waermepumpe-angebot-pruefen",
+        "kat": "angebot", "zahl": "34.898 €", "zahl_text": "Median aus 160 Angeboten",
         "kurz": "Wärmepumpen-Angebot prüfen",
         "title": "Wärmepumpe: Angebot prüfen in vier Punkten | klarheizen",
         "h1": "Wärmepumpe: Angebot prüfen, bevor du unterschreibst",
@@ -361,7 +365,17 @@ ARTIKEL = [
 
 UEBERSICHT = {
     "title": "Ratgeber Wärmepumpe: Heizlast, Altbau, Strom, Angebot | klarheizen",
-    "h1": "Ratgeber zur Wärmepumpe",
+    "h1": "Wärmepumpe, ehrlich gerechnet",
     "desc": "Artikel von klarheizen zur Wärmepumpe: Heizlast aus dem Öl- oder Gasverbrauch, Wärmepumpe im Altbau, Stromverbrauch, Angebot prüfen. Jede Zahl mit Rechenweg und Quelle.",
-    "lead": "Jede Zahl hier kommt aus dem Rechner oder aus einer genannten Quelle.",
+    "lead": "Jede Zahl mit Rechenweg und Quelle, ohne Provision von irgendwem.",
 }
+
+# Einstieg nach Fragen und Filter auf der Übersicht. Reihenfolge = Reihenfolge der Karten.
+KATEGORIEN = [
+    ("angebot", "Angebot prüfen", "Du hast ein Angebot auf dem Tisch",
+     "Heizleistung, Preis, Förderung und Vorlauf: woran du ein Wärmepumpen-Angebot misst."),
+    ("haus", "Haus und Heizleistung", "Passt eine Wärmepumpe zu meinem Haus?",
+     "Wie viel kW dein Haus braucht und was die Vorlauftemperatur im Altbau ausmacht."),
+    ("kosten", "Strom und Kosten", "Was kostet der Betrieb im Jahr?",
+     "Wie viel Strom die Wärmepumpe braucht, gerechnet aus deinem Öl- oder Gasverbrauch."),
+]
