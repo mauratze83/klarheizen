@@ -1,0 +1,111 @@
+/* Hallmark · shape: Long Document (a printable report), extends the site's existing system (style.css stamp, draw 6d7b2e) · genre: editorial · theme: brand (inherited) · redesign: none · job: show what klarheizen Pro delivers, then open the calculator (the page's one ask) · draw: inherited
+ * paper: oklch(24.1% 0.026 244), print on oklch(95.3% 0.006 236) · accent: oklch(65.6% 0.177 36) · display: Archivo 800 · body: Source Sans 3 400/600 · hero: the report head (kind, h1, date line) · nav: edge-aligned, sticky, shared (klarheizen Pro marked current) · footer: mast, as on the home page · signature: the power band, the fitting range in kW drawn on one track with the house's load and the offer marked on it, set beside the range in huge figures
+ * axes: dark/grotesk-heavy/chromatic-coral · posture: Restrained · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: H, a report opens with its head, not a hero; the first answer (the fitting kW) sits right under it */
+/* Hallmark · waive 44c · Angebots-Check für deine Wärmepumpe · ein Bericht beginnt mit Titel und Stand, die erste Antwort Welche Heizleistung passt steht mit dem Leistungsband noch im ersten Bildschirm */
+/* Hallmark · waive 79 · Angebots-Check für deine Wärmepumpe · der Raum unter der Kopfzeile trägt Welche Heizleistung passt, die Zahl in kW und das Band, nicht Leere */
+/* Hallmark · waive 77 · Bericht · ein Bericht hat Abschnitte statt Landing-Sektionen: Welche Heizleistung passt, Ampel zum Angebot, Dein Haus in Zahlen, Fragen an deinen Installateur, Quellen */
+/* Hallmark · waive 78 · Abschnittsköpfe bei --text-2xl · ein Bericht braucht keine Landing-Page-Köpfe */
+/* klarheizen Pro: Bericht. Auf dem Bildschirm im Look der Startseite, gedruckt (PDF) hell auf Papier. Nur Klassen mit Präfix .pb. */
+html, body { overflow-x: clip; }
+:root { --color-print-panel: oklch(91% 0.008 238); --color-print-accent: oklch(55% 0.17 36); }
+
+.pb { padding-block: var(--space-xl) var(--section-gap-s); }
+.pb-grid { display: grid; grid-template-columns: minmax(0, 48rem) minmax(0, 18rem); justify-content: space-between; gap: var(--space-2xl); align-items: start; }
+.pb-doc { min-width: 0; }
+.pb-side { position: sticky; top: calc(var(--nav-h) + var(--space-xl)); margin-top: var(--space-sm); padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.pb-side-h { font-weight: 600; color: var(--color-ink); }
+.pb-side ol { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-xs); font-size: var(--text-sm); }
+.pb-side a { color: var(--color-ink-2); text-decoration: none; }
+.pb-side a:hover { text-decoration: underline; }
+.pb-side .pb-print { margin-top: var(--space-xl); }
+@media (max-width: 75rem) { .pb-grid { grid-template-columns: minmax(0, 1fr); } .pb-side { display: none; } }
+.pb-print { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: transparent; color: var(--color-ink-2); font: inherit; font-size: var(--text-sm); cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.pb-print:hover { border-color: var(--color-accent); color: var(--color-ink); }
+.pb-print:active { transform: translateY(1px); }
+.pb-print:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.pb-head { padding-bottom: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.pb h1 { margin-top: var(--space-xs); font-size: var(--text-display-s); max-width: 18ch; hyphens: manual; overflow-wrap: break-word; min-width: 0; }
+.pb-meta { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
+
+.pb-sec { padding-top: var(--space-2xl); }
+.pb h1, .pb h2, .pb h3 { text-wrap: balance; }
+.pb h2 { font-size: var(--text-2xl); max-width: 28ch; margin-bottom: var(--space-md); overflow-wrap: break-word; min-width: 0; }
+.pb h3 { font-size: var(--text-lg); margin: var(--space-xl) 0 var(--space-xs); }
+.pb-sec p, .pb-sec li { color: var(--color-ink-2); }
+.pb-sec p + p { margin-top: var(--space-md); }
+.pb-note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted) !important; max-width: 65ch; }
+.pb a { text-decoration-color: var(--color-accent); }
+.pb a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.pb a:hover { color: var(--color-accent-hover); }
+.pb a:active { color: var(--color-accent); }
+
+/* Signatur: Leistungsband */
+.pb-big { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 4vw + 1rem, 5rem); letter-spacing: -0.04em; line-height: 1; color: var(--color-ink) !important; font-variant-numeric: tabular-nums; }
+.pb-unit { font-size: 0.45em; letter-spacing: 0; color: var(--color-muted); }
+.pb-big + p { margin-top: var(--space-sm); }
+.pb-band { margin: var(--space-xl) 0 0; }
+.pb-band-track { position: relative; height: 28px; border-radius: var(--radius-card); background: var(--color-paper-3); }
+.pb-band-fit { position: absolute; top: 0; bottom: 0; background: var(--color-lamp-green); border-radius: var(--radius-card); }
+.pb-band-need, .pb-band-offer { position: absolute; top: -8px; bottom: -8px; width: 3px; margin-left: -1.5px; }
+.pb-band-need { background: var(--color-ink); }
+.pb-band-offer { background: var(--color-accent); }
+.pb-band-scale { display: flex; justify-content: space-between; margin-top: var(--space-xs); font-size: var(--text-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.pb-band figcaption { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
+.pb-key { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.pb-key::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 2px; }
+.pb-key-fit::before { background: var(--color-lamp-green); }
+.pb-key-need::before { width: 3px; background: var(--color-ink); }
+.pb-key-offer::before { width: 3px; background: var(--color-accent); }
+
+/* Ampel im Bericht: Zeilen der Startseite, ohne Kasten */
+.pb-ampel { display: block; }
+.pb-ampel .ampel-row:first-child { border-top: var(--rule-hair) solid var(--color-rule); }
+.pb-ampel .ampel-why { max-width: 56ch; }
+.pb-ampel .lamp { width: 32px; height: 32px; }
+.pb-ampel .lamp.on::after { animation: none; opacity: 1; }
+
+.pb-table { margin-top: var(--space-md); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pb-table table { width: 100%; border-collapse: collapse; }
+.pb-table table:has(thead) { min-width: 30rem; }
+.pb-table th, .pb-table td { text-align: left; padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); vertical-align: top; color: var(--color-ink-2); font-weight: 400; }
+.pb-table thead th { border-top: 0; color: var(--color-muted); font-weight: 600; font-size: var(--text-sm); }
+.pb-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pb-table tr.hl th, .pb-table tr.hl td { color: var(--color-ink); font-weight: 600; background: color-mix(in oklab, var(--color-accent) 10%, transparent); }
+
+.pb-fragen { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: var(--space-md); max-width: 65ch; }
+.pb-fragen li::marker { color: var(--color-accent); font-weight: 600; }
+.pb-quellen-box { margin-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-md); }
+.pb-quellen-box summary { cursor: pointer; font-weight: 600; color: var(--color-ink); min-height: 32px; }
+.pb-quellen-box summary:hover { color: var(--color-accent-hover); }
+.pb-quellen-box summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.pb-quellen { margin: var(--space-sm) 0 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: var(--space-2xs); }
+.pb-quellen li { font-size: var(--text-sm); color: var(--color-muted) !important; }
+
+.pb-ask { max-width: 48rem; margin-top: var(--space-3xl); padding: var(--space-xl); background: var(--color-paper-2); border-radius: var(--radius-card); }
+.pb-ask h2 { margin: 0 0 var(--space-sm); font-size: var(--text-xl); }
+.pb-ask p { color: var(--color-ink-2); }
+.pb-ask .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.pb-warn { color: var(--color-lamp-yellow); font-weight: 600; }
+
+/* Druck und PDF: hell, ohne Kopfzeile, Fuß und Knopf */
+@media print {
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  :root { --color-paper: var(--color-light); --color-paper-2: var(--color-print-panel); --color-paper-3: var(--color-light-rule); --color-ink: var(--color-light-ink); --color-ink-2: var(--color-light-ink); --color-muted: var(--color-light-muted); --color-rule: var(--color-light-rule); --color-lamp-off: var(--color-light-rule); --color-accent: var(--color-print-accent); }
+  :root { color-scheme: light; }
+  html, body { background: transparent; }
+  body { color: var(--color-light-ink); font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .nav, .footer, .pb-side, .pb-ask { display: none !important; }
+  .pb-grid { display: block; }
+  .container { padding-inline: 0; max-width: none; }
+  .pb { padding: 0; }
+  .pb-doc { max-width: none; }
+  .pb-sec { padding-top: 8mm; }
+  .pb h1 { font-size: 26pt; }
+  .pb h2 { font-size: 15pt; break-after: avoid; }
+  .pb-big { font-size: 34pt; }
+  .pb-ampel .ampel-row, .pb-table tr, .pb-fragen li { break-inside: avoid; }
+  .pb-quellen li { font-size: 8pt; }
+  .pb a { color: inherit; }
+}

@@ -19,7 +19,7 @@
     heizkurve: { v: { t20: 20 },
       q: "EN 14825, Prüfbedingungen mittleres Klima (Prüfresultate WPZ Buchs, OST, 21.05.2024): Vorlauf 35/34/30/27/24 °C und 55/52/42/36/30 °C bei −10/−7/2/7/12 °C Außenluft. klarheizen legt die Heizkurve gerade von der Vorlauftemperatur bei Normaußentemperatur auf 20 °C bei 20 °C; das trifft diese Punkte auf 1 K" },
     feldVorlauf: { v: { luft: [43.6, -3.0], sole: [45.4, -4.6] },
-      q: "Fraunhofer ISE, WPsmart im Bestand, Abschlussbericht 2020, S. 6–7: höchste Vorlauftemperatur im Mittel 43,6 °C bei −3,0 °C (Luft, 29 Anlagen) und 45,4 °C bei −4,6 °C (Erdreich, 12 Anlagen). Standard, wenn kein Vorlauf eingetragen ist, und Heizkurve der Eichung" },
+      q: "Fraunhofer ISE, WPsmart im Bestand, Abschlussbericht 2020, S. 6 und 7: höchste Vorlauftemperatur im Mittel 43,6 °C bei −3,0 °C (Luft, 29 Anlagen) und 45,4 °C bei −4,6 °C (Erdreich, 12 Anlagen). Standard, wenn kein Vorlauf eingetragen ist, und Heizkurve der Eichung" },
     feldWW: { v: { anteil: 0.15, temp: 47.1 },
       q: "Fraunhofer ISE, WPsmart im Bestand, S. 69: Warmwasser im Mittel 15 % der Wärme, Mitteltemperatur zur Trinkwassererwärmung 47,1 °C (nur für die Eichung und den Hub beim Warmwasser)" },
     soleQuelle: { v: 4.8, q: "Fraunhofer ISE, WPsmart im Bestand, S. 68: Erdreich-Wärmepumpen, Wärmequellentemperatur im Mittel (energetisch gewichtet) 4,8 °C" },
@@ -28,14 +28,16 @@
     preisVZ: { v: { n: 156, median: 4098, max: 8498, totalMedian: 34898, totalMax: 54168 },
       q: "Verbraucherzentrale Rheinland-Pfalz, Luft-Wasser-Wärmepumpen: Zweiter Check von 160 Angeboten (Stand 07/2026), Angebote 09/2025 bis 04/2026" },
     preisBand: { v: [[0, 7.5, 8500], [7.5, 12.5, 5000], [12.5, 999, 3500]],
-      q: "Verbraucherzentrale Rheinland-Pfalz (Stand 07/2026), S. 6: meist 5.000–8.500 €/kW bei 4–7 kW, 3.000–5.000 €/kW bei 8–12 kW, 2.300–3.500 €/kW ab 12 kW" },
+      q: "Verbraucherzentrale Rheinland-Pfalz (Stand 07/2026), S. 6: meist 5.000 bis 8.500 €/kW bei 4 bis 7 kW, 3.000 bis 5.000 €/kW bei 8 bis 12 kW, 2.300 bis 3.500 €/kW ab 12 kW" },
     kfw: { v: { grund: 30, maxQuote: 70, maxQuoteNiedrig: 80, einkommen: { a: 40, b: 30, c: 10, d: 0 } },
       q: "KfW, Merkblatt 458 BEG Heizungsförderung für Privatpersonen, Stand 09/2026 (gültig ab 24.09.2026), abgerufen 13.12.2026: Grundförderung 30 %, Einkommensbonus 40/30/10 % bis 30.000/40.000/50.000 € zvE, höchstens 70 %, 80 % nur für Selbstnutzer bis 30.000 € (mit Familienzuschlag 40.000 €). Familienzuschlag: Grenze einmalig +10.000 €, unabhängig von der Zahl der Kinder" },
     vorlauf: { v: [35, 55], q: "Verordnung (EU) 811/2013, Art. 2: Niedertemperaturanwendung 35 °C, Mitteltemperaturanwendung 55 °C" },
     preisStromWP: { v: 26.0, q: "Bundesnetzagentur, Monitoringbericht 2026, S. 33: Wärmepumpenstrom mit getrennter Messung, Bruttogesamtpreis 25,99 ct/kWh zum 01.04.2026" },
     wetterJahr: { v: "ERA5", q: "Wetter des Abrechnungszeitraums: ERA5 (Copernicus Climate Change Service) über die Open-Meteo Historical Weather API (CC BY 4.0), Gradstunden je Monat Januar 2016 bis November 2026, abgerufen 08.12.2026" },
     ampelLeistung: { v: { haelfte: 0.108, min: -0.45, max: 0.48, dinK: 4 },
-      q: "klarheizen-Prüfung an FeBOp-Messdaten (ISFH), Basis 16 °C, 42 Haus-Jahre: Bei der Hälfte lag die berechnete Heizsteigung höchstens 10,8 % neben der Messung, insgesamt zwischen −45 und +48 %. Dazu bis zu 4 K kältere Normaußentemperatur nach DIN/TS 12831-1 (pruefung/wetter/README.md)" }
+      q: "klarheizen-Prüfung an FeBOp-Messdaten (ISFH), Basis 16 °C, 42 Haus-Jahre: Bei der Hälfte lag die berechnete Heizsteigung höchstens 10,8 % neben der Messung, insgesamt zwischen −45 und +48 %. Dazu bis zu 4 K kältere Normaußentemperatur nach DIN/TS 12831-1 (pruefung/wetter/README.md)" },
+    teillast: { v: [2, 7, 12], q: "EN 14825, Prüfbedingungen mittleres Klima (Prüfresultate WPZ Buchs, OST, 21.05.2024): Teillastpunkte B, C, D bei 2, 7 und 12 °C Außenluft. klarheizen Pro nennt dort den Wärmebedarf deines Hauses, damit du nach der kleinsten Leistung des Geräts fragen kannst" },
+    jahre: { v: 15, q: "klarheizen Pro: Vergleich über 15 Jahre (Festlegung klarheizen, Faktenblatt 27.11.2026), Preise von heute ohne Änderungen" }
   };
 
   // Klimageschwindigkeitsbonus und Höchstbetrag je Antragsdatum (KfW 458, Stand 08.12.2026)
@@ -240,7 +242,46 @@
 
   function heute() { return new Date().toISOString().slice(0, 10); }
 
+  /* klarheizen Pro: Empfehlung der Heizleistung. Spanne = grüner Bereich der Ampel (gleiche Grenzen aus der
+   * FeBOp-Prüfung), dazu Heizstab-Wärme am unteren Rand und der Bedarf an milden Tagen (Teillast, Takten). */
+  function empfehlung(p, r) {
+    if (!r.ok) return null;
+    var L = Q.ampelLeistung.v;
+    var din = r.tnormEigen ? 1 : (Q.basis.v - r.tnorm + L.dinK) / (Q.basis.v - r.tnorm);
+    var von = r.heizlast / (1 + L.haelfte), bis = r.heizlast * din / (1 - L.haelfte);
+    var R = WETTER[p.region], stab = 0;
+    for (var i = 0; i < R.h.length; i++) {
+      var bedarf = r.steigung * Math.max(0, Q.basis.v - (R.hf + i + 0.5));
+      if (bedarf > von) stab += (bedarf - von) * R.h[i];
+    }
+    // Wärmebedarf an den Prüfpunkten der EN 14825 (mittleres Klima): 2, 7 und 12 °C draußen
+    var mild = Q.teillast.v.map(function (t) { return { t: t, kw: r.steigung * Math.max(0, Q.basis.v - t) }; });
+    return { heizlast: r.heizlast, von: von, bis: bis, tnorm: r.tnorm, vorlauf: r.vorlauf, heizstabVon: stab, mild: mild };
+  }
+
+  /* klarheizen Pro: 15 Jahre Wärmepumpe gegen die bisherige Öl- oder Gasheizung, Preise von heute.
+   * Wärmepumpe: Preis laut Angebot minus Zuschuss (aus der Förderampel, oder der Betrag aus dem Angebot),
+   * dann jedes Jahr die Kosten eines mittleren Jahres. Bisherige Heizung: jedes Jahr ihre Kosten eines mittleren Jahres.
+   * Nicht drin: Preisänderungen, Wartung, Schornsteinfeger, Ersatz des alten Kessels (keine offenen Durchschnittswerte). */
+  function jahre15(p, r, a, res) {
+    if (!r.ok || r.kostenAlt === null || !(a.preis > 0)) return null;
+    var n = Q.jahre.v;
+    var zuschuss = res && res.foerderung ? res.foerderung.zuschuss : 0;
+    var invest = a.preis - zuschuss;
+    var wp = [invest], alt = [0];
+    for (var j = 1; j <= n; j++) { wp.push(wp[j - 1] + r.kostenWP); alt.push(alt[j - 1] + r.kostenAlt); }
+    // Jahr, ab dem die Summe der Wärmepumpe unter der der alten Heizung liegt (null, wenn nicht in 15 Jahren)
+    var ab = null;
+    for (j = 1; j <= n; j++) if (wp[j] <= alt[j]) { ab = j; break; }
+    // Preis des bisherigen Brennstoffs, bei dem beide Summen nach 15 Jahren gleich wären
+    var grundAlt = p.traeger === "oel" ? 0 : num(p.grundGas, 0);
+    var gleich = (invest / n + r.kostenWP - grundAlt) / r.mengeN * 100; // ct/kWh Gas oder € je 100 Liter Öl
+    return { jahre: n, invest: invest, zuschuss: zuschuss, wp: wp, alt: alt, differenz: alt[n] - wp[n], ab: ab,
+      preisGleich: gleich, einheit: p.traeger === "oel" ? "€ je 100 Liter" : "ct/kWh" };
+  }
+
   var api = { QUELLEN: Q, rechne: rechne, ampel: ampel, kfwStufe: kfwStufe, wetterFaktor: wetterFaktor,
+    empfehlung: empfehlung, jahre15: jahre15,
     copKennfeld: copKennfeld, vorlaufBei: vorlaufBei, vorlaufFeld: vorlaufFeld, kennfeldJahr: kennfeldJahr, FELD: FELD };
   if (typeof module !== "undefined") module.exports = api; else root.HEAT = api;
 })(typeof window !== "undefined" ? window : globalThis);

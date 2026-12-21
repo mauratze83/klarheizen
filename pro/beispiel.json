@@ -1,0 +1,6 @@
+{
+  "_hinweis": "Beispielhaus und Beispielangebot des Musterberichts. Verbrauch = Standardwert des Rechners, Preis = Median-Gesamtpreis der Verbraucherzentrale RLP (Stand 07/2026), Leistung und Vorlauf frei gewählt, damit die Ampel zeigt, was sie kann.",
+  "datum": "2026-12-21",
+  "haus": { "traeger": "gas", "menge": 20000, "kessel": "brennwert", "ww": true, "region": "4", "wp": "luft" },
+  "angebot": { "kw": 12, "preis": 34898, "vorlauf": 55, "selbst": true, "alt20": true, "einkommen": "d" }
+}

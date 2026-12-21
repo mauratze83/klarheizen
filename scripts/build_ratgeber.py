@@ -249,6 +249,9 @@ FILTER_JS = """<script>
 def sitemap():
     urls = [(SITE + "/", None), (SITE + "/ratgeber/", max(a.get("geaendert", a["datum"]) for a in ARTIKEL))]
     urls += [(f"{SITE}/ratgeber/{a['slug']}/", a.get("geaendert", a["datum"])) for a in ARTIKEL]
+    # Musterbericht von klarheizen Pro (gebaut von scripts/build_musterbericht.js)
+    import json
+    urls.append((SITE + "/pro/musterbericht/", json.loads((ROOT / "pro" / "beispiel.json").read_text(encoding="utf-8"))["datum"]))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, mod in urls:
         lines.append(f"  <url><loc>{loc}</loc>" + (f"<lastmod>{mod}</lastmod>" if mod else "") + "</url>")
