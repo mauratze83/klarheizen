@@ -30,14 +30,14 @@ Befund: Im Januar liegt die Messung 7 Prozentpunkte über heat.js. Zwei Erkläru
 
 Für die Jahressumme, die Heizlast und die Kosten ändert das nichts. Es betrifft die Monatswerte im Ratgeber und den Strom im Winter.
 
-## Nächster Schritt: Prüfskript mit Rohdaten
+## Prüfung mit Rohdaten (21.12.2026)
 
-Plan für `pruefung/wpuq/wpuq_check.py` (noch nicht geschrieben, weil die Daten hier nicht erreichbar sind):
+Skript `wpuq_check.py`, Ausgabe in `ergebnis.txt`. Rechenweg in zwei Schritten: Die Stundenwerte (`20xx_data_60min.hdf5`, Wärmepumpe `HEATPUMP/P_TOT` in W) und das Wetter (`20xx_weather.hdf5`, `WEATHER_TEMPERATURE_TOTAL`) wurden auf Manuels Mac zu Tageswerten je Haus zusammengefasst (Kalendertag Ortszeit Berlin, fehlende Stunden nicht aufgefüllt). Das Skript nimmt nur vollständige Tage (mindestens 23 Stunden), lässt Tage über 200 kWh (ein Messfehler bei SFH6) und 3 Nulltage mit Messwerten weg und nur Haus-Jahre mit mindestens 330 solcher Tage: 57 Haus-Jahre (2019: 30, 2020: 27).
 
-1. Stundenwerte 2020 (26 Häuser) und Minutenwerte 2019 zu Tagen zusammenfassen: Wärmepumpen-Strom je Haus und Tag.
-2. Tagesmittel der Außentemperatur aus den WPuQ-Wetterdaten derselben Siedlung.
-3. Je Haus eine geknickte Gerade: Strom = Sockel (Warmwasser, Pumpen) + Steigung × max(0, Heizgrenze − Außentemperatur). Ergebnis: gemessene Heizgrenze je Haus, Vergleich mit 16 °C.
-4. Monatsanteile mit dem Wetter 2019 und 2020 statt mittlerem Jahr nachrechnen. Damit trennt sich Erklärung 1 von Erklärung 2.
-5. Verhältnis Strom bei −5 °C zu Strom bei +5 °C gegen das KEYMARK-Kennfeld mit fester Quelle 11 °C und Fußbodenheizung (35 °C): prüft, ob das Kennfeld die Änderung des COP mit dem Vorlauf trifft.
+**A. Heizgrenze.** Knickgerade je Haus-Jahr (Strom = Sockel + Steigung × Grad unter der Heizgrenze). Median 15,0 °C, Quartile 12,6 bis 16,0 °C (2019: 13,6 °C, 2020: 15,6 °C). Die 16 °C aus FeBOp liegen am oberen Quartil. Das passt: Die WPuQ-Häuser sind Niedrigenergie-Neubauten, die Zielgruppe von klarheizen heizt bisher mit Öl oder Gas im Bestand. Die Anpassung ist bei manchen Häusern schwach (R² Median 0,68, 2019 mehrere Grenzen um 8 bis 9 °C), deshalb kein Anlass, die Basis zu ändern.
 
-Was dafür fehlt: Die WPuQ-Dateien von Zenodo. Der Cloud-Rechner erreicht zenodo.org nicht. Liegen sie auf Manuels Mac (Downloads), lässt sich das Skript dort laufen, wie bei FeBOp.
+**B. Monatsanteile mit dem Wetter 2019/2020.** Gemessener Heizstrom (Strom minus Sockel) gegen Gradtage desselben Wetters. Mit 16 °C liegt heat.js im Mittel 1,8 Prozentpunkte je Monat daneben, mit der gemessenen Grenze je Haus 1,4. Der Januar bleibt auch mit dem echten Wetter zu niedrig (gemessen 26,7 %, 16 °C: 18,5 %, gemessene Grenze: 21,2 %), April und Mai zu hoch (8,1 und 6,2 % statt 4,9 und 3,6 %). Erklärung 1 aus dem ersten Befund (anderes Wetter) fällt damit weg; die Abweichung liegt im Haus. Am ehesten Sonne durch die Fenster im Frühjahr und Tagesmittel statt Stunden (an kalten Tagen mit kalten Nächten steckt mehr Heizbedarf, als das Tagesmittel zeigt). Für die Jahressumme, die Heizlast und die Kosten ändert das nichts, nur für Monatswerte.
+
+**C. Kennfeld.** Heizstrom an Tagen um −5 °C geteilt durch Tage um +5 °C: gemessen Median 1,99 (Quartile 1,69 bis 3,37, 30 Haus-Jahre). heat.js mit fester Quelle 11 °C und 35 °C Vorlauf: 2,28 (Heizgrenze 16 °C) bzw. 2,39 (15 °C). Die Messung liegt im unteren Teil, aber die Streuung zwischen den Häusern ist größer als der Unterschied. Ohne Wärmezähler lässt sich nicht trennen, ob das am Kennfeld liegt (COP fällt in der Kälte weniger) oder an der Wärme (Speicher, Sonne). Kein Anlass, das Kennfeld zu ändern.
+
+**Ergebnis.** heat.js bleibt unverändert. Die Monatswerte im Ratgeber sind im Winter eher zu flach verteilt; das steht hier und kann in Texten als Hinweis stehen.
