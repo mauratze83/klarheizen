@@ -134,6 +134,53 @@ test("Wärmepumpe Angebot prüfen", () => {
   assert.strictEqual(H.ampel(b, r, { vorlauf: 56 }).vorlauf.f, "r");
 });
 
+test("Luft-Wasser oder Erdwärme", () => {
+  const h = seite("luft-wasser-oder-erdwaerme");
+  const paar = (o) => {
+    const l = H.rechne({ ...b, ...o }), s = H.rechne({ ...b, ...o, wp: "sole" });
+    return { l, s, d: l.kostenWP - s.kostenWP };
+  };
+  const x = paar({});
+  steht(h, "rund " + r10(x.d) + " € Stromkosten im Jahr");
+  // Leistungszahl je Außentemperatur, beide mit der Heizkurve aus dem Feldtest
+  for (const t of [-5, 0, 7, 12]) {
+    const l = H.copKennfeld(H.vorlaufBei(t, x.l.vorlauf, x.l.tnorm) - t) * H.FELD.luft;
+    const s = H.copKennfeld(H.vorlaufBei(t, x.s.vorlauf, x.s.tnorm) - H.QUELLEN.soleQuelle.v) * H.FELD.sole;
+    steht(h, `<td>${nf(t).replace("-", "−")} °C</td><td class="num">${nf(l, 1)}</td><td class="num">${nf(s, 1)}</td>`);
+    assert.strictEqual(l > s, t === 12);
+  }
+  steht(h, "im Mittel " + nf(H.QUELLEN.soleQuelle.v, 1) + " °C");
+  steht(h, "Jahresarbeitszahl von " + nf(H.QUELLEN.jazLuft.v, 1) + ", Erdwärme auf " + nf(H.QUELLEN.jazSole.v, 1));
+  for (const [traeger, menge, einheit] of [["gas", 15000, "kWh Gas"], ["gas", 20000, "kWh Gas"], ["gas", 25000, "kWh Gas"], ["gas", 30000, "kWh Gas"], ["oel", 2000, "Liter Öl"], ["oel", 3000, "Liter Öl"]]) {
+    const y = paar({ traeger, menge });
+    steht(h, `<td>${nf(menge)} ${einheit}</td><td class="num">${r10(y.d)} €</td><td class="num">${r100(y.d * H.QUELLEN.jahre.v)} €</td><td class="num">${r10(y.l.kostenWP)} €</td><td class="num">${r10(y.s.kostenWP)} €</td>`);
+  }
+  steht(h, "rund " + nf(x.l.vorlauf) + " °C bei " + nf(x.l.tnorm, 1).replace("-", "−") + " °C");
+  assert.strictEqual(nf(x.l.vorlauf), nf(x.s.vorlauf));
+  steht(h, "(Region 8) rund " + r10(paar({ region: "8" }).d) + " € im Jahr statt " + r10(x.d) + " €");
+  steht(h, "bleiben rund " + r10(paar({ vorlauf: 35 }).d) + " € im Jahr, bei 55 °C sind es rund " + r10(paar({ vorlauf: 55 }).d) + " €");
+  steht(h, nf(H.QUELLEN.preisStromWP.v) + " ct/kWh sind es rund " + r10(paar({ zaehler: "eigen" }).d) + " € im Jahr");
+  // Mehrpreis laut Prognos (Folie 7) gegen die Stromersparnis bei 30.000 kWh Gas
+  const luft = 41556, sole = 52543, g = paar({ menge: 30000 });
+  steht(h, `${nf(sole)} € − ${nf(luft)} € = ${nf(sole - luft)} €`);
+  steht(h, "(" + nf(g.l.heizlast, 1) + " kW Heizlast)");
+  steht(h, `${nf(sole - luft)} € ÷ ${nf(g.d)} € = rund ${nf((sole - luft) / g.d)} Jahre`);
+  steht(h, "30.000 kWh Gas: " + nf(g.d) + " € im Jahr");
+  steht(h, "in 15 Jahren rund " + r100(paar({ menge: 15000 }).d * 15) + " € weniger Stromkosten");
+  // Förderung: Zuschuss bei beiden Preisen gleich
+  const f = (preis, datum) => H.ampel(b, x.l, { kw: 11.3, preis, selbst: true, alt20: true, einkommen: "d", datum }).foerderung;
+  for (const preis of [luft, sole]) {
+    const y = f(preis, "2026-12-22");
+    steht(h, `für ${nf(preis)} €: ${y.quote} % von ${nf(y.hoechst)} € = ${nf(y.zuschuss)} € Zuschuss`);
+  }
+  const n = f(sole, "2027-02-01");
+  assert.strictEqual(n.zuschuss, f(luft, "2027-02-01").zuschuss);
+  steht(h, `auf ${nf(n.zuschuss)} € (${n.quote} % von ${nf(n.hoechst)} €)`);
+  // Faustwerte der Verbraucherzentrale: 20 m Sonde, 40 m² Kollektor je kW
+  steht(h, "Beispielhaus mit " + nf(x.l.heizlast, 1) + " kW wären das rund " + r10(x.l.heizlast * 20) + " Meter Bohrung");
+  steht(h, "rund " + r10(x.l.heizlast * 40) + " m² Garten");
+});
+
 test("Übersicht: Kennzahlen aus heat.js, neuester Artikel zuerst", () => {
   const h = fs.readFileSync(path.join(__dirname, "..", "ratgeber", "index.html"), "utf8");
   const r = H.rechne(b);
@@ -142,6 +189,7 @@ test("Übersicht: Kennzahlen aus heat.js, neuester Artikel zuerst", () => {
   zahl("waermepumpe-stromverbrauch", r100(r.strom) + " kWh");
   zahl("waermepumpe-altbau", H.QUELLEN.vorlauf.v[1] + " °C");
   zahl("waermepumpe-angebot-pruefen", nf(H.QUELLEN.preisVZ.v.totalMedian) + " €");
+  zahl("luft-wasser-oder-erdwaerme", r10(r.kostenWP - H.rechne({ ...b, wp: "sole" }).kostenWP) + " €");
   steht(h, "Median aus 160 Angeboten");
   // Reihenfolge: nach Datum absteigend, der neueste trägt das Etikett
   const slugs = [...h.matchAll(/<h3><a href="\/ratgeber\/([^/]+)\/">/g)].map((m) => m[1]);
