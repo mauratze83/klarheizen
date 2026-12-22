@@ -281,6 +281,7 @@ ARTIKEL = [
     },
     {
         "slug": "waermepumpe-angebot-pruefen",
+        "geaendert": "2026-12-22",
         "kat": "angebot", "zahl": "34.898 €", "zahl_text": "Median aus 160 Angeboten",
         "kurz": "Wärmepumpen-Angebot prüfen",
         "title": "Wärmepumpe: Angebot prüfen in vier Punkten | klarheizen",
@@ -340,7 +341,7 @@ ARTIKEL = [
 <p class="rg-result">46 % von 28.000 € = 12.880 € Zuschuss</p>
 <p>Antrag ab 01.02.2027: 42 % von 27.250 € = 11.445 € Zuschuss</p>
 </div>
-<p>Steht im Angebot deutlich mehr, ist entweder die Höchstgrenze vergessen oder ein Bonus angesetzt, der dir nicht zusteht. Wichtig für den Vertrag: Der Antrag muss vor Beginn der Arbeiten gestellt werden, und der Vertrag braucht eine aufschiebende oder auflösende Bedingung, die an die Förderzusage geknüpft ist. Nachträglich lässt sich das nicht ergänzen. Für das erste Quartal 2027 plant die Bundesregierung laut KfW einen Wertschöpfungsbonus: Wärmepumpen aus der EU sollen die 30 % Grundförderung behalten, bei anderen könnte sie sinken. Beschlossen ist das noch nicht.</p>
+<p>Steht im Angebot deutlich mehr, ist entweder die Höchstgrenze vergessen oder ein Bonus angesetzt, der dir nicht zusteht. Wichtig für den Vertrag: Der Antrag muss vor Beginn der Arbeiten gestellt werden, und der Vertrag braucht eine aufschiebende oder auflösende Bedingung, die an die Förderzusage geknüpft ist. Nachträglich lässt sich das nicht ergänzen. Geplant ist außerdem ein Wertschöpfungsbonus: Wärmepumpen aus der EU sollen die 30 % Grundförderung behalten, bei anderen könnte sie auf 15 % sinken. Die KfW nennt als Termin das erste Quartal 2027, der Entwurf des Bundeswirtschaftsministeriums vom 18.11.2026 den 01.07.2027. Beschlossen ist das noch nicht (Stand 22.12.2026).</p>
 
 <h2 id="vorlauf" data-toc="4. Vorlauftemperatur">Punkt 4: die Vorlauftemperatur im Angebot</h2>
 <p>Frag, mit welcher Vorlauftemperatur der Betrieb am kältesten Tag rechnet, und lass sie dir ins Angebot schreiben. Die EU prüft Wärmepumpen bei 35 °C und bei 55 °C. Bis 35 °C zeigt die Ampel grün, bis 55 °C gelb, darüber rot. Je höher der Vorlauf, desto mehr Strom braucht die Wärmepumpe für dieselbe Wärme. Wie viel das ausmacht und wie du deinen Vorlauf mit der jetzigen Öl- oder Gasheizung testest, steht im Artikel <a href="/ratgeber/waermepumpe-altbau/">Wärmepumpe im Altbau</a>.</p>
@@ -366,7 +367,7 @@ ARTIKEL = [
         ],
         "ask": ("Leg dein Angebot neben die Ampel",
                 "Trag deinen Öl- oder Gasverbrauch und die Werte aus dem Angebot ein. Die Ampel bewertet Heizleistung, Preis, Förderung und Vorlauftemperatur."),
-        "quellen": [Q_VZRLP, Q_KFW458_1512, Q_FEBOP, Q_DBU, Q_WW, Q_PVGIS, Q_EU811],
+        "quellen": [Q_VZRLP, Q_KFW458_1512, Q_WSB, Q_FEBOP, Q_DBU, Q_WW, Q_PVGIS, Q_EU811],
     },
     {
         "slug": "luft-wasser-oder-erdwaerme",
