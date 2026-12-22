@@ -20,6 +20,13 @@ Q_KFW458 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für Privat
 Q_VZRLP = 'Verbraucherzentrale Rheinland-Pfalz, <a href="https://www.verbraucherzentrale-rlp.de/media/34390/download">Luft-Wasser-Wärmepumpen: Zweiter Check von 160 Angeboten aus Rheinland-Pfalz</a> (Stand 07/2026), S. 3 bis 14, abgerufen 15.12.2026'
 Q_KFW458_1512 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für Privatpersonen (458)</a>, Konditionen seit 21.07.2026, abgerufen 15.12.2026'
 
+Q_PROGNOS = 'Prognos, <a href="https://www.prognos.com/sites/default/files/2026-04/BWP_Geothermie_2026.pdf">Wirtschaftlichkeit geothermischer Wärmepumpen, Kurzanalyse</a> (17.04.2026), Folien 3, 6, 7 und 11 bis 13, abgerufen 22.12.2026. Auftraggeber laut <a href="https://www.energiezukunft.eu/erneuerbare-energien/waermewende/geothermische-waermepumpen-guenstigste-heizungsoption">energiezukunft</a> (01.05.2026): Bundesverband Geothermie, Erdwärmegemeinschaft Bayern und Bundesverband Wärmepumpe'
+Q_VZ_ARTEN = 'Verbraucherzentrale, <a href="https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/waermepumpen-im-vergleich-welche-loesung-ist-die-richtige-fuer-mich-113968">Wärmepumpen im Vergleich</a> (Stand 11.03.2026), abgerufen 22.12.2026'
+Q_CO2ONLINE_ERD = 'co2online, <a href="https://www.co2online.de/modernisieren-und-bauen/waermepumpe/erd-waermepumpe/">Erdwärmepumpe</a> (24.09.2026), abgerufen 22.12.2026'
+Q_KFW458_2212 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für Privatpersonen (458)</a> und Merkblatt 458 (Stand 09/2026), dazu Infoblatt zu den förderfähigen Maßnahmen und Leistungen, Version 11.2 (12/2026), Nr. 4.1.3, abgerufen 22.12.2026'
+Q_BEG_REFORM = 'Öko-Zentrum NRW, <a href="https://oekozentrum.nrw/fileadmin/user_upload/pdfs/260806_Zusammenfassung_BEG-Reform.pdf">Zusammenfassung der BEG-Reform</a> (06.08.2026), Abschnitt 1.6: Effizienzbonus für Wärmepumpen zum 21.07.2026 entfallen, abgerufen 22.12.2026'
+Q_WSB = 'nachhaltiges-zuhause.de, <a href="https://www.nachhaltiges-zuhause.de/wertschoepfungsbonus-waermepumpe">Wertschöpfungsbonus Wärmepumpe</a> (07.12.2026), zum Entwurf des Bundeswirtschaftsministeriums vom 18.11.2026, abgerufen 22.12.2026'
+
 BEISPIEL = ("Annahmen, wenn nicht anders genannt: Gas-Brennwertkessel, Warmwasser lief über die Heizung, "
             "Region 4 (Ruhrgebiet, Niederrhein, Münsterland, Westfalen) mit −8,1 °C Normaußentemperatur.")
 
@@ -360,6 +367,103 @@ ARTIKEL = [
         "ask": ("Leg dein Angebot neben die Ampel",
                 "Trag deinen Öl- oder Gasverbrauch und die Werte aus dem Angebot ein. Die Ampel bewertet Heizleistung, Preis, Förderung und Vorlauftemperatur."),
         "quellen": [Q_VZRLP, Q_KFW458_1512, Q_FEBOP, Q_DBU, Q_WW, Q_PVGIS, Q_EU811],
+    },
+    {
+        "slug": "luft-wasser-oder-erdwaerme",
+        "kat": "kosten", "zahl": "290 €", "zahl_text": "weniger Stromkosten im Jahr mit Erdwärme",
+        "kurz": "Luft-Wasser oder Erdwärme",
+        "title": "Luft-Wasser-Wärmepumpe oder Erdwärme? | klarheizen",
+        "h1": "Luft-Wasser-Wärmepumpe oder Erdwärme: Was rechnet sich?",
+        "desc": "Luft-Wasser-Wärmepumpe oder Erdwärme? Wie viel Strom Erdwärme spart, was die Bohrung kostet und was die KfW zahlt. Mit Tabelle für Öl und Gas.",
+        "datum": "2026-12-22",
+        "meta": "Strom und Kosten aus dem klarheizen-Rechner, Preise und Förderung mit Quelle.",
+        "teaser": "Was Erdwärme beim Strom spart und was die Bohrung dagegen kostet.",
+        "lead": "Erdwärme braucht weniger Strom, eine Luft-Wasser-Wärmepumpe kostet weniger in der Anschaffung. Wer bisher 20.000 kWh Gas verbraucht hat, spart mit Erdwärme gegenüber Luft-Wasser rund 290 € Stromkosten im Jahr (Annahmen unten). Die Bohrung kostet in zwei Beispielrechnungen 13.525 € und 16.000 €.",
+        "body": """
+<h2 id="unterschied" data-toc="Der Unterschied">Luft-Wasser oder Erdwärme: der Unterschied liegt im Winter</h2>
+<p>Beide Wärmepumpen heizen dasselbe Wasser für dieselben Heizkörper. Sie holen die Wärme nur woanders her. Außenluft ist ausgerechnet dann am kältesten, wenn dein Haus am meisten Wärme braucht. Im Erdreich maß das Fraunhofer ISE bei Bestandsanlagen im Mittel 4,8 °C an der Wärmequelle. So viel Wärme wird im Beispielhaus aus einer kWh Strom:</p>
+<div class="rg-table"><table>
+<caption>kWh Wärme je kWh Strom beim Heizen, Region 4, Vorlauf wie im Feldtest</caption>
+<thead><tr><th>Draußen</th><th class="num">Luft-Wasser</th><th class="num">Erdwärme</th></tr></thead>
+<tbody>
+<tr><td>−5 °C</td><td class="num">2,3</td><td class="num">3,6</td></tr>
+<tr><td>0 °C</td><td class="num">3,0</td><td class="num">4,1</td></tr>
+<tr><td>7 °C</td><td class="num">4,4</td><td class="num">5,0</td></tr>
+<tr><td>12 °C</td><td class="num">6,1</td><td class="num">5,8</td></tr>
+</tbody></table></div>
+<p class="rg-note">Kennfeld aus Prüfwerten europäischer Wärmepumpen, geeicht auf den Feldtest des Fraunhofer ISE. klarheizen rechnet bei Erdwärme das ganze Jahr mit 4,8 °C. In echten Anlagen schwankt die Temperatur im Boden.</p>
+<p>An milden Tagen holt Luft-Wasser auf und liegt bei 12 °C sogar knapp vorn. Über das ganze Jahr gewinnt Erdwärme: Im Feldtest des Fraunhofer ISE kamen Luft-Wasser-Wärmepumpen im Bestand im Mittel auf eine Jahresarbeitszahl von 3,4, Erdwärme auf 4,3. Die Spannen überlappen sich allerdings. Die besten Luft-Wasser-Anlagen erreichten 4,9, die schwächsten mit Erdwärme 3,6.</p>
+
+<h2 id="ersparnis" data-toc="Strom im Jahr">Wie viel Strom Erdwärme im Jahr spart</h2>
+<div class="rg-table"><table>
+<caption>Stromkosten im Jahr nach bisherigem Öl- oder Gasverbrauch, 31,2 ct/kWh</caption>
+<thead><tr><th>Bisher im Jahr</th><th class="num">Unterschied</th><th class="num">in 15 Jahren</th><th class="num">Luft-Wasser</th><th class="num">Erdwärme</th></tr></thead>
+<tbody>
+<tr><td>15.000 kWh Gas</td><td class="num">220 €</td><td class="num">3.200 €</td><td class="num">1.120 €</td><td class="num">900 €</td></tr>
+<tr class="hl"><td>20.000 kWh Gas</td><td class="num">290 €</td><td class="num">4.400 €</td><td class="num">1.490 €</td><td class="num">1.190 €</td></tr>
+<tr><td>25.000 kWh Gas</td><td class="num">370 €</td><td class="num">5.500 €</td><td class="num">1.860 €</td><td class="num">1.490 €</td></tr>
+<tr><td>30.000 kWh Gas</td><td class="num">450 €</td><td class="num">6.700 €</td><td class="num">2.220 €</td><td class="num">1.780 €</td></tr>
+<tr><td>2.000 Liter Öl</td><td class="num">310 €</td><td class="num">4.700 €</td><td class="num">1.580 €</td><td class="num">1.270 €</td></tr>
+<tr><td>3.000 Liter Öl</td><td class="num">480 €</td><td class="num">7.100 €</td><td class="num">2.370 €</td><td class="num">1.890 €</td></tr>
+</tbody></table></div>
+<p class="rg-note">""" + BEISPIEL + """ Vorlauf wie im Fraunhofer-Feldtest, rund 49 °C bei −8,1 °C. Strompreis: Bundesnetzagentur, Durchschnitt für Wärmepumpenstrom zum 01.04.2026. 15 Jahre mit Preisen von heute, ohne Wartung. Unterschiede aus ungerundeten Werten. Das ist eine Beispielrechnung, keine Zusage für dein Haus.</p>
+<p>Drei Dinge verschieben den Unterschied:</p>
+<ul>
+<li>In kalten Regionen ist er größer. Bei 20.000 kWh Gas sind es in München und Oberbayern (Region 8) rund 430 € im Jahr statt 290 €.</li>
+<li>Ein niedriger Vorlauf macht ihn kleiner. Reichen dem Beispielhaus 35 °C, bleiben rund 230 € im Jahr, bei 55 °C sind es rund 330 €. Wie du deinen Vorlauf testest, steht im Artikel <a href="/ratgeber/waermepumpe-altbau/">Wärmepumpe im Altbau</a>.</li>
+<li>Billigerer Strom macht ihn ebenfalls kleiner. Mit getrenntem Zähler und 26 ct/kWh sind es rund 240 € im Jahr.</li>
+</ul>
+
+<h2 id="kosten" data-toc="Kosten der Bohrung">Was Erdwärme in der Anschaffung mehr kostet</h2>
+<p>Für Luft-Wasser gibt es eine Auswertung echter Angebote, sie steht im Artikel <a href="/ratgeber/waermepumpe-angebot-pruefen/">Wärmepumpen-Angebot prüfen</a>. Für Erdwärme hat klarheizen nichts Vergleichbares gefunden, nur Beispielrechnungen. co2online setzt für ein Einfamilienhaus mit 130 m² insgesamt 46.500 € an, davon 16.000 € für die Bohrung. Prognos hat im April 2026 beide Arten für dasselbe Haus gerechnet:</p>
+<div class="rg-table"><table>
+<caption>Anschaffung laut Prognos, vor Förderung</caption>
+<thead><tr><th></th><th class="num">Luft-Wasser</th><th class="num">Erdwärme</th></tr></thead>
+<tbody>
+<tr><td>Wärmepumpe</td><td class="num">33.018 €</td><td class="num">30.480 €</td></tr>
+<tr><td>Erdsonden</td><td class="num">keine</td><td class="num">13.525 €</td></tr>
+<tr class="hl"><td>Gesamt mit Umfeldmaßnahmen</td><td class="num">41.556 €</td><td class="num">52.543 €</td></tr>
+</tbody></table></div>
+<p class="rg-note">Einfamilienhaus, 150 m², unsaniert, 11,3 kW. Stand 17.04.2026.</p>
+<p>Erdwärme kostet hier also 10.987 € mehr. Ein Haus dieser Größe hat nach klarheizen bisher etwa 30.000 kWh Gas im Jahr gebraucht (10,9 kW Heizlast).</p>
+<div class="rg-calc">
+<p>Mehrpreis Erdwärme: 52.543 € − 41.556 € = 10.987 €</p>
+<p>Weniger Stromkosten bei 30.000 kWh Gas: 446 € im Jahr</p>
+<p class="rg-result">10.987 € ÷ 446 € = rund 25 Jahre</p>
+</div>
+<p>So lange dauert es bei Strompreisen von heute, bis der Mehrpreis über den Strom wieder drin ist. Prognos selbst kommt zu einem anderen Ergebnis: Dort ist Erdwärme im Einfamilienhaus über 20 Jahre etwa 8 % günstiger als Luft-Wasser. Die Kurzanalyse verteilt die Anschaffung auf die Lebensdauer und setzt für die Sonden 50 Jahre an, für die Wärmepumpen 18 bis 20. Wenn die nächste Wärmepumpe dieselbe Sonde weiter nutzt, ist das ein echter Vorteil. Beauftragt haben die Analyse Verbände der Geothermie- und Wärmepumpenbranche, und sie rechnet noch mit einem Förderbonus für Erdwärme, den es nicht mehr gibt.</p>
+
+<h2 id="foerderung" data-toc="Förderung">Förderung: kein Extra mehr für Erdwärme</h2>
+<p>Bis Juli 2026 gab es für Wärmepumpen mit Erdwärme einen Effizienzbonus von 5 %. Er ist zum 21.07.2026 entfallen. Stand 22.12.2026 zahlt die KfW für beide Arten dieselben Sätze, und zwar auf höchstens 28.000 € Kosten für die erste Wohneinheit. Die Bohrung ist förderfähig, passt aber oft nicht mehr unter diese Grenze:</p>
+<div class="rg-calc">
+<p>Beispiel: selbst bewohnt, Öl- oder mindestens 20 Jahre alte Gasheizung, Einkommen über 50.000 €</p>
+<p>Luft-Wasser für 41.556 €: 46 % von 28.000 € = 12.880 € Zuschuss</p>
+<p>Erdwärme für 52.543 €: 46 % von 28.000 € = 12.880 € Zuschuss</p>
+<p class="rg-result">Der Mehrpreis von 10.987 € bleibt ganz bei dir</p>
+</div>
+<p>Für Anträge ab 01.02.2027 sinkt der Zuschuss in beiden Fällen auf 11.445 € (42 % von 27.250 €). Geplant ist außerdem ein Wertschöpfungsbonus, der sich danach richtet, wo die Wärmepumpe hergestellt wurde. Wärmepumpen ohne diesen Bonus bekämen dann nur noch 15 % statt 30 % Grundförderung. Die KfW nennt als Termin das erste Quartal 2027, der Entwurf des Bundeswirtschaftsministeriums vom 18.11.2026 den 01.07.2027. Beschlossen ist das noch nicht.</p>
+
+<h2 id="platz" data-toc="Platz und Genehmigung">Passt Erdwärme auf dein Grundstück?</h2>
+<p>Die Verbraucherzentrale nennt als grobe Orientierung 20 Meter Sonde oder 40 m² Kollektor je kW Heizleistung. Für das Beispielhaus mit 7,1 kW wären das rund 140 Meter Bohrung, verteilt auf eine oder mehrere Sonden, oder rund 280 m² Garten für Rohre in bis zu 2 Metern Tiefe. Ein Kollektor kostet laut co2online deutlich weniger als eine Sonde. Deine eigene Heizlast rechnest du mit dem Artikel <a href="/ratgeber/heizlast-berechnen/">Heizlast berechnen</a> aus dem Verbrauch nach.</p>
+<p>Eine Bohrung muss genehmigt werden und ist nicht überall erlaubt. In einem Wasserschutzgebiet kann die Behörde ablehnen. Frag deshalb zuerst bei der Wasserbehörde deines Landkreises oder deiner Stadt nach, bevor du Angebote einholst. An der Länge der Sonde zu sparen, davon rät die Verbraucherzentrale ab: Der Boden kühlt sonst aus, und nachträglich zu erweitern ist deutlich teurer.</p>
+<p>Eine Luft-Wasser-Wärmepumpe lässt sich fast überall aufstellen. Dafür hat sie einen Ventilator, den man hört. Den Platz dafür solltest du mit Blick auf Schlafzimmer und Nachbarn aussuchen.</p>
+
+<h2 id="entscheidung" data-toc="Was für wen passt">Wann Erdwärme passt und wann Luft-Wasser</h2>
+<p>Für Erdwärme spricht ein hoher Öl- oder Gasverbrauch, eine kalte Region und ein Vorlauf, der sich nicht weit senken lässt. Dann ist der Unterschied beim Strom am größten. Auch wer lange im Haus bleiben will oder keine Stelle hat, an der das Außengerät niemanden stört, sollte sich ein Angebot für die Bohrung holen.</p>
+<p>Bei kleinem Verbrauch wird es schwer. Mit bisher 15.000 kWh Gas kommen in 15 Jahren rund 3.200 € weniger Stromkosten zusammen. Damit ist keine der beiden Bohrungen aus den Beispielen bezahlt. Hier ist Luft-Wasser nach dieser Rechnung die günstigere Wahl.</p>
+<p>Lass dir im Zweifel beides anbieten und setz den echten Mehrpreis in die Rechnung oben ein.</p>
+""",
+        "faq": [
+            ("Ist Erdwärme immer sparsamer als Luft-Wasser?",
+             "Im Mittel ja, im Einzelfall nicht. Im Feldtest des Fraunhofer ISE reichte die Jahresarbeitszahl bei Luft-Wasser von 2,6 bis 4,9 und bei Erdwärme von 3,6 bis 5,4. Eine gut eingestellte Luft-Wasser-Wärmepumpe mit niedrigem Vorlauf kann also weniger Strom brauchen als eine schlecht ausgelegte mit Erdwärme."),
+            ("Wird die Bohrung für Erdwärme gefördert?",
+             "Ja. Stand 22.12.2026 zählen Erdsondenbohrungen, Probebohrungen und Erdkollektoren laut KfW zu den förderfähigen Kosten. Zusammen mit der Wärmepumpe gilt aber die Höchstgrenze von 28.000 € für die erste Wohneinheit. Kostet die Anlage mehr, erhöht die Bohrung den Zuschuss nicht."),
+            ("Brauche ich für einen Erdkollektor eine Genehmigung?",
+             "Laut co2online reicht für Kollektoren und Erdwärmekörbe in der Regel eine Anzeige bei der Behörde, eine Bohrung braucht dagegen eine Genehmigung. Frag früh nach, die Regeln hängen vom Ort ab."),
+        ],
+        "ask": ("Rechne beide für dein Haus",
+                "Trag deinen Öl- oder Gasverbrauch und deine Postleitzahl ein und schalte zwischen Luft-Wasser und Erdwärme um. Der Rechner zeigt Strom und Kosten im Jahr."),
+        "quellen": [Q_JAZ, Q_KEYMARK, Q_WPSMART, Q_PROGNOS, Q_CO2ONLINE_ERD, Q_VZ_ARTEN, Q_KFW458_2212, Q_BEG_REFORM, Q_WSB, Q_BNETZA, Q_DBU, Q_KFW_OEL, Q_WW, Q_PVGIS],
     },
 ]
 
