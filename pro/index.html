@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15212B">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=2026-12-28"><link rel="stylesheet" href="/pro/bericht.css?v=2026-12-28"><link rel="stylesheet" href="/pro/kauf.css?v=2026-12-28">
+<title>klarheizen Pro: Angebots-Check für die Wärmepumpe · klarheizen</title>
+<meta name="description" content="Angebots-Check für die Wärmepumpe als Bericht: passende Heizleistung, Ampel zum Angebot, 15 Jahre gegen Öl oder Gas, Fragen an den Installateur.">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="nav"><div class="container"><a class="brand" href="/" aria-label="klarheizen, Startseite"><img src="/favicon.svg" alt="" width="32" height="32">klarheizen</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptmenu" aria-label="Menü öffnen"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="l1" d="M3 6h16"/><path class="l2" d="M3 11h16"/><path class="l3" d="M3 16h16"/></svg></button><nav id="hauptmenu" aria-label="Hauptmenü"><a href="/#rechner">Rechner</a><a href="/ratgeber/">Ratgeber</a><a href="/#rechenweg">Rechenweg</a><a href="/#pro">klarheizen Pro</a><a href="https://www.instagram.com/klarheizen/" target="_blank" rel="noopener">Instagram</a></nav></div></header>
+<script>(function(){var h=document.querySelector('header.nav');if(!h)return;var b=h.querySelector('.menu-btn'),n=h.querySelector('nav');h.classList.add('js');
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(h.classList.contains('open')&&!h.contains(e.target))set(false)});
+matchMedia('(min-width:45.0625rem)').addEventListener('change',function(m){if(m.matches)set(false)});})();</script>
+<main class="kf">
+  <div class="container">
+    <div class="kf-head">
+      <h1>Angebots-Check mit klarheizen Pro</h1>
+      <p class="lead">Trag deinen Verbrauch und das Angebot ein. Daraus entsteht dein Bericht.</p>
+    </div>
+    <p class="kf-msg" id="kaufmsg" role="status" hidden></p>
+    <div class="kf-grid">
+      <div class="kf-form">
+        <h2>Dein Haus</h2>
+        <form class="form form-tight" id="f" novalidate>
+          <div class="form-row">
+          <fieldset class="seg">
+            <legend>Bisher heizt du mit</legend>
+            <label><input type="radio" name="traeger" value="gas" checked> Gas</label>
+            <label><input type="radio" name="traeger" value="oel"> Öl</label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>Wärmepumpe</legend>
+            <label><input type="radio" name="wp" value="luft" checked> Luft-Wasser</label>
+            <label><input type="radio" name="wp" value="sole"> Erdwärme</label>
+          </fieldset>
+          </div>
+          <label class="field"><span id="menge-l">Gasverbrauch im Jahr in kWh</span>
+            <input id="menge" type="number" inputmode="numeric" min="0" step="100" value="20000" aria-describedby="menge-h">
+            <small id="menge-h">Steht auf der Jahresabrechnung. Hast du zwei oder drei Rechnungen, nimm den Mittelwert je Jahr.</small></label>
+          <div class="form-row">
+          <label class="field"><span>Abrechnung endet im</span>
+            <span class="pair"><select id="ende-m" aria-label="Monat"><option value="">Monat</option><option value="01">Januar</option><option value="02">Februar</option><option value="03">März</option><option value="04">April</option><option value="05">Mai</option><option value="06">Juni</option><option value="07">Juli</option><option value="08">August</option><option value="09">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Dezember</option></select><select id="ende-j" aria-label="Jahr"><option value="">Jahr</option></select></span></label>
+          <label class="field"><span>Verbrauch über</span>
+            <select id="jahre"><option value="1">1 Jahr</option><option value="2">2 Jahre, Mittelwert</option><option value="3">3 Jahre, Mittelwert</option></select></label>
+          </div>
+          <p class="field-hint" id="ende-h">Damit rechnet klarheizen das Wetter deiner Abrechnung heraus. Ein milder Winter macht den Verbrauch kleiner, als dein Haus im Mittel braucht.</p>
+          <div class="form-row">
+          <label class="field"><span>Kessel</span>
+            <select id="kessel"><option value="brennwert">Brennwertkessel</option><option value="nt">Älterer Kessel (Niedertemperatur)</option></select></label>
+          <label class="field"><span>Postleitzahl</span>
+            <input id="plz" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" value="" placeholder="z. B. 47807" aria-describedby="plz-h">
+            <small id="plz-h">Für das Wetter. Ohne PLZ: Region 4.</small></label>
+          </div>
+          <label class="check"><input id="ww" type="checkbox" checked> Warmwasser lief bisher auch über diese Heizung</label>
+          <details class="more">
+            <summary>Preise und Normaußentemperatur ändern</summary>
+            <label class="field"><span>Strom für die Wärmepumpe</span>
+              <select id="zaehler"><option value="gemeinsam">über den Haushaltszähler</option><option value="eigen">eigener Wärmepumpenzähler</option></select></label>
+            <label class="field"><span>Strompreis in ct/kWh</span><input id="pStrom" type="number" min="0" step="0.1"></label>
+            <label class="field" id="pGas-f"><span>Gaspreis in ct/kWh</span><input id="pGas" type="number" min="0" step="0.1"></label>
+            <label class="field" id="gGas-f"><span>Grundpreis Gas in € im Jahr</span><input id="gGas" type="number" min="0" step="1" placeholder="0" aria-describedby="g-h"></label>
+            <label class="field" id="gWP-f" hidden><span>Grundpreis Wärmepumpenzähler in € im Jahr</span><input id="gWP" type="number" min="0" step="1" placeholder="0" aria-describedby="g-h"></label>
+            <p class="field-hint" id="g-h">Die voreingestellten Preise sind Gesamtpreise je kWh: Gas laut BDEW mit anteiligem Grundpreis, Strom als Bruttogesamtpreis der Bundesnetzagentur. Trägst du die Arbeitspreise aus deinem Vertrag ein, gehören die Grundpreise hierher.</p>
+            <label class="field" id="pOel-f" hidden><span>Ölpreis in € je 100 Liter</span><input id="pOel" type="number" min="0" step="1" placeholder="aus deiner letzten Rechnung"></label>
+            <label class="field"><span>Normaußentemperatur in °C</span><input id="tnorm" type="number" step="0.1" aria-describedby="tnorm-h">
+              <small id="tnorm-h">Leer lassen für den Wert der Region. Steht eine im Angebot oder in einer Heizlastberechnung, trag sie hier ein.</small></label>
+          </details>
+        </form>
+        <h2>Das Angebot</h2>
+        <form class="form" id="fa" novalidate>
+          <label class="field"><span>Gerät laut Angebot</span><input id="a-geraet" type="text" maxlength="80" autocomplete="off" aria-describedby="a-geraet-h">
+            <small id="a-geraet-h">Hersteller und Modell. Steht dann in den Fragen an den Installateur.</small></label>
+          <label class="field"><span>Heizleistung laut Angebot in kW</span><input id="a-kw" type="number" min="0" step="0.1" aria-describedby="a-kw-h">
+            <small id="a-kw-h">Die Leistung bei Normaußentemperatur, nicht die Höchstleistung bei mildem Wetter.</small></label>
+          <label class="field"><span>Gesamtpreis vor Förderung in €</span><input id="a-preis" type="number" min="0" step="100"></label>
+          <label class="field"><span>Förderung, mit der das Angebot rechnet, in €</span><input id="a-foe" type="number" min="0" step="100"></label>
+          <label class="field"><span>Vorlauftemperatur laut Angebot in °C</span><input id="a-vl" type="number" min="0" step="1" aria-describedby="a-vl-h">
+            <small id="a-vl-h">Bei Normaußentemperatur, also am kältesten Tag.</small></label>
+          <label class="check"><input id="a-selbst" type="checkbox" checked> Ich wohne selbst im Haus</label>
+          <label class="check" id="a-alt20-f"><input id="a-alt20" type="checkbox"> Der Gaskessel ist mindestens 20 Jahre alt</label>
+          <label class="field"><span>Zu versteuerndes Haushaltseinkommen</span>
+            <select id="a-eink" aria-describedby="a-eink-h"><option value="d">über 50.000 € oder keine Angabe</option><option value="c">40.000 bis 50.000 €</option><option value="b">30.000 bis 40.000 €</option><option value="a">bis 30.000 €</option></select>
+            <small id="a-eink-h">Lebt bei dir mindestens ein Kind unter 18 Jahren, für das es Kindergeld gibt, steigen alle Grenzen einmal um 10.000 €, egal wie viele Kinder es sind.</small></label>
+        </form>
+        <p class="field-hint">Deine Eingaben bleiben in diesem Browser und sind beim nächsten Besuch noch da.</p>
+      </div>
+      <div class="kf-side">
+        <section class="kf-box" id="kaufbox" aria-labelledby="kaufbox-h">
+          <h2 id="kaufbox-h">klarheizen Pro</h2>
+          <p class="plan-price" id="preis">89&nbsp;€ einmalig, kein Abo</p>
+          <p class="kf-note" id="preis-n" hidden></p>
+          <ul class="plan-list">
+            <li>Angebots-Check als Bericht, auch als PDF</li>
+            <li>Empfehlung, welche Heizleistung zu deinem Haus passt</li>
+            <li>90 Tage Zugang auf bis zu 3 Geräten</li>
+          </ul>
+          <p class="kf-note"><a href="/pro/musterbericht/">Musterbericht ansehen</a></p>
+          <p class="kf-note" id="testhinweis" hidden>Testmodus: Hier wird nichts abgebucht. Bezahlt wird mit einer Testkarte von Stripe.</p>
+          <button class="btn btn-off" type="button" id="kaufen" disabled>Noch nicht bestellbar</button>
+          <p class="kf-note" id="noch-nicht">klarheizen Pro kommt Anfang 2027. Die Ampel zu deinem Angebot ist schon jetzt <a href="/#ampel">kostenlos im Rechner</a>.</p>
+          <p class="kf-note" id="kauf-n" hidden>Du bezahlst über Stripe. Der Bericht ist sofort danach freigeschaltet, dein <a href="/widerruf.html">Widerrufsrecht</a> erlischt damit. Es gelten die <a href="/agb.html">AGB</a>. Verkäufer ist Manuel Maurer, als Kleinunternehmer ohne Umsatzsteuer (§ 19 UStG).</p>
+          <details class="more" id="schluessel" hidden>
+            <summary>Ich habe schon einen Schlüssel</summary>
+            <form id="keyform" class="kf-inline" novalidate>
+              <label class="field"><span>Lizenzschlüssel</span><input id="key" type="text" autocomplete="off" spellcheck="false" placeholder="KH.cs_…"></label>
+              <button class="pb-print" id="keybtn" type="submit">Freischalten</button>
+              <p class="kf-msg" id="keymsg" role="status" hidden></p>
+            </form>
+            <form id="recform" class="kf-inline" novalidate>
+              <label class="field"><span>Schlüssel vergessen?</span><input id="recmail" type="email" autocomplete="email" aria-describedby="recmail-h">
+                <small id="recmail-h">Gib die E-Mail-Adresse ein, mit der du gekauft hast. Ich schicke dir den Schlüssel noch einmal.</small></label>
+              <button class="pb-print" id="recbtn" type="submit">Schlüssel schicken</button>
+              <p class="kf-msg" id="recmsg" role="status" hidden></p>
+            </form>
+          </details>
+        </section>
+        <section class="kf-box" id="lizenzbox" aria-labelledby="lizenzbox-h" hidden>
+          <h2 id="lizenzbox-h">Freigeschaltet</h2>
+          <p id="lz-bis"></p>
+          <p class="kf-note">Dein Lizenzschlüssel für bis zu 3 Geräte:</p>
+          <p class="kf-key" id="lz-key"></p>
+          <button class="pb-print" id="lz-copy" type="button">Schlüssel kopieren</button>
+          <a class="btn" href="#berichtteil">Zum Bericht</a>
+        </section>
+      </div>
+    </div>
+  </div>
+  <section class="pb container" id="berichtteil" aria-label="Dein Bericht" hidden>
+    <p class="kf-msg" id="bericht-msg" role="status" hidden></p>
+    <button class="pb-print" id="drucken" type="button" hidden>Als PDF speichern</button>
+    <article class="pb-doc" id="bericht"></article>
+  </section>
+</main>
+<footer class="footer"><div class="container">
+  <p class="footer-mark">klarheizen</p>
+  <ul class="footer-links"><li><a href="/vertrag-widerrufen/"><strong>Vertrag widerrufen</strong></a></li><li><a href="/">Rechner</a></li><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="/agb.html">AGB</a></li><li><a href="/widerruf.html">Widerrufsbelehrung</a></li></ul>
+  <p class="footer-line">Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Wetterdaten: PVGIS © Europäische Union, ERA5 (Copernicus) über Open-Meteo.</p>
+</div></footer>
+<script src="/wetter.js?v=2026-12-28"></script>
+<script src="/heat.js?v=2026-12-28"></script>
+<script src="/pro/bericht.js?v=2026-12-28"></script>
+<script src="/pro/config.js?v=2026-12-28"></script>
+<script src="/pro/pro.js?v=2026-12-28"></script>
+</body>
+</html>

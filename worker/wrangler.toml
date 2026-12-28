@@ -1,0 +1,24 @@
+# Cloudflare Worker für Kauf und Freischaltung von klarheizen Pro.
+# Veröffentlicht wird über GitHub Actions (.github/workflows/worker.yml). Geheimnisse liegen nur in GitHub und Cloudflare, nie im Repo.
+name = "klarheizen-pro"
+main = "index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+LIVE = "0"             # "0" = Stripe-Testmodus: der Worker lehnt echte Stripe-Schlüssel ab. "1" erst zum Livegang, nach Manuels Okay
+SITE = "https://klarheizen.de"
+ALLOWED_ORIGINS = "https://klarheizen.de"
+PRICE_CENT = "8900"    # Preis in Cent (wie price in pro/config.js, test/kauf.test.mjs vergleicht)
+INTRO_CENT = ""        # Einführungspreis in Cent, leer = keiner
+INTRO_UNTIL = ""       # letzter Tag des Einführungspreises, JJJJ-MM-TT
+MAX_DEVICES = "3"      # so viele Browser oder Geräte schaltet ein Schlüssel frei
+ACCESS_DAYS = "90"     # Laufzeit ab der ersten Freischaltung (wie accessDays in pro/config.js)
+ML_GROUP_BUYERS = ""   # MailerLite-Gruppe: Kauf-Mail mit Schlüssel
+ML_GROUP_RESEND = ""   # MailerLite-Gruppe: "Schlüssel vergessen?"
+ML_GROUP_WIDERRUF = "" # MailerLite-Gruppe: Eingangsbestätigung eines Widerrufs, auch als Kopie an KONTAKT
+KONTAKT = "kontakt@klarheizen.de"
+
+# Speicher für Geräte, Sperren und Widerrufe. Die ID trägt der Workflow beim Veröffentlichen ein.
+[[kv_namespaces]]
+binding = "LICENSES"
+id = "KV_ID_PLATZHALTER"
