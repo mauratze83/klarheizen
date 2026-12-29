@@ -181,6 +181,64 @@ test("Luft-Wasser oder Erdwärme", () => {
   steht(h, "rund " + r10(x.l.heizlast * 40) + " m² Garten");
 });
 
+test("Heizkosten im Vergleich", () => {
+  const h = seite("heizkosten-waermepumpe-oel-gas");
+  const GAS = 14.5, OEL = 155.77, HAUS = 40.3; // BDEW 15.12.2026, HeizOel24 22.12.2026, BDEW 15.12.2026
+  const L = 20000 * H.QUELLEN.oelHiHs.v / H.QUELLEN.oelHi.v;
+  const g = H.rechne({ ...b, preisGas: GAS });
+  const o = H.rechne({ ...b, traeger: "oel", menge: L, preisOel: OEL });
+  assert.ok(Math.abs(o.waerme - g.waerme) < 1e-6);
+  const haus = H.rechne({ ...b, preisStrom: HAUS }), eigen = H.rechne({ ...b, zaehler: "eigen" });
+  steht(h, nf(g.waerme) + " kWh Wärme");
+  steht(h, nf(L) + " Liter und eine Luft-Wasser-Wärmepumpe rund " + r10(g.strom) + " kWh Strom");
+  const ct = (k) => nf(k / g.waerme * 100, 1) + " ct";
+  for (const [name, k] of [["Öl, 155,77 € je 100 Liter", o.kostenAlt], ["Gas, neuer Vertrag, 14,5 ct/kWh", g.kostenAlt],
+    ["Wärmepumpe mit Haushaltsstrom, 40,3 ct/kWh", haus.kostenWP], ["Wärmepumpe, 31,2 ct/kWh", g.kostenWP],
+    ["Wärmepumpe, getrennter Zähler, 26 ct/kWh", eigen.kostenWP]])
+    steht(h, `<td>${name}</td><td class="num">${r10(k)} €</td><td class="num">${ct(k)}</td>`);
+  steht(h, "Jahresarbeitszahl " + nf(g.jaz, 2));
+  steht(h, nf(H.QUELLEN.preisGas.v, 1) + " ct/kWh voreingestellt");
+  for (const [traeger, menge, einheit] of [["gas", 15000, "kWh Gas"], ["gas", 20000, "kWh Gas"], ["gas", 30000, "kWh Gas"], ["oel", 1500, "Liter Öl"], ["oel", 2000, "Liter Öl"], ["oel", 3000, "Liter Öl"]]) {
+    const x = H.rechne({ ...b, traeger, menge, preisGas: GAS, preisOel: OEL });
+    steht(h, `<td>${nf(menge)} ${einheit}</td><td class="num">${r10(x.kostenAlt)} €</td><td class="num">${r10(x.kostenWP)} €</td>`);
+  }
+  // Grenzstrompreis
+  const v = g.jaz / g.eta, fOel = L / g.strom, nt = H.rechne({ ...b, kessel: "nt" });
+  steht(h, nf(g.jaz, 2) + " ÷ 86,6 % = " + nf(v, 1));
+  steht(h, "höchstens " + nf(v, 1) + "-mal");
+  steht(h, "14,5 ct × " + nf(v, 1) + " = rund " + nf(GAS * v) + " ct/kWh Strom");
+  steht(h, "× " + nf(fOel, 3) + " = rund " + nf(OEL * fOel) + " ct/kWh Strom");
+  steht(h, "beim " + nf(nt.jaz / nt.eta, 1) + "-Fachen");
+  for (const vl of [35, 45, 55, 65]) {
+    const x = H.rechne({ ...b, vorlauf: vl });
+    steht(h, `<td>${vl} °C</td><td class="num">${nf(x.jaz, 1)}</td><td class="num">${nf(GAS * x.mengeN / x.strom)} ct</td><td class="num">${nf(OEL * L / x.strom)} ct</td>`);
+  }
+  steht(h, "rund " + nf(GAS * 2.6 / g.eta) + " ct/kWh, also noch über");
+  assert.ok(GAS * 2.6 / g.eta > HAUS);
+  // andere Gas- und Ölpreise
+  for (const p of [8, 10, 12]) steht(h, `<td>Gas, ${p} ct/kWh</td><td class="num">${r10(H.rechne({ ...b, preisGas: p }).kostenAlt)} €</td>`);
+  for (const p of [80, 100, 120]) steht(h, `<td>Öl, ${p} € je 100 Liter</td><td class="num">${r10(H.rechne({ ...b, traeger: "oel", menge: L, preisOel: p }).kostenAlt)} €</td>`);
+  assert.ok(L < haus.kostenWP && 1600 < haus.kostenWP);
+  steht(h, "bei " + nf(g.kostenWP / 20000 * 100, 1) + " ct/kWh Gas oder " + nf(g.kostenWP / L * 100) + " € je 100 Liter Öl");
+  // CO₂-Preis, Standardwerte EBeV 2030 Anlage 2, mit 19 % Mehrwertsteuer
+  const tGas = 20 * 3.2508 * 0.0558, tOel = L / 1000 * 0.845 * 42.8 * 0.074;
+  for (const [n, t] of [["20.000 kWh Gas", tGas], ["1.876 Liter Öl", tOel]])
+    steht(h, `<td>${n}</td><td class="num">${nf(t, 1)} t</td><td class="num">${nf(t * 55 * 1.19)} €</td><td class="num">${nf(t * 65 * 1.19)} €</td><td class="num">${nf(t * 10 * 1.19)} €</td>`);
+  steht(h, `${nf(tGas * 55 * 1.19)} bis ${nf(tGas * 65 * 1.19)} € im Jahr bei Gas und ${nf(tOel * 55 * 1.19)} bis ${nf(tOel * 65 * 1.19)} € bei Öl`);
+  // 15 Jahre
+  const preis = H.QUELLEN.preisVZ.v.totalMedian;
+  const j15 = (p, r, datum) => { const a = { preis, selbst: true, alt20: true, einkommen: "d", datum }; return H.jahre15(p, r, a, H.ampel(p, r, a)); };
+  const pg = { ...b, preisGas: GAS }, po = { ...b, traeger: "oel", menge: L, preisOel: OEL };
+  const jg = j15(pg, g, "2026-12-29"), jo = j15(po, o, "2026-12-29");
+  steht(h, "Die " + r10(g.kostenAlt - g.kostenWP) + " € weniger im Jahr");
+  steht(h, `${nf(preis)} € − ${nf(jg.zuschuss)} € Zuschuss (46 % von 28.000 €) = ${nf(jg.invest)} €`);
+  steht(h, "15 Jahre Strom = rund " + r100(jg.wp[15]) + " €");
+  steht(h, "Gas: 15 Jahre = rund " + r100(jg.alt[15]) + " €");
+  steht(h, "Öl: 15 Jahre = rund " + r100(jo.alt[15]) + " €");
+  steht(h, "rund " + r100(-jg.differenz) + " € über Gas und rund " + r100(-jo.differenz) + " € über Öl");
+  steht(h, nf(j15(pg, g, "2027-02-01").zuschuss) + " € statt " + nf(jg.zuschuss) + " €");
+});
+
 test("Übersicht: Kennzahlen aus heat.js, neuester Artikel zuerst", () => {
   const h = fs.readFileSync(path.join(__dirname, "..", "ratgeber", "index.html"), "utf8");
   const r = H.rechne(b);
@@ -190,6 +248,7 @@ test("Übersicht: Kennzahlen aus heat.js, neuester Artikel zuerst", () => {
   zahl("waermepumpe-altbau", H.QUELLEN.vorlauf.v[1] + " °C");
   zahl("waermepumpe-angebot-pruefen", nf(H.QUELLEN.preisVZ.v.totalMedian) + " €");
   zahl("luft-wasser-oder-erdwaerme", r10(r.kostenWP - H.rechne({ ...b, wp: "sole" }).kostenWP) + " €");
+  zahl("heizkosten-waermepumpe-oel-gas", r10(r.kostenWP) + " €");
   steht(h, "Median aus 160 Angeboten");
   // Reihenfolge: nach Datum absteigend, der neueste trägt das Etikett
   const slugs = [...h.matchAll(/<h3><a href="\/ratgeber\/([^/]+)\/">/g)].map((m) => m[1]);

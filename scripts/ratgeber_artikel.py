@@ -27,6 +27,14 @@ Q_KFW458_2212 = 'KfW, <a href="https://www.kfw.de/458">Heizungsförderung für P
 Q_BEG_REFORM = 'Öko-Zentrum NRW, <a href="https://oekozentrum.nrw/fileadmin/user_upload/pdfs/260806_Zusammenfassung_BEG-Reform.pdf">Zusammenfassung der BEG-Reform</a> (06.08.2026), Abschnitt 1.6: Effizienzbonus für Wärmepumpen zum 21.07.2026 entfallen, abgerufen 22.12.2026'
 Q_WSB = 'nachhaltiges-zuhause.de, <a href="https://www.nachhaltiges-zuhause.de/wertschoepfungsbonus-waermepumpe">Wertschöpfungsbonus Wärmepumpe</a> (07.12.2026), zum Entwurf des Bundeswirtschaftsministeriums vom 18.11.2026, abgerufen 22.12.2026'
 
+Q_BDEW_2212 = 'BDEW, <a href="https://www.bdew.de/media/documents/BDEW_Quick_Check_Gas_und_Strompreise_261222_1.pdf">Quick Check Gas- und Strompreise</a> vom 22.12.2026, Preise zum 15.12.2026 für neue Verträge: Gas im Einfamilienhaus mit 20.000 kWh 14,5 ct/kWh, Haushaltsstrom bei 3.500 kWh 40,3 ct/kWh, abgerufen 29.12.2026'
+Q_HEIZOEL24 = 'HeizOel24, <a href="https://www.heizoel24.de/news/artikel/005420-heizoelpreis-pendelt-um-den-dezemberschnitt-22-12-2026">Heizölpreis vom 22.12.2026</a>: im Deutschlandschnitt der Plattform 155,77 € je 100 Liter bei 3.000 Litern Abnahme, abgerufen 29.12.2026'
+Q_BEHG_2027 = 'Deutsche Emissionshandelsstelle, <a href="https://www.dehst.de/SharedDocs/news/DE/nehs-behg-novelle-2026.html">Novelle des BEHG in Kraft getreten</a> (03.12.2026), zum Dritten Gesetz zur Änderung des Brennstoffemissionshandelsgesetzes, BGBl. 2026 I Nr. 359, abgerufen 29.12.2026'
+Q_ETS2 = 'Deutsche Emissionshandelsstelle, <a href="https://www.dehst.de/DE/Themen/nEHS/nEHS-verstehen/nehs-verstehen_node.html">Nationalen Emissionshandel verstehen</a>: europäischer Emissionshandel für Gebäude ab 2028 geplant, abgerufen 29.12.2026'
+Q_EBEV = '<a href="https://www.gesetze-im-internet.de/ebev_2030/anlage_2.html">Emissionsberichterstattungsverordnung 2030, Anlage 2</a>: Erdgas 3,2508 GJ je MWh und 0,0558 t CO₂ je GJ, Heizöl EL 0,845 t je 1.000 Liter, 42,8 GJ je t und 0,074 t CO₂ je GJ, abgerufen 29.12.2026'
+Q_QUOTE = 'Energie-Fachberater, <a href="https://www.energie-fachberater.de/beratung-foerdermittel/gesetzliche-vorgaben/gebaeudemodernisierungsgesetz-gmodg/gruengasquote-fuer-bestehende-gas-und-oelheizungen.php">Grüngasquote für bestehende Gas- und Ölheizungen</a> (Stand 03.12.2026), abgerufen 29.12.2026'
+Q_CO2ONLINE_WARTUNG = 'co2online, <a href="https://www.co2online.de/energie-sparen/heizenergie-sparen/heizkosten-sparen/hausbesitzer-heizungswartung/">Heizungswartung</a> (05.05.2026), Umfrage unter Handwerksbetrieben, Einfamilienhaus mit 130 m², abgerufen 29.12.2026'
+
 BEISPIEL = ("Annahmen, wenn nicht anders genannt: Gas-Brennwertkessel, Warmwasser lief über die Heizung, "
             "Region 4 (Ruhrgebiet, Niederrhein, Münsterland, Westfalen) mit −8,1 °C Normaußentemperatur.")
 
@@ -465,6 +473,128 @@ ARTIKEL = [
         "ask": ("Rechne beide für dein Haus",
                 "Trag deinen Öl- oder Gasverbrauch und deine Postleitzahl ein und schalte zwischen Luft-Wasser und Erdwärme um. Der Rechner zeigt Strom und Kosten im Jahr."),
         "quellen": [Q_JAZ, Q_KEYMARK, Q_WPSMART, Q_PROGNOS, Q_CO2ONLINE_ERD, Q_VZ_ARTEN, Q_KFW458_2212, Q_BEG_REFORM, Q_WSB, Q_BNETZA, Q_DBU, Q_KFW_OEL, Q_WW, Q_PVGIS],
+    },
+    {
+        "slug": "heizkosten-waermepumpe-oel-gas",
+        "kat": "kosten", "zahl": "1.490 €", "zahl_text": "Heizkosten im Jahr statt rund 2.900 € mit Öl oder Gas",
+        "kurz": "Heizkosten im Vergleich",
+        "title": "Heizkosten im Vergleich: Wärmepumpe, Öl, Gas | klarheizen",
+        "h1": "Heizkosten im Vergleich: Wärmepumpe gegen Öl und Gas",
+        "desc": "Heizkosten im Vergleich: Was Wärmepumpe, Öl und Gas im selben Haus kosten, ab welchem Strompreis es kippt und was der CO₂-Preis 2027 ausmacht.",
+        "datum": "2026-12-29",
+        "meta": "Heizkosten aus dem klarheizen-Rechner, Preise und Politik mit Quelle.",
+        "teaser": "Was dasselbe Haus mit Wärmepumpe, Öl und Gas kostet und bei welchem Strompreis es kippt.",
+        "lead": "Ein Haus, das bisher 20.000 kWh Gas im Jahr verbraucht, kostet mit einer Luft-Wasser-Wärmepumpe rund 1.490 € Strom im Jahr. Mit Gas sind es bei einem neuen Vertrag 2.900 €, mit Öl 2.920 € (Preise vom Dezember 2026, Annahmen unten). Die Anschaffung ist da noch nicht drin. Rechnet man sie zu einem üblichen Angebotspreis mit, liegen alle drei nach 15 Jahren fast gleichauf.",
+        "body": """
+<h2 id="vergleich" data-toc="Heizkosten im Jahr">Heizkosten im Jahr: dasselbe Haus, drei Heizungen</h2>
+<p>Vergleichen lässt sich nur, was dieselbe Wärme liefert. Aus 20.000 kWh Gas macht ein Brennwertkessel 17.320 kWh Wärme. Für dieselbe Wärme braucht ein Ölkessel mit gleichem Nutzungsgrad 1.876 Liter und eine Luft-Wasser-Wärmepumpe rund 4.760 kWh Strom.</p>
+<div class="rg-table"><table>
+<caption>17.320 kWh Wärme im Jahr, Heizung und Warmwasser</caption>
+<thead><tr><th>Heizung und Preis</th><th class="num">Kosten im Jahr</th><th class="num">je kWh Wärme</th></tr></thead>
+<tbody>
+<tr><td>Öl, 155,77 € je 100 Liter</td><td class="num">2.920 €</td><td class="num">16,9 ct</td></tr>
+<tr><td>Gas, neuer Vertrag, 14,5 ct/kWh</td><td class="num">2.900 €</td><td class="num">16,7 ct</td></tr>
+<tr><td>Wärmepumpe mit Haushaltsstrom, 40,3 ct/kWh</td><td class="num">1.920 €</td><td class="num">11,1 ct</td></tr>
+<tr class="hl"><td>Wärmepumpe, 31,2 ct/kWh</td><td class="num">1.490 €</td><td class="num">8,6 ct</td></tr>
+<tr><td>Wärmepumpe, getrennter Zähler, 26 ct/kWh</td><td class="num">1.240 €</td><td class="num">7,2 ct</td></tr>
+</tbody></table></div>
+<p class="rg-note">""" + BEISPIEL + """ Vorlauf wie im Fraunhofer-Feldtest, Jahresarbeitszahl 3,64. Gas und Haushaltsstrom: BDEW, neue Verträge, 15.12.2026, Strom bei 3.500 kWh Verbrauch im Jahr. Öl: HeizOel24, 22.12.2026, 3.000 Liter Abnahme. Wärmepumpenstrom: Bundesnetzagentur, Durchschnitt zum 01.04.2026. Im Rechner sind für Gas noch 14,9 ct/kWh voreingestellt (BDEW, 25.11.2026), du kannst dort deinen eigenen Preis eintragen. Beispielrechnung, keine Zusage für dein Haus.</p>
+<p>Der Abstand wächst mit dem Verbrauch:</p>
+<div class="rg-table"><table>
+<caption>Heizkosten im Jahr nach bisherigem Öl- oder Gasverbrauch, Preise wie oben</caption>
+<thead><tr><th>Bisher im Jahr</th><th class="num">Kosten bisher</th><th class="num">Wärmepumpe, 31,2 ct</th></tr></thead>
+<tbody>
+<tr><td>15.000 kWh Gas</td><td class="num">2.180 €</td><td class="num">1.120 €</td></tr>
+<tr class="hl"><td>20.000 kWh Gas</td><td class="num">2.900 €</td><td class="num">1.490 €</td></tr>
+<tr><td>30.000 kWh Gas</td><td class="num">4.350 €</td><td class="num">2.220 €</td></tr>
+<tr><td>1.500 Liter Öl</td><td class="num">2.340 €</td><td class="num">1.190 €</td></tr>
+<tr><td>2.000 Liter Öl</td><td class="num">3.120 €</td><td class="num">1.580 €</td></tr>
+<tr><td>3.000 Liter Öl</td><td class="num">4.670 €</td><td class="num">2.370 €</td></tr>
+</tbody></table></div>
+<p>Wie der Strombedarf zustande kommt und was Erdwärme anders macht, steht im Artikel <a href="/ratgeber/waermepumpe-stromverbrauch/">Stromverbrauch der Wärmepumpe</a>.</p>
+
+<h2 id="strompreis" data-toc="Ab welchem Strompreis">Ab welchem Strompreis Öl und Gas günstiger sind</h2>
+<p>Preise ändern sich, das Verhältnis dahinter bleibt für dein Haus gleich. Im Beispiel darf eine kWh Strom höchstens 4,2-mal so viel kosten wie eine kWh Gas. Darüber heizt Gas günstiger. Die 4,2 sind die Jahresarbeitszahl geteilt durch den Nutzungsgrad des Kessels:</p>
+<div class="rg-calc">
+<p>3,64 ÷ 86,6 % = 4,2</p>
+<p class="rg-result">Gas: 14,5 ct × 4,2 = rund 61 ct/kWh Strom</p>
+<p>Öl: 155,77 € je 100 Liter × 0,394 = rund 61 ct/kWh Strom</p>
+</div>
+<p>Die 0,394 enthalten zusätzlich die Umrechnung von Litern in kWh. Setz deine eigenen Preise ein. Liegt dein Strompreis unter dem Ergebnis, ist die Wärmepumpe im laufenden Betrieb günstiger. Mit einem älteren Niedertemperaturkessel liegt die Grenze höher, im Beispiel beim 4,8-Fachen des Gaspreises, weil dieser Kessel aus derselben kWh weniger Wärme macht.</p>
+<p>Wie viel Luft du hast, hängt vor allem an der Vorlauftemperatur:</p>
+<div class="rg-table"><table>
+<caption>Strompreis, bei dem beide gleich viel kosten</caption>
+<thead><tr><th>Vorlauf bei −8,1 °C</th><th class="num">Jahresarbeitszahl</th><th class="num">gegen Gas, 14,5 ct</th><th class="num">gegen Öl, 155,77 €</th></tr></thead>
+<tbody>
+<tr><td>35 °C</td><td class="num">4,5</td><td class="num">75 ct</td><td class="num">76 ct</td></tr>
+<tr><td>45 °C</td><td class="num">3,9</td><td class="num">65 ct</td><td class="num">65 ct</td></tr>
+<tr><td>55 °C</td><td class="num">3,3</td><td class="num">56 ct</td><td class="num">56 ct</td></tr>
+<tr><td>65 °C</td><td class="num">2,9</td><td class="num">48 ct</td><td class="num">48 ct</td></tr>
+</tbody></table></div>
+<p class="rg-note">20.000 kWh Gas oder 1.876 Liter Öl bisher, Brennwertkessel, Region 4.</p>
+<p>Die schwächste Luft-Wasser-Wärmepumpe im Feldtest des Fraunhofer ISE kam auf eine Jahresarbeitszahl von 2,6. Selbst dann läge die Grenze gegen Gas bei rund 44 ct/kWh, also noch über dem Haushaltsstrom für 40,3 ct. Wie du deinen Vorlauf testest, steht im Artikel <a href="/ratgeber/waermepumpe-altbau/">Wärmepumpe im Altbau</a>.</p>
+
+<h2 id="guenstiger" data-toc="Wann Gas oder Öl gewinnt">Wann die alte Heizung günstiger bleibt</h2>
+<p>Ein alter, günstiger Gasvertrag oder ein billig gefüllter Öltank kann die Rechnung umdrehen. Das Beispielhaus bei verschiedenen Gas- und Ölpreisen:</p>
+<div class="rg-table"><table>
+<caption>Heizkosten im Jahr, 20.000 kWh Gas oder 1.876 Liter Öl</caption>
+<thead><tr><th>Dein Preis</th><th class="num">Kosten im Jahr</th></tr></thead>
+<tbody>
+<tr><td>Gas, 8 ct/kWh</td><td class="num">1.600 €</td></tr>
+<tr><td>Gas, 10 ct/kWh</td><td class="num">2.000 €</td></tr>
+<tr><td>Gas, 12 ct/kWh</td><td class="num">2.400 €</td></tr>
+<tr><td>Öl, 80 € je 100 Liter</td><td class="num">1.500 €</td></tr>
+<tr><td>Öl, 100 € je 100 Liter</td><td class="num">1.880 €</td></tr>
+<tr><td>Öl, 120 € je 100 Liter</td><td class="num">2.250 €</td></tr>
+<tr class="hl"><td>Wärmepumpe, 31,2 ct/kWh</td><td class="num">1.490 €</td></tr>
+<tr><td>Wärmepumpe mit Haushaltsstrom, 40,3 ct/kWh</td><td class="num">1.920 €</td></tr>
+</tbody></table></div>
+<p>Wer Gas für 8 ct oder Öl für 100 € bekommt und die Wärmepumpe mit Haushaltsstrom für 40,3 ct betreiben müsste, heizt mit der alten Heizung günstiger. Mit einem Wärmepumpentarif für 31,2 ct liegt die Grenze bei 7,4 ct/kWh Gas oder 79 € je 100 Liter Öl. Frag deshalb nach dem Stromtarif, bevor du rechnest.</p>
+
+<h2 id="co2-preis" data-toc="CO₂-Preis 2027">Was der CO₂-Preis 2027 ausmacht</h2>
+<p>Zum Jahreswechsel steigt der gesetzliche Rahmen für den CO₂-Preis nicht. Stand 29.12.2026: Das Dritte Gesetz zur Änderung des Brennstoffemissionshandelsgesetzes ist in Kraft und lässt den Korridor auch 2027 bei 55 bis 65 € je Tonne. So viel steckt davon in den Heizkosten des Beispielhauses, wenn der Lieferant ihn voll weitergibt:</p>
+<div class="rg-table"><table>
+<caption>CO₂-Preis im Jahr, mit 19 % Mehrwertsteuer</caption>
+<thead><tr><th>Bisher im Jahr</th><th class="num">CO₂</th><th class="num">bei 55 €</th><th class="num">bei 65 €</th><th class="num">je 10 € mehr</th></tr></thead>
+<tbody>
+<tr><td>20.000 kWh Gas</td><td class="num">3,6 t</td><td class="num">237 €</td><td class="num">281 €</td><td class="num">43 €</td></tr>
+<tr><td>1.876 Liter Öl</td><td class="num">5,0 t</td><td class="num">329 €</td><td class="num">388 €</td><td class="num">60 €</td></tr>
+</tbody></table></div>
+<p class="rg-note">CO₂-Mengen mit den Standardwerten der Emissionsberichterstattungsverordnung 2030.</p>
+<p>Ab 2028 soll der europäische Emissionshandel den nationalen weitgehend ablösen. Der Preis bildet sich dann am Markt, vorhersagen kann ihn niemand. Mit der letzten Spalte rechnest du selbst aus, was ein anderer Preis für dich hieße.</p>
+<p>Offen ist auch die Quote für grünes Gas und grünes Heizöl. Das Bundeswirtschaftsministerium hat im Oktober Eckpunkte vorgelegt, nach denen Lieferanten ab 2028 mit 1 % anfangen sollen. Ein Gesetzentwurf lag am 03.12.2026 noch nicht vor, beschlossen ist nichts. klarheizen rechnet die Quote deshalb nicht ein.</p>
+
+<h2 id="anschaffung" data-toc="Mit Anschaffung">Heizkosten plus Anschaffung über 15 Jahre</h2>
+<p>Die 1.410 € weniger im Jahr gegenüber Gas müssen die Wärmepumpe erst bezahlen. Als Preis nimmt dieses Beispiel 34.898 €, den Median aus 160 Angeboten, die die Verbraucherzentrale Rheinland-Pfalz ausgewertet hat. Dazu kommt der Zuschuss der KfW für Selbstnutzer mit Ölheizung oder mindestens 20 Jahre alter Gasheizung und mehr als 50.000 € Einkommen (Stand 22.12.2026):</p>
+<div class="rg-calc">
+<p>34.898 € − 12.880 € Zuschuss (46 % von 28.000 €) = 22.018 €</p>
+<p>Wärmepumpe: 22.018 € + 15 Jahre Strom = rund 44.300 €</p>
+<p>Gas: 15 Jahre = rund 43.500 €</p>
+<p>Öl: 15 Jahre = rund 43.800 €</p>
+<p class="rg-result">Nach 15 Jahren fast gleich</p>
+</div>
+<p>Mit Preisen von heute liegt die Wärmepumpe nach 15 Jahren rund 800 € über Gas und rund 500 € über Öl. Nicht drin ist, dass auch die alte Heizung irgendwann ersetzt werden muss. Steht das ohnehin an, zieh die Kosten für den neuen Öl- oder Gaskessel vom Preis der Wärmepumpe ab, dann sieht es für sie besser aus. Neue Öl- und Gasheizungen müssen außerdem ab 2029 steigende Anteile klimaneutraler Brennstoffe nutzen (Gebäudemodernisierungsgesetz, in Kraft seit 29.07.2026). Was die kosten, ist offen und hier nicht eingerechnet. Läuft dein Kessel noch lange und ist dein Preis niedrig, spricht die Rechnung eher fürs Abwarten.</p>
+<p>Abwarten kostet allerdings Zuschuss: Für Anträge ab 01.02.2027 sind es im selben Fall 11.445 € statt 12.880 €. Den Preis selbst solltest du prüfen, bevor du ihn in diese Rechnung einsetzt. Wie das geht, steht im Artikel <a href="/ratgeber/waermepumpe-angebot-pruefen/">Wärmepumpen-Angebot prüfen</a>.</p>
+
+<h2 id="nicht-drin" data-toc="Was fehlt">Was in diesem Vergleich fehlt</h2>
+<ul>
+<li>Die Wartung. Laut einer Umfrage von co2online kostet sie im Schnitt 130 € bei Gas, 160 € bei Öl und 140 € bei der Wärmepumpe. Am Vergleich ändert das wenig.</li>
+<li>Der Schornsteinfeger. Er fällt mit der Öl- oder Gasheizung weg, eine offene Durchschnittszahl dafür hat klarheizen nicht.</li>
+<li>Der Gasanschluss. Kochst du weiter mit Gas, bleibt der Grundpreis. Im Gaspreis oben ist er anteilig enthalten.</li>
+<li>Künftige Preise. Alle Zahlen gelten mit den Preisen von heute.</li>
+</ul>
+""",
+        "faq": [
+            ("Ist Heizen mit einer Wärmepumpe günstiger als mit Öl oder Gas?",
+             "Im Betrieb meistens ja. Im Beispielhaus sind es rund 1.490 € Strom im Jahr gegen 2.900 € mit Gas und 2.920 € mit Öl, bei Preisen vom Dezember 2026. Mit einem sehr günstigen alten Gasvertrag und teurem Haushaltsstrom kann es umgekehrt sein."),
+            ("Wie hoch darf der Strompreis für eine Wärmepumpe sein?",
+             "Im Beispiel höchstens 4,2-mal so hoch wie der Gaspreis je kWh. Bei 14,5 ct/kWh Gas sind das rund 61 ct/kWh Strom, bei 55 °C Vorlauf rund 56 ct/kWh. Bei Öl multiplizierst du den Preis je 100 Liter mit 0,394."),
+            ("Steigt der CO₂-Preis 2027 für Öl und Gas?",
+             "Der gesetzliche Korridor bleibt 2027 bei 55 bis 65 € je Tonne, wie 2026 (Stand 29.12.2026). Im Beispielhaus macht das mit Mehrwertsteuer 237 bis 281 € im Jahr bei Gas und 329 bis 388 € bei Öl aus. Ab 2028 ist der europäische Emissionshandel mit einem Marktpreis geplant."),
+        ],
+        "ask": ("Rechne mit deinen eigenen Preisen",
+                "Trag deinen Öl- oder Gasverbrauch, deine Postleitzahl und deine Preise ein. Der Rechner zeigt dir die Heizkosten im Jahr für beide Heizungen."),
+        "quellen": [Q_BDEW_2212, Q_HEIZOEL24, Q_BNETZA, Q_JAZ, Q_KEYMARK, Q_WPSMART, Q_DBU, Q_KFW_OEL, Q_BEHG_2027, Q_ETS2, Q_EBEV, Q_QUOTE, Q_GMODG, Q_VZRLP, Q_KFW458_2212, Q_CO2ONLINE_WARTUNG, Q_WW, Q_PVGIS],
     },
 ]
 
