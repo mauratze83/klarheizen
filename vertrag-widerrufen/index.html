@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15212B">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/style.css?v=2026-12-28"><link rel="stylesheet" href="/pro/kauf.css?v=2026-12-28">
+<title>Vertrag widerrufen · klarheizen</title>
+<meta name="description" content="Den Kauf von klarheizen Pro online widerrufen.">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="nav"><div class="container"><a class="brand" href="/" aria-label="klarheizen, Startseite"><img src="/favicon.svg" alt="" width="32" height="32">klarheizen</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="hauptmenu" aria-label="Menü öffnen"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="l1" d="M3 6h16"/><path class="l2" d="M3 11h16"/><path class="l3" d="M3 16h16"/></svg></button><nav id="hauptmenu" aria-label="Hauptmenü"><a href="/#rechner">Rechner</a><a href="/ratgeber/">Ratgeber</a><a href="/#rechenweg">Rechenweg</a><a href="/#pro">klarheizen Pro</a><a href="https://www.instagram.com/klarheizen/" target="_blank" rel="noopener">Instagram</a></nav></div></header>
+<script>(function(){var h=document.querySelector('header.nav');if(!h)return;var b=h.querySelector('.menu-btn'),n=h.querySelector('nav');h.classList.add('js');
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen');}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus()}});
+document.addEventListener('click',function(e){if(h.classList.contains('open')&&!h.contains(e.target))set(false)});
+matchMedia('(min-width:45.0625rem)').addEventListener('change',function(m){if(m.matches)set(false)});})();</script>
+<main class="legal"><div class="container">
+<h1>Vertrag widerrufen</h1>
+<p>Hier kannst du den Kauf von klarheizen Pro widerrufen. Du bekommst sofort eine Bestätigung per E-Mail, dass deine Erklärung angekommen ist, mit Datum und Uhrzeit. Wann das Widerrufsrecht gilt und wann es erlischt, steht in der <a href="/widerruf.html">Widerrufsbelehrung</a>.</p>
+<form class="form" id="wform" hidden novalidate>
+  <label class="field"><span>Dein Name</span><input id="w-name" type="text" autocomplete="name" maxlength="100" required></label>
+  <label class="field"><span>Welcher Kauf?</span><input id="w-kauf" type="text" autocomplete="off" maxlength="200" required aria-describedby="w-kauf-h">
+    <small id="w-kauf-h">Dein Lizenzschlüssel, oder das Kaufdatum und die E-Mail-Adresse vom Kauf.</small></label>
+  <label class="field"><span>E-Mail-Adresse für die Bestätigung</span><input id="w-mail" type="email" autocomplete="email" maxlength="200" required></label>
+  <p>Mit dem Klick erklärst du: „Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über klarheizen Pro.“</p>
+  <button class="btn" type="submit" id="w-btn">Widerruf bestätigen</button>
+</form>
+<p class="kf-msg" id="w-msg" role="status" hidden></p>
+<p>Du kannst auch eine E-Mail an <a href="mailto:kontakt@klarheizen.de">kontakt@klarheizen.de</a> schicken.</p>
+</div></main>
+<footer class="footer"><div class="container">
+  <p class="footer-mark">klarheizen</p>
+  <ul class="footer-links"><li><a href="/vertrag-widerrufen/"><strong>Vertrag widerrufen</strong></a></li><li><a href="/">Rechner</a></li><li><a href="/impressum.html">Impressum</a></li><li><a href="/datenschutz.html">Datenschutz</a></li><li><a href="/agb.html">AGB</a></li><li><a href="/widerruf.html">Widerrufsbelehrung</a></li></ul>
+  <p class="footer-line">Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Wetterdaten: PVGIS © Europäische Union, ERA5 (Copernicus) über Open-Meteo.</p>
+</div></footer>
+<script src="/pro/config.js?v=2026-12-28"></script>
+<script>(function(){var C=window.KH_PRO,$=function(i){return document.getElementById(i)},f=$('wform'),m=$('w-msg'),b=$('w-btn');
+if(!C.api)return;f.hidden=false;
+try{var l=JSON.parse(localStorage.getItem('kh-pro-lizenz'));if(l&&l.key)$('w-kauf').value=l.key}catch(e){}
+function say(t,err){m.textContent=t;m.className='kf-msg'+(err?' err':'');m.hidden=false}
+f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;
+var fehler=function(x){b.disabled=false;say((x&&x.error)||'Das hat gerade nicht geklappt. Schick deinen Widerruf bitte per E-Mail an kontakt@klarheizen.de.',true)};
+fetch(C.api+'/widerruf',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('w-name').value,bestellung:$('w-kauf').value,email:$('w-mail').value})}).then(function(r){return r.json()}).then(function(x){
+if(!x.ok)return fehler(x);f.hidden=true;
+say('Dein Widerruf ist am '+x.zeit+' eingegangen. '+(x.mailed?'Die Bestätigung kommt per E-Mail.':'Die Bestätigungs-Mail ging gerade nicht raus, ich schicke sie dir von Hand. Speicher dir so lange diese Seite.'))}).catch(function(){fehler()})});})();</script>
+</body>
+</html>

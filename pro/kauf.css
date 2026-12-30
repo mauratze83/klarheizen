@@ -1,0 +1,27 @@
+/* Hallmark · not a run · 28.12.2026: Kaufseite /pro/ und Vertrag widerrufen im bestehenden System (style.css, bericht.css). Der Hallmark-Durchgang für die Pro-Seite folgt in KW 1. */
+.kf > .container { padding-block: var(--space-xl) var(--section-gap-s); }
+.kf-head h1 { font-size: var(--text-display-s); }
+.kf-head .lead { margin-top: var(--space-md); color: var(--color-ink-2); }
+.kf-grid { margin-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; }
+.kf-form { min-width: 0; }
+.kf-form h2, .kf-box h2 { font-size: var(--text-xl); }
+.kf-form .form { margin-top: var(--space-lg); }
+.kf-form .form + h2 { margin-top: var(--space-2xl); }
+.kf-form > .field-hint { margin-top: var(--space-xl); }
+.kf-side { min-width: 0; position: sticky; top: calc(var(--nav-h) + var(--space-lg)); }
+.kf-box { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper-2); border-radius: var(--radius-card); }
+.kf-box .btn { margin-top: 0; align-self: flex-start; }
+.kf-box .plan-list { flex: none; }
+.kf-box .field input { background: var(--color-paper); }
+.kf-note { font-size: var(--text-sm); color: var(--color-ink-2); }
+.kf-inline { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); margin-top: var(--space-md); }
+.kf-inline .field, .kf-inline input { width: 100%; }
+.kf-key { font-size: var(--text-sm); overflow-wrap: anywhere; font-weight: 600; }
+.kf-box .pb-print { align-self: flex-start; }
+.kf-msg { margin-top: var(--space-md); font-weight: 600; color: var(--color-ink); max-width: 65ch; }
+.kf-msg.err { color: var(--color-lamp-yellow); }
+.legal .form { margin-block: var(--space-xl); }
+.legal .form .btn { align-self: flex-start; margin-top: 0; }
+#drucken { margin-bottom: var(--space-xl); }
+@media (max-width: 60rem) { .kf-grid { grid-template-columns: minmax(0, 1fr); } .kf-side { position: static; } }
+@media print { .kf > .container:not(.pb), #drucken, .kf-msg { display: none !important; } }

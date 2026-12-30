@@ -17,7 +17,7 @@ document.addEventListener('click',function(e){if(h.classList.contains('open')&&!
 matchMedia('(min-width:45.0625rem)').addEventListener('change',function(m){if(m.matches)set(false)});})();</script>
 <main class="legal"><div class="container">
 <h1>Datenschutzerklärung</h1>
-<p>Kurz gesagt: klarheizen setzt keine Cookies, nutzt kein Tracking und lädt keine Inhalte von fremden Servern.</p>
+<p>Kurz gesagt: klarheizen setzt keine Cookies, nutzt kein Tracking und lädt keine Inhalte von fremden Servern. Wenn du klarheizen Pro kaufst, wickelt Stripe die Zahlung ab, ein Dienst bei Cloudflare prüft deinen Lizenzschlüssel, und MailerLite verschickt ihn per Mail.</p>
 <h2>1. Verantwortlicher</h2>
 <p>Manuel Maurer, Steinrath 8c, 47807 Krefeld<br>E-Mail: <a href="mailto:kontakt@klarheizen.de">kontakt@klarheizen.de</a></p>
 <h2>2. Hosting</h2>
@@ -25,12 +25,19 @@ matchMedia('(min-width:45.0625rem)').addEventListener('change',function(m){if(m.
 <h2>3. Schriftarten</h2>
 <p>Die Schriftarten sind lokal auf dieser Website eingebunden. Es besteht keine Verbindung zu Google Fonts oder anderen Anbietern.</p>
 <h2>4. Rechner</h2>
-<p>Der Rechner und die Ampel laufen vollständig in deinem Browser. Deine Eingaben werden nicht an mich oder Dritte übertragen und nicht gespeichert. Lädst du die Seite neu, sind sie weg.</p>
-<h2>5. Kontakt per E-Mail</h2>
+<p>Der kostenlose Rechner und die Ampel laufen vollständig in deinem Browser. Deine Eingaben werden nicht an mich oder Dritte übertragen und nicht gespeichert. Lädst du die Seite neu, sind sie weg.</p>
+<h2 id="pro">5. klarheizen Pro</h2>
+<p>klarheizen Pro kommt Anfang 2027. Dieser Abschnitt gilt, sobald du es kaufen kannst.</p>
+<p>Auch der Bericht entsteht nur in deinem Browser. Deine Eingaben auf der Seite von klarheizen Pro, dein Lizenzschlüssel und eine zufällige Geräte-ID bleiben auf deinem Gerät gespeichert (Local Storage), damit sie nach dem Bezahlen und beim nächsten Besuch noch da sind. Du löschst sie, indem du die Websitedaten von klarheizen.de in deinem Browser löschst. Die Speicherung ist für die Funktion nötig, die du nutzen willst (§ 25 Abs. 2 Nr. 2 TDDDG). Die Eingaben zu Haus und Angebot werden nicht übertragen.</p>
+<p>Bezahlt wird über Stripe (Stripe Payments Europe, Limited, 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irland). Dein Vertragspartner bin ich. Stripe verarbeitet als Zahlungsdienst deine Angaben auf der Bezahlseite, etwa Name, E-Mail-Adresse, Land und Zahlungsdaten. Es gilt die <a href="https://stripe.com/de/privacy">Datenschutzerklärung von Stripe</a>. Zahlst du mit PayPal, gibt Stripe die nötigen Angaben an PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, L-2449 Luxemburg weiter. Dafür gilt die <a href="https://www.paypal.com/de/legalhub/privacy-full">Datenschutzerklärung von PayPal</a>. Von Stripe erfahre ich, wer gekauft hat (Name, E-Mail-Adresse, Land, Bestellung, Zahlungsart). Das brauche ich, um den Vertrag zu erfüllen und meine Einnahmen nachzuweisen, und bewahre es so lange auf, wie das Steuer- und Handelsrecht es verlangt (bis zu 10 Jahre). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b und c DSGVO. Stripe und PayPal können Daten auch in die USA übermitteln.</p>
+<p>Für Kauf und Freischaltung schickt dein Browser Anfragen an einen kleinen Dienst, den ich bei Cloudflare betreibe (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). Er öffnet die Bezahlseite und fragt bei Stripe nach, ob bezahlt wurde. Dabei werden deine IP-Adresse, die Kaufnummer oder der Lizenzschlüssel und die Geräte-ID übertragen. Zu jedem Kauf speichert der Dienst die Geräte-IDs (höchstens drei), deine E-Mail-Adresse in gekürzter Form (zum Beispiel m•••@example.de) und den Zeitpunkt der ersten Freischaltung, weil der Zugang ab dann 90 Tage gilt. Nutzt du „Schlüssel vergessen?“, sucht der Dienst bei Stripe mit deiner E-Mail-Adresse nach dem Kauf. Gegen Missbrauch zählt er Anfragen unter einem Hash der Adresse und löscht den Zähler nach zwei Tagen. Cloudflare verarbeitet die Daten in meinem Auftrag und ist nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</p>
+<p>Den Lizenzschlüssel schicke ich dir nach dem Kauf und auf Anfrage per Mail. Dafür gibt der Dienst deine E-Mail-Adresse und den Schlüssel an MailerLite weiter (UAB MailerLite, J. Basanavičiaus 15, LT-03108 Vilnius, Litauen). MailerLite verarbeitet die Daten in meinem Auftrag. Du bekommst darüber nur Mails zu deinem Kauf, keine Werbung. Mehr steht in der <a href="https://www.mailerlite.com/legal/privacy-policy">Datenschutzerklärung von MailerLite</a>. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Ich lösche die Daten, wenn du mich darum bittest und keine Aufbewahrungspflicht besteht.</p>
+<p>Wenn du deinen Kauf über <a href="/vertrag-widerrufen/">Vertrag widerrufen</a> widerrufst, speichert der Dienst bei Cloudflare deinen Namen, deine Angabe zum Kauf, deine E-Mail-Adresse und den Zeitpunkt. MailerLite schickt dir und mir die Eingangsbestätigung. Gegen Missbrauch zählt der Dienst Anfragen unter einem Hash deiner IP-Adresse und löscht den Zähler nach zwei Tagen. Den Widerruf bewahre ich drei Jahre auf, um ihn nachweisen zu können. Rechtsgrundlage ist Art. 6 Abs. 1 lit. c DSGVO in Verbindung mit § 356a BGB, für den Nachweis und den Schutz vor Missbrauch Art. 6 Abs. 1 lit. f DSGVO.</p>
+<h2>6. Kontakt per E-Mail</h2>
 <p>Wenn du mir eine E-Mail schreibst, verarbeite ich deine Angaben, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Die Daten werden gelöscht, sobald sie dafür nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
-<h2>6. Links zu anderen Seiten</h2>
+<h2>7. Links zu anderen Seiten</h2>
 <p>Diese Seite verlinkt auf speicherklar.de, Instagram und Facebook. Erst wenn du einen dieser Links anklickst, verlässt du klarheizen.de; dann gilt die Datenschutzerklärung der jeweiligen Seite.</p>
-<h2>7. Deine Rechte</h2>
+<h2>8. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO) sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.</p>
 </div></main>
 <footer class="footer"><div class="container">
